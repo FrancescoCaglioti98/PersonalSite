@@ -65,7 +65,7 @@ skills:
   - group: "Frameworks"
     items: "Symfony 6.4 · API Platform · Symfony Messenger · Laravel · Vue.js / PrimeVue"
   - group: "Databases"
-    items: "PostgreSQL · MySQL / MariaDB · Redis · Elasticsearch"
+    items: "PostgreSQL · MySQL / MariaDB · Redis"
   - group: "Quality"
     items: "PHPUnit · PHPStan · PHP CS Fixer · code review · Agile (Scrum, Kanban)"
   - group: "Tooling"
