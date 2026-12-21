@@ -1,4 +1,4 @@
-{{/* Copy of themes/blowfish/layouts/partials/article-link/_shortcode.html: images served as WebP, decorative img gets alt="". Re-copy on theme updates and reapply. */}}
+{{/* Copy of themes/blowfish/layouts/partials/article-link/_shortcode.html: images served as WebP, decorative img gets alt="". The original is linked only without the resized variant, so it is not published for nothing. Re-copy on theme updates and reapply. */}}
 {{/* Used by
   1. article shortcode
 
@@ -75,8 +75,9 @@
     {{/* generate image URL if not hotlink */}}
     {{ if not $featuredURL }}
       {{ with $featured }}
-        {{ $featuredURL = .RelPermalink }}
-        {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
+        {{ if or $disableImageOptimization (eq .MediaType.SubType "svg") }}
+          {{ $featuredURL = .RelPermalink }}
+        {{ else }}
           {{ $featuredURL = (.Resize "600x webp q75").RelPermalink }}
         {{ end }}
       {{ end }}
