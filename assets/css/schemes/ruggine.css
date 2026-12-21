@@ -1,0 +1,68 @@
+/*
+  Ruggine: the site's colour scheme for Blowfish (colorScheme = "ruggine" in
+  params.toml). Same format as themes/blowfish/assets/css/schemes/*.css: "r, g, b"
+  triplets that the theme's Tailwind utilities read as rgba(var(--color-x), 1).
+
+  Warm neutrals (paper and brown ink) and one accent, rust, taken from the
+  red panda avatar. Values come from the design study (section 03, "Palette e
+  contrasti"); the steps the study does not name are interpolated so that each
+  step the theme uses for text stays AA (4.5:1) where the theme uses it:
+
+  neutral      FAF8F5 light background (bg-neutral), and dark text
+  neutral-50   FFFFFF light surface
+  neutral-100  F3EEE7 light code/chip background
+  neutral-200  E3DDD4 light border
+  neutral-400  ACA49B dark secondary text (7.65:1 on 14110E)
+  neutral-500  6E665E light tertiary text (5.32:1 on FAF8F5, 4.88:1 on F3EEE7);
+               NOT for dark text (3.4:1): 00-base.css remaps dark:text-neutral-500
+  neutral-600  5B5550 light secondary text (6.93:1)
+  neutral-700  3A332C dark border, light body text in prose (11.7:1)
+  neutral-800  1E1A16 dark surface
+  neutral-900  14110E dark background
+  primary-500  C4471C fills, and AA as text in light (4.64:1) and under white text
+  primary-600  B93C0E light accent (5.33:1 on FAF8F5)
+  primary-700  9A3412 light accent hover (6.89:1)
+  primary-800  8A2C0B text on the light soft accent (7.30:1 on FCE9DE)
+  primary-400  F59152 dark accent (8.11:1 on 14110E)
+  primary-300  FFB27F dark accent hover (10.68:1)
+  primary-100  FCE9DE light soft accent background
+  primary-200  FFC9A3 text on the dark soft accent (9.79:1 on 3A2416)
+  secondary-700 0F6B63 light status colour (6.00:1), secondary-400 5CC8B8 dark (9.32:1)
+
+  Body background and text colours are set in assets/css/site/00-base.css,
+  because the dark background (14110E) is darker than the dark surface and the
+  theme puts dark:bg-neutral-800 on body.
+*/
+:root {
+  --color-neutral: 250, 248, 245;
+  --color-neutral-50: 255, 255, 255;
+  --color-neutral-100: 243, 238, 231;
+  --color-neutral-200: 227, 221, 212;
+  --color-neutral-300: 210, 202, 191;
+  --color-neutral-400: 172, 164, 155;
+  --color-neutral-500: 110, 102, 94;
+  --color-neutral-600: 91, 85, 80;
+  --color-neutral-700: 58, 51, 44;
+  --color-neutral-800: 30, 26, 22;
+  --color-neutral-900: 20, 17, 14;
+  --color-primary-50: 255, 246, 240;
+  --color-primary-100: 252, 233, 222;
+  --color-primary-200: 255, 201, 163;
+  --color-primary-300: 255, 178, 127;
+  --color-primary-400: 245, 145, 82;
+  --color-primary-500: 196, 71, 28;
+  --color-primary-600: 185, 60, 14;
+  --color-primary-700: 154, 52, 18;
+  --color-primary-800: 138, 44, 11;
+  --color-primary-900: 74, 30, 10;
+  --color-secondary-50: 238, 251, 248;
+  --color-secondary-100: 211, 244, 238;
+  --color-secondary-200: 166, 232, 221;
+  --color-secondary-300: 122, 217, 202;
+  --color-secondary-400: 92, 200, 184;
+  --color-secondary-500: 47, 165, 149;
+  --color-secondary-600: 22, 133, 121;
+  --color-secondary-700: 15, 107, 99;
+  --color-secondary-800: 12, 83, 77;
+  --color-secondary-900: 8, 59, 55;
+}

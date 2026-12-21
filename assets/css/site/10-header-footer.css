@@ -1,0 +1,208 @@
+/* ==========================================================================
+   10-header-footer.css: site header (layouts/partials/header/basic.html,
+   header/components/{mobile-menu,translations}.html) and footer
+   (layouts/partials/footer.html). Uses the tokens of 00-base.css.
+   Desktop menu from 880 px; below it the <details> mobile menu.
+   ========================================================================== */
+
+/* ---------- Header: sticky on every width ----------
+   baseof.html wraps the partial in a bare <header>, a direct child of body.
+   The negative margin lets its background cover the body gutters, so the
+   content scrolling under it does not show at the sides. */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  background: var(--bg);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--header-h);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.site-brand img { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.site-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-brand:hover { color: var(--accent); }
+
+.site-nav { display: none; }
+.site-nav ul { display: flex; gap: 1.625rem; margin: 0; padding: 0; list-style: none; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+
+.site-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-left: auto;
+}
+
+.site-lang {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.site-lang:hover { color: var(--accent); }
+
+/* Square icon button: theme switcher and the mobile menu toggle. */
+.site-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.site-icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.site-icon-btn { position: relative; }
+.site-icon-btn::after { content: ""; position: absolute; inset: -4px; } /* 44 px hit area at 36 px */
+.site-icon-btn .icon svg { width: 1em; height: 1em; }
+
+.theme-icon-dark { display: none; }
+html.dark .theme-icon-light { display: none; }
+html.dark .theme-icon-dark { display: block; }
+
+.site-cta { display: none; }
+
+/* ---------- Mobile menu ---------- */
+.site-menu > summary { list-style: none; }
+.site-menu > summary::-webkit-details-marker { display: none; }
+.site-menu-close { display: none; }
+.site-menu[open] .site-menu-open { display: none; }
+.site-menu[open] .site-menu-close { display: block; }
+
+.site-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 18px 24px -18px rgba(20, 17, 14, 0.35);
+}
+.site-menu-panel ul { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.site-menu-panel li a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-menu-panel li a[aria-current] { color: var(--accent); }
+.site-menu-lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-menu-lang:hover { color: var(--accent); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 880px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+  }
+  .site-nav { display: block; }
+  .site-tools { justify-self: end; gap: 0.875rem; }
+  .site-lang { display: inline-flex; }
+  .site-cta { display: inline-flex; }
+  .site-menu { display: none; }
+  .site-icon-btn { width: 36px; height: 36px; }
+}
+@media (min-width: 880px) and (pointer: coarse) {
+  .site-icon-btn { width: 44px; height: 44px; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 4.5rem;
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.90625rem;
+  line-height: 1.6;
+}
+.site-footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; }
+.site-footer-col:first-child { grid-column: 1 / -1; }
+.site-footer h2 { margin: 0 0 0.625rem; }
+.site-footer p { margin: 0 0 0.75rem; color: var(--ink-2); font-size: 0.875rem; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-footer li a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer-ext { margin-left: 0.2em; }
+.site-footer li a { overflow-wrap: anywhere; }
+.site-footer-book { width: 100%; }
+.site-footer .site-footer-note { margin: 0.875rem 0 0; font-size: var(--fs-meta); }
+.site-footer-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer-note a:hover { color: var(--accent); }
+
+@media (min-width: 768px) {
+  .site-footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+  .site-footer-col:first-child { grid-column: auto; }
+  .site-footer-book { width: auto; }
+  .site-footer li a { min-height: 28px; }
+}
+
+/* Header and footer are not part of a printed page (CV "Scarica PDF"). */
+@media print {
+  body > header, .site-footer { display: none; }
+}

@@ -1,134 +1,52 @@
-<div class="main-menu flex items-center w-full gap-2 py-4">
-  {{/* SINISTRA: Solo nome sito, niente immagine */}}
-  {{ if not .Site.Params.disableTextInHeader | default true }}
-    <a href="{{ "" | relLangURL }}" class="text-base font-bold truncate min-w-0 shrink">
-      {{ .Site.Title | markdownify }}
-    </a>
-  {{ end }}
+{{- /*
+  Site header (site original; params.toml sets header.layout = "basic", so the
+  theme's baseof.html renders this inside <header>, which 10-header-footer.css
+  makes sticky). Brand on the left, the main menu (menus.*.toml [[main]]) in
+  the middle, then the language link (label of the destination language), the
+  theme switcher and the "Scrivimi" button to /contact/.
+  Below 880 px the menu and the button move into header/components/mobile-menu.html.
+  The theme's appearance.js binds the switcher by its id (appearance-switcher)
+  and keeps its aria-label/title in sync with the footer.*_appearance strings.
+  Styles: assets/css/site/10-header-footer.css (.site-*).
+*/ -}}
+{{- $page := . -}}
+{{- $avatar := "" -}}
+{{- with resources.Get "img/hero_image.png" }}{{ $avatar = .Fill "64x64 webp q85" }}{{ end -}}
+<div class="site-header">
+  <a class="site-brand" href="{{ site.Home.RelPermalink }}">
+    {{- with $avatar }}
+      <img class="nozoom" src="{{ .RelPermalink }}" width="32" height="32" alt="">
+    {{- end }}
+    <span>{{ site.Title }}</span>
+  </a>
 
-  {{/* CENTRO: Menu principale (solo Chi sono, Progetti, Blog) - centrato vero */}}
-  <nav class="hidden md:flex items-center flex-1 justify-center">
-    {{ partial "header/components/desktop-menu.html" . }}
+  <nav class="site-nav" aria-label="{{ i18n "chrome.mainNav" }}">
+    <ul>
+      {{- range site.Menus.main }}
+        <li>
+          <a href="{{ .URL }}"
+            {{- if $page.IsMenuCurrent "main" . }} aria-current="page"
+            {{- else if $page.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>
+            {{- .Name -}}
+          </a>
+        </li>
+      {{- end }}
+    </ul>
   </nav>
 
-  {{/* DESTRA: Social icons + lang + theme toggle + mobile menu */}}
-  <div class="flex items-center ms-auto gap-x-1">
-    {{/* Social icons - GitHub */}}
-    {{ range .Site.Menus.main }}
-      {{ if and (eq .Identifier "github") .URL }}
-        <a
-          href="{{ .URL }}"
-          target="_blank"
-          rel="me"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
-          aria-label="GitHub"
-          title="GitHub">
-          {{ partial "icon.html" "github" }}
-        </a>
-      {{ end }}
-    {{ end }}
+  <div class="site-tools">
+    {{ partial "header/components/translations.html" (dict "page" $page "class" "site-lang") }}
 
-    {{/* Social icons - LinkedIn */}}
-    {{ range .Site.Menus.main }}
-      {{ if and (eq .Identifier "linkedin") .URL }}
-        <a
-          href="{{ .URL }}"
-          target="_blank"
-          rel="me"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
-          aria-label="LinkedIn"
-          title="LinkedIn">
-          {{ partial "icon.html" "linkedin" }}
-        </a>
-      {{ end }}
-    {{ end }}
+    <button id="appearance-switcher" class="site-icon-btn" type="button"
+      aria-label="{{ i18n "footer.dark_appearance" }}" title="{{ i18n "footer.dark_appearance" }}">
+      <span class="theme-icon-light">{{ partial "icon.html" "moon" }}</span>
+      <span class="theme-icon-dark">{{ partial "icon.html" "sun" }}</span>
+    </button>
 
-    {{/* Social icons - Email */}}
-    {{ range .Site.Menus.main }}
-      {{ if and (eq .Identifier "email") .URL }}
-        <a
-          href="{{ .URL }}"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
-          aria-label="Email"
-          title="Email">
-          {{ partial "icon.html" "envelope" }}
-        </a>
-      {{ end }}
-    {{ end }}
+    {{- with site.GetPage "/contact" }}
+      <a class="btn btn-primary btn-sm site-cta" href="{{ .RelPermalink }}">{{ i18n "chrome.cta" }}</a>
+    {{- end }}
 
-    {{/* Language selector */}}
-    {{ if .IsTranslated }}
-      <div class="hidden md:flex px-2">
-        {{ partial "header/components/translations.html" . }}
-      </div>
-    {{ end }}
-
-    {{/* Dark/Light mode toggle - SOLO DESKTOP */}}
-    {{ if .Site.Params.footer.showAppearanceSwitcher | default false }}
-      <button
-        id="appearance-switcher"
-        aria-label="{{ i18n "footer.dark_appearance" }}"
-        title="{{ i18n "footer.dark_appearance" }}"
-        type="button"
-        class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target">
-        <div class="flex items-center justify-center dark:hidden">
-          {{ partial "icon.html" "moon" }}
-        </div>
-        <div class="items-center justify-center hidden dark:flex">
-          {{ partial "icon.html" "sun" }}
-        </div>
-      </button>
-    {{ end }}
-
-    {{/* Mobile menu button - SOLO MOBILE */}}
-    <div class="flex md:hidden">
-      {{ partial "header/components/mobile-menu.html" . }}
-    </div>
+    {{ partial "header/components/mobile-menu.html" $page }}
   </div>
 </div>
-
-{{/* Sub-navigation menu (if configured) */}}
-{{ if .Site.Menus.subnavigation }}
-  <div
-    class="main-menu flex pb-3 flex-col items-end justify-between md:justify-start space-x-3">
-    <div class="hidden md:flex items-center space-x-3">
-      {{ range .Site.Menus.subnavigation }}
-        <a
-          href="{{ .URL }}"
-          {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-            target="_blank"
-          {{ end }}
-          class="flex items-center bf-icon-color-hover">
-          {{ if .Pre }}
-            <span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
-              {{ partial "icon.html" .Pre }}
-            </span>
-          {{ end }}
-          <span class="text-xs font-light" title="{{ .Title }}">
-            {{ .Name | markdownify }}
-          </span>
-        </a>
-      {{ end }}
-    </div>
-  </div>
-{{ end }}
-
-{{/* Highlight current menu area */}}
-{{ if .Site.Params.highlightCurrentMenuArea }}
-  <script>
-    (function () {
-      var mainmenu = document.querySelector(".main-menu");
-      if (!mainmenu) return;
-
-      var path = window.location.pathname;
-      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
-
-      links.forEach(function (link) {
-        var targets = link.querySelectorAll("span");
-        targets.forEach(function (el) {
-          el.classList.add("active");
-        });
-      });
-    })();
-  </script>
-{{ end }}

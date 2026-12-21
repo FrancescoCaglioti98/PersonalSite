@@ -1,24 +1,21 @@
-{{/* Override of Blowfish's translations.html: the language link now carries the language name as title and lang/hreflang. */}}
-{{ if .IsTranslated }}
-  <div class="translation nested-menu">
-    <button class="cursor-pointer flex items-center">
-      <span class="me-1">
-        {{ partial "icon.html" "language" }}
-      </span>
-      <span class="text-sm font-medium bf-icon-color-hover">
-        {{- i18n "global.language" | markdownify -}}
-      </span>
-    </button>
-    <ul class="menuhide">
-      <li class="rounded-xl backdrop-blur shadow-2xl p-2 flex flex-col gap-1">
-        {{ range .AllTranslations }}
-          <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" class="flex items-center bf-icon-color-hover px-3 py-1">
-            <span class="text-sm font-sm" title="{{ .Language.Label }}">
-              {{ .Language.Params.displayName | emojify }}
-            </span>
-          </a>
-        {{ end }}
-      </li>
-    </ul>
-  </div>
-{{ end }}
+{{- /*
+  Site original (replaces the theme's dropdown): one link to the other
+  language. It points to the translation of the current page, or to the other
+  language's home page when the page has none (404, untranslated pages).
+  The label names the DESTINATION language: "EN" on Italian pages, "IT" on
+  English ones (Language.Params.displayName), or with long=true the
+  chrome.otherLanguage string ("English version" / "Versione italiana"),
+  written in that language, hence lang/hreflang on the link.
+  Params: page (the current page), class (CSS class of the <a>), long (bool).
+*/ -}}
+{{- $page := .page -}}
+{{- $target := "" -}}
+{{- with $page.Translations }}{{ $target = index . 0 }}{{ end -}}
+{{- if not $target }}{{ with site.Home.Translations }}{{ $target = index . 0 }}{{ end }}{{ end -}}
+{{- with $target -}}
+  {{- $lang := .Language.Lang -}}
+  <a href="{{ .RelPermalink }}" class="{{ $.class }}" lang="{{ $lang }}" hreflang="{{ $lang }}"
+    {{- if not $.long }} aria-label="{{ .Language.Label }}" title="{{ .Language.Label }}"{{ end }}>
+    {{- if $.long }}{{ i18n "chrome.otherLanguage" }}{{ else }}{{ .Language.Params.displayName }}{{ end -}}
+  </a>
+{{- end -}}

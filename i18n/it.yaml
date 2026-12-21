@@ -56,3 +56,18 @@ contact:
 footer:
   dark_appearance: "Passa al tema scuro"
   light_appearance: "Passa al tema chiaro"
+
+# Site header and footer (layouts/partials/header/*, footer.html).
+# otherLanguage is the link to the other language, written in that language.
+chrome:
+  mainNav: "Menu principale"
+  menu: "Menu"
+  cta: "Scrivimi"
+  contactTitle: "Contatti"
+  contactText: "Per opportunità di lavoro, collaborazioni o due chiacchiere su backend e homelab."
+  book: "Prenota 30 minuti"
+  siteTitle: "Sito"
+  elsewhereTitle: "Altrove"
+  madeWith: "Fatto con {{ .Hugo }}"
+  otherLanguage: "English version"
+  newTab: "si apre in una nuova scheda"

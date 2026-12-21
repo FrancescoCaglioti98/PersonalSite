@@ -107,32 +107,63 @@ adding it to a menu, or add both in the same commit.
 
 `themes/blowfish` is a git submodule. Files under `layouts/` shadow
 `themes/blowfish/layouts/` at the same relative path; check the theme copy before
-writing a new override. Site CSS lives in `assets/css/custom.css` and is global,
-so the `.cv-*`, `.project-*` and `.contact-*` class families can be reused from
-any layout rather than duplicated. Icons not shipped by Blowfish go in
+writing a new override. Icons not shipped by Blowfish go in
 `assets/icons/` (e.g. `calendar.svg`) and work with `partial "icon.html"`.
 
-Contrast convention (WCAG AA, 4.5:1): in the light theme text uses
-`primary-800` or darker; `primary-500/600/700` are for borders, fills and
-icons only (`custom.css` remaps `.text-primary-500/600/700` and the prose link
-colour for the light theme). In the dark theme secondary text uses
-`neutral-400` (lightened in `custom.css` to 138,155,163, under `html.dark`
-only, because Blowfish defines the palette on `:root`) or lighter, never
-`neutral-500`. In the light theme `.text-neutral-400` is remapped to
-`neutral-500` (it was about 3.2:1 on white). Clickable icons in the header get
-`hit-target` (padding plus an equal negative margin) to reach 24x24 px without
-moving the layout: social icons, theme switcher, language button and the mobile
-hamburger. The "Autore" label of the author box is enlarged by a rule scoped to
-`.author`, not by redefining the `text-[0.6rem]` utility. The Tailscale article
-alert gets its readable colours from the shortcode parameters in the content
-(`cardColor`, `iconColor`, `textColor`), not from CSS.
+CSS: `head.html` bundles the scheme, the theme's compiled Tailwind, then
+`assets/css/custom.css` (the older `.cv-*`, `.project-*`, `.contact-*` classes),
+then every `assets/css/site/*.css` sorted by name, one file per area:
+`00-base.css` (tokens, fonts, type scale, shared classes, contrast remaps),
+`10-header-footer.css`, `20-home.css`, `30-cv.css`, `31-projects.css`,
+`40-blog.css`, `50-content.css`. A new file there is picked up without touching
+any template. Write new CSS with the semantic variables and classes documented
+at the top of `00-base.css` (`--bg`, `--surface`, `--ink`, `--ink-2`, `--accent`,
+`.btn`, `.chip`, `.mono-meta`, `.card-case`...), not with Tailwind utilities:
+Blowfish ships a precompiled Tailwind filtered on its own templates, so a
+utility the theme does not use (`grid-cols-2`, `w-20`, `md:grid-cols-4`) does
+not exist and silently does nothing. Site CSS is unlayered, so it beats the
+theme's utilities (they are in `@layer utilities`) regardless of specificity.
+
+Palette "Ruggine": `assets/css/schemes/ruggine.css` (`colorScheme = "ruggine"`)
+gives the theme's `--color-*` scales warm neutrals and a rust accent; body
+background and text come from `00-base.css` (FAF8F5 / 14110E). Fonts: IBM Plex
+Sans (400, 400 italic, 600) and Plex Mono (400, 500), self-hosted in
+`static/fonts/` (OFL), `@font-face` in `00-base.css`, Sans 400/600 preloaded in
+`extend-head.html`. Nothing is heavier than 600 (`--font-weight-bold/extrabold`
+are set to 600).
+
+Contrast convention (WCAG AA, 4.5:1), ratios in `00-base.css` and
+`ruggine.css`: every semantic text token passes on `--bg`, `--surface` and
+`--surface-2` in both themes. On the theme scales, light text may use
+`primary-500` to `-900` and `neutral-500` to `-900`; dark text uses `neutral-400`
+or lighter and `primary-400` or lighter. `00-base.css` remaps the theme's
+exceptions: `.text-neutral-400` to `neutral-500` in light, `dark:text-neutral-500`
+to `neutral-400`, `.text-primary-300` (heading anchors) to the accent in light,
+the dark prose lead. The "Autore" label of the author box is enlarged by a rule
+scoped to `.author`, not by redefining the `text-[0.6rem]` utility. The
+Tailscale article alert gets its readable colours from the shortcode parameters
+in the content (`cardColor`, `iconColor`, `textColor`), not from CSS.
+
+Header and footer are site originals. `params.toml` sets `header.layout =
+"basic"`, so baseof renders `partials/header/basic.html` (brand, `[[main]]` menu,
+language link, theme switcher `#appearance-switcher`, "Scrivimi" button) inside a
+`<header>` that `10-header-footer.css` makes sticky; `body` is no longer
+`h-screen` (sticky would stop after one screen) and is capped at the 1080 px
+container plus gutters. Below 880 px the menu is a `<details>` in
+`header/components/mobile-menu.html` (works without JS). `translations.html`
+is a single link to the other language, labelled with the destination
+(`EN`/`IT`, or "English version" in the footer), falling back to the other
+home page. `footer.html` has three columns: Contatti (Calendly popup), Sito
+(`[[footer]]` menu + RSS), Altrove (`[[social]]` menu). Their strings are the
+`chrome.*` i18n keys.
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
 sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,
 related-inline,extend-head,extend-head-uncached,social-meta,social-image}.html`,
 `partials/home/{custom,featured-projects}.html`, `partials/social/internal.html`,
-`partials/header/basic.html`, `partials/header/components/desktop-menu.html` and
-`partials/related.html` (the last three are rewritten, they share only the path
+`partials/footer.html`, `partials/header/basic.html`,
+`partials/header/components/{mobile-menu,translations}.html` and
+`partials/related.html` (the last five are rewritten, they share only the path
 with the theme), and `_partials/_funcs/get-page-images.html`, which replaces a
 template embedded in Hugo (not in the theme; Hugo 0.161 looks for it under
 `layouts/_partials/`, not `layouts/partials/`) and returns an empty `slice`:
@@ -151,14 +182,10 @@ comment that says so). Re-copy them from the theme when it is updated and
 reapply only the change:
 
 - `partials/head.html`: home title from `params.homeTitle`; `zoom.min.umd.js`
-  loaded with `defer` (`appearance.js` stays blocking on purpose); `social-meta.html`
+  loaded with `defer` (`appearance.js` stays blocking on purpose; `footer.html`
+  calls `mediumZoom()` on `DOMContentLoaded`); `social-meta.html`
   replaces the theme's opengraph/twitter_cards calls and the `defaultSocialImage`
-  fallback.
-- `partials/footer.html`: `mediumZoom()` runs on `DOMContentLoaded` (zoom is deferred).
-- `partials/header/components/mobile-menu.html`: `hit-target` on the theme
-  switcher and on the hamburger label.
-- `partials/header/components/translations.html`: language link has `lang`/`hreflang`
-  and the language label as title.
+  fallback; `assets/css/site/*.css` appended to the bundle.
 - `partials/home/hero.html`: `alt=""` on the decorative image, `hero-veil` and
   `hero-subtitle` classes (light-theme contrast in `custom.css`), and the
   recent-articles block removed (`home/custom.html` composes it).
@@ -212,19 +239,19 @@ targeting to the US.
 ## Calendly
 
 The event URL is `calendlyUrl` in `params.toml`. Nothing from Calendly is in the
-initial page: `extend-head.html` defines `loadCalendly()`, which injects
-`widget.css`/`widget.js` on demand. The floating "Book a call" badge is created
-after the window load (idle) on every page except the home page, where Calendly
-is never downloaded, and any page that sets `window.hideCalendlyBadge = true`.
-The contact page does, because it has its own button: an `<a href>` to the
-Calendly page (`target=_blank`, so it works without JavaScript) whose `onclick`
-calls `openCalendlyPopup(this.href, event)`. That prevents the navigation, loads
+initial page and there is no floating badge: `extend-head.html` defines
+`loadCalendly()`, which injects `widget.css`/`widget.js` on demand, and
+`openCalendlyPopup()`. Two buttons use it, "Prenota 30 minuti" in the footer
+and the one on the contact page: each is an `<a href>` to the Calendly page
+(`target=_blank`, so it works without JavaScript) whose `onclick` calls
+`openCalendlyPopup(this.href, event)`. That prevents the navigation, loads
 the widget and opens the popup; an `opening` flag ignores further clicks until
 the popup is open (or the load failed), so a double click opens one popup;
 Cmd/Ctrl/Shift+click is deliberately not handled. If the load fails it sets `location.href` to the
 URL (a navigation, so no popup blocker). `loadCalendly()` resolves only when both
 CSS and JS have loaded and, after an error, removes the nodes so a retry does not
-duplicate them. The badge uses dark text (`#0f172a`) on `#b6c0cc` for a 9:1 contrast.
+duplicate them. `window.hideCalendlyBadge`, still set by `contact.html`, no
+longer does anything.
 An inline embed was tried and dropped: on the free plan its colors cannot be
 changed, so it is a white block on the dark theme.
 

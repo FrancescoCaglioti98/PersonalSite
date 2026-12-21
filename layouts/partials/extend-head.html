@@ -1,9 +1,15 @@
-{{/* Calendly, loaded on demand: no widget.css/widget.js in the initial page. The
-     floating badge appears after the window load (idle) on every page except
-     the home page and pages that set window.hideCalendlyBadge. The popup button
-     on /contact/ is a real link to Calendly; its onclick calls openCalendlyPopup(),
-     which loads the widget on first click (if that fails the page navigates to the URL).
-     While a popup is opening further clicks are ignored (one popup, not two). */}}
+{{/* Fonts: only the two IBM Plex Sans faces used above the fold are preloaded
+     (the @font-face rules are in assets/css/site/00-base.css, font-display: swap).
+     The URLs must match the CSS ones exactly, crossorigin included. */}}
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+
+{{/* Calendly, loaded on demand: no widget.css/widget.js in the initial page and
+     no floating badge. The "Prenota 30 minuti" button in the footer and the one
+     on /contact/ are real links to Calendly; their onclick calls
+     openCalendlyPopup(), which loads the widget on first click (if that fails
+     the page navigates to the URL). While a popup is opening further clicks are
+     ignored (one popup, not two). */}}
 <script>
   (function () {
     var loading;
@@ -37,7 +43,7 @@
       return loading;
     }
 
-    // Used by the <a href> button on /contact/. Without JS the link opens
+    // Used by the <a href> buttons in the footer and on /contact/. Without JS the link opens
     // Calendly in a new tab by itself. With JS the click is cancelled and the
     // popup opens once the widget is ready; if loading fails the current tab
     // navigates to the URL (a navigation, not window.open, so it can never be
@@ -60,27 +66,5 @@
       });
       return false;
     };
-
-    var path = window.location.pathname;
-    var isHome = (path === '/' || path === '/en/' || path === '');
-    if (isHome) return;
-
-    function showBadge() {
-      if (window.hideCalendlyBadge) return;
-      loadCalendly().then(function (Calendly) {
-        Calendly.initBadgeWidget({
-          url: '{{ site.Params.calendlyUrl }}?hide_event_type_details=1&hide_gdpr_banner=1',
-          text: '{{ i18n "projects.calendlyText" }}',
-          color: '#b6c0cc',
-          textColor: '#0f172a',
-          branding: true
-        });
-      }, function () {});
-    }
-    window.addEventListener('load', function () {
-      if (window.hideCalendlyBadge) return;
-      if ('requestIdleCallback' in window) requestIdleCallback(showBadge, { timeout: 3000 });
-      else setTimeout(showBadge, 1500);
-    });
   })();
 </script>
