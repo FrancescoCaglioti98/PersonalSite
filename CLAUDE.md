@@ -168,7 +168,7 @@ home page. `footer.html` has three columns: Contatti (Calendly popup), Sito
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
 sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,
-related-inline,extend-head,extend-head-uncached,social-meta,social-image}.html`,
+extend-head,extend-head-uncached,social-meta,social-image}.html`,
 `partials/home/{custom,featured-projects}.html`, `partials/social/internal.html`,
 `partials/footer.html`, `partials/header/basic.html`,
 `partials/header/components/{mobile-menu,translations}.html` and
@@ -183,7 +183,7 @@ twitter:image come from `social-meta.html` anyway.
 non-home page as an `Article`; here there is one `Person` (`#person`, data in
 `[person]` in `params.toml`) that the home page (`WebSite`), the CV
 (`ProfilePage`, named "<Title> · <site title>" like the `<title>`), articles
-(`BlogPosting`, whose `image` is an `ImageObject` with the 1200x630 JPEG from
+(`BlogPosting`, whose `image` is an `ImageObject` with the generated 1200x630 cover from
 `social-image.html`) and other pages (`WebPage`) point to.
 
 The rest are copies of the theme file with a small change (most start with a
@@ -198,10 +198,10 @@ reapply only the change:
 - `partials/home/hero.html`: `alt=""` on the decorative image, `hero-veil` and
   `hero-subtitle` classes (light-theme contrast in `custom.css`), and the
   recent-articles block removed (`home/custom.html` composes it).
-- `partials/hero/basic.html` and `partials/article-link/{card,card-related,simple,_shortcode}.html`:
-  featured images resized to WebP, thumbnails get `alt=""`; `$featuredURL =
-  .RelPermalink` only in the branch that does not resize (svg or optimization
-  disabled), so the original is not published when the variant is used.
+- `partials/hero/basic.html`: featured images resized to WebP, `alt=""`; unused now
+  (`showHero = false`). `partials/article-link/{card,_shortcode}.html` are copies
+  with the featured-image lookup switched off (`{{ if false }}`): articles have no
+  featured image any more, so no WebP variant of one is published.
 - `_default/_markup/render-image.html`: `./` stripped from paths before the
   resource lookup; `srcset` uses the real width of each variant and never lists
   one wider than the original.
@@ -213,29 +213,32 @@ reapply only the change:
 Never commit large originals as-is. The homepage background
 (`assets/img/homepage_background.jpg`) is 1800 px, JPEG q50, EXIF stripped: keep
 that when replacing it (`sips -Z 1800 -s formatOptions 50`, then remove the
-APP1/APP13 segments). Featured images (`featured*`, `cover*`, `thumbnail*`
-beside an article's `index.md`) are served as WebP by copies of the theme's
-`hero/basic.html` and `article-link/{card,card-related,simple,_shortcode}.html`
-(thumbnails have `alt=""`, they are decorative). `_default/_markup/render-image.html`
+APP1/APP13 segments). Articles no longer use featured images: the files
+`featured*` beside an article's `index.md` are leftovers that no template reads
+(`showHero = false`, cards never look one up). `_default/_markup/render-image.html`
 is the theme hook with `./` stripped from paths, which otherwise never match the
 page resource and lose width/height/srcset.
 
-Social images come from `partials/social-image.html`: a 1200x630 JPEG
-(`Fill ... q80`) of the page's featured/cover/thumbnail image. It is used by
-`social-meta.html` (og:image, twitter:image; pages without a featured image get a
-card made of the homepage background plus `img/hero_image.png`), by the
-`BlogPosting` schema and by `<media:content>` in `_default/rss.xml`. Never
-reference the originals. `social-image.html` uses the
-same globs and order as the theme (`*feature*`, `*cover*`, `*thumbnail*`).
+Article covers are generated, not drawn: `partials/social-image.html` returns a
+1200x630 JPEG (q82, about 40 KB) per article, made with `images.Text` on
+`assets/img/social-bg.png` (Ruggine dark ground with the accent bar): title
+wrapped by hand (images.Text does not wrap), "fcaglioti.cc", the red panda and
+the author line. Font: `assets/fonts/IBMPlexSans-SemiBold.ttf` if it exists,
+otherwise Hugo's default font; adding the TTF needs no code change. It returns ""
+for every page that is not an article. It feeds `social-meta.html` (og:image,
+twitter:image; pages without one get a card made of the homepage background plus
+`img/hero_image.png`), the `BlogPosting` schema and `<media:content>` in
+`_default/rss.xml`; the cover is not shown in the article itself. Never reference
+the originals.
 `social-meta.html` rewrites `og:title` and `twitter:title` as "Title · site
 title" on the CV only (`eq .Layout "cv"`, IT and EN); everywhere else they keep
 the theme's plain title, because Umami uses `og:title` for its events and the
 statistics would change. There is no `defaultSocialImage` param any more.
 
-Originals of page bundles (the featured images) are not published:
+Originals of page bundles (the leftover featured images) are not published:
 `content/Article/_index.md` and `_index.en.md` have `cascade: build:
 publishResources: false`, which applies to every article bundle, plus the
-`get-page-images` override and the `$featuredURL` change described above.
+`get-page-images` override described above.
 Inline images used by `render-image.html` (`data-zoom-src`, `srcset`) stay
 published, because those are the ones the page links. When adding an image to
 a bundle that no template links, check `public/` for it.
@@ -288,3 +291,21 @@ See "Convenzioni per gli articoli" in `README.md` — no emoji, both language
 versions, `draft: true` until ready, informal first person with the mistakes left
 in. The tone of existing articles is deliberate; changes to articles should be
 corrections and additions, not rewrites of voice.
+
+## Blog layout
+
+`layouts/article/{list,single}.html` are site originals for the Article section
+(not copies of the theme's; the theme's `_default/{list,single}.html` still serve
+everything else). The list is text only (`partials/article-link/simple.html`: date
+in mono, title, description, reading time, three tags; it is also what the
+homepage recent list and the tag pages render). The article page has breadcrumb,
+H1, standfirst (`description`), mono meta row, reading-width body, "In questo
+articolo" TOC on the side from 1000 px (a folded `<details>` above the text below),
+then `partials/article/author-box.html` (panda, one line, CV and contact buttons,
+LinkedIn / email / copy link; the copy button is `hidden` until a tiny inline
+script shows it) and `partials/article-pagination.html` (previous/next). Related
+articles are off (`showRelatedContent = false`: two unrelated articles would only
+be noise); `partials/related.html` is a sober list ready for when there are more.
+Strings: `blog.*` in i18n. Styles: `assets/css/site/40-blog.css`. The alert
+shortcode in the Tailscale article uses its default look, restyled in
+`40-blog.css` (Hugo strips `var()` from the shortcode's colour parameters).

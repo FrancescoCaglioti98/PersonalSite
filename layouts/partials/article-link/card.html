@@ -12,7 +12,8 @@
 {{ $thumbnailAspectRatio := site.Params.thumbnailAspectRatio | default "1.5" }}
 {{ $thumbnailAspectRatio = replaceRE "[^0-9.]" "" $thumbnailAspectRatio }}
 {{ if eq $thumbnailAspectRatio "" }}{{ $thumbnailAspectRatio = "1.5" }}{{ end }}
-{{ if not .Params.hideFeatureImage }}
+{{/* Redesign: articles have no featured image any more (their cover is generated for social only), so cards never look one up. */}}
+{{ if false }}
   {{/* frontmatter */}}
   {{ with $page }}
     {{ $p := . }}

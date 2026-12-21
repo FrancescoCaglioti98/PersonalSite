@@ -35,7 +35,8 @@
 {{ $page := $target }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
-{{ if not $target.Params.hideFeatureImage }}
+{{/* Redesign: articles have no featured image any more (their cover is generated for social only), so cards never look one up. */}}
+{{ if false }}
   {{/* frontmatter */}}
   {{ with $page }}
     {{ $p := . }}
