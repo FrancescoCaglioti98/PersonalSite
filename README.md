@@ -28,8 +28,6 @@ di output.
 Il tema è un submodule git. Dopo un clone serve `git submodule update --init
 --recursive`, e per aggiornarlo `git submodule update --remote`.
 
-Lo script `deploy.sh` in root è deprecato: il deploy passa dalla GitHub Action.
-
 ## Deploy
 
 Il deploy è automatico: ogni push su `main` triggera la GitHub Action che builda il sito e fa force-push del contenuto di `public/` sul branch `deploy`. Cloudflare Workers riprende da lì e pubblica il sito.
