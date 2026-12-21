@@ -34,7 +34,7 @@
     {{ with site.Params.calendlyUrl }}
       <div class="contact-calendly-popup">
         <button type="button" class="contact-calendly-button"
-          onclick="Calendly.initPopupWidget({ url: '{{ printf "%s?hide_gdpr_banner=1" . }}' }); return false;">
+          onclick="return openCalendlyPopup('{{ printf "%s?hide_gdpr_banner=1" . }}');">
           <span class="contact-calendly-button-icon">{{ partial "icon.html" "calendar" }}</span>
           {{ i18n "contact.calendlyTitle" }}
         </button>

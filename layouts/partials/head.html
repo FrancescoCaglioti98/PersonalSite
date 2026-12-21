@@ -1,8 +1,12 @@
 {{/*
-  Copy of themes/blowfish/layouts/partials/head.html with one change: the home
+  Copy of themes/blowfish/layouts/partials/head.html with two changes. First: the home
   page title uses params.homeTitle (languages.*.toml) instead of the bare site
   title, so search results show the role next to the name. When the theme is
-  updated, re-copy its head.html and reapply only this change.
+  updated, re-copy its head.html and reapply only these changes.
+
+  Second change: zoom.min.umd.js is loaded with defer (it only matters once the
+  page is parsed). The matching footer.html override calls mediumZoom() on
+  DOMContentLoaded. js/appearance.js stays blocking on purpose (no theme flash).
 */}}
 <head>
   <meta charset="utf-8">
@@ -163,7 +167,7 @@
   {{ end }}
   {{ if not .Site.Params.disableImageZoom | default true }}
     {{ $zoomJS := resources.Get "lib/zoom/zoom.min.umd.js" | resources.Fingerprint $alg }}
-    <script src="{{ $zoomJS.RelPermalink }}" integrity="{{ $zoomJS.Data.Integrity }}"></script>
+    <script defer src="{{ $zoomJS.RelPermalink }}" integrity="{{ $zoomJS.Data.Integrity }}"></script>
   {{ end }}
   {{ $showReadingProgress := site.Params.article.showReadingProgress | default false }}
   {{ if isset .Params "showreadingprogress" }}
