@@ -1,5 +1,5 @@
 ---
-title: "Multi-Tenant con Laravel: Isolamento Dati e Global Scope"
+title: "Laravel Multi-Tenant: Isolamento Dati"
 date: 2026-05-11
 description: "Come ho isolato i dati dei clienti in un SaaS B2B multi-tenant con Laravel: database condiviso, Global Scope, TenantContext, test e il buco del context vuoto."
 draft: false

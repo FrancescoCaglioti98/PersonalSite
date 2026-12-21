@@ -13,9 +13,9 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
   {{ range slice "backend" "database" "quality" "go" }}
     <div class="{{ $card }}">
-      <h4 class="font-bold mb-1 text-neutral-800 dark:text-neutral-100">
+      <h3 class="font-bold mb-1 text-neutral-800 dark:text-neutral-100">
         {{ i18n (printf "homepage.skills.%s" .) }}
-      </h4>
+      </h3>
       <p class="text-sm text-neutral-600 dark:text-neutral-400">
         {{ i18n (printf "homepage.skills.%sDesc" .) }}
       </p>
@@ -36,9 +36,9 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   {{ range slice "homelab" "selfhosting" "writing" }}
     <div class="{{ $card }}">
-      <h4 class="font-bold mb-1 text-neutral-800 dark:text-neutral-100">
+      <h3 class="font-bold mb-1 text-neutral-800 dark:text-neutral-100">
         {{ i18n (printf "homepage.hobbies.%s" .) }}
-      </h4>
+      </h3>
       <p class="text-sm text-neutral-600 dark:text-neutral-400">
         {{ i18n (printf "homepage.hobbies.%sDesc" .) }}
       </p>

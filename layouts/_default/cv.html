@@ -13,7 +13,7 @@
 
     <header id="single_header" class="mt-5 max-w-prose">
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        {{ .Title | emojify }}
+        {{ site.Params.author.name | default .Title | emojify }}
       </h1>
       {{ with .Params.subtitle }}
         <p class="mt-1 mb-1 text-lg text-neutral-700 dark:text-neutral-300">{{ . }}</p>

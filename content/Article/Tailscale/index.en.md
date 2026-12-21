@@ -1,12 +1,11 @@
 ---
-title: "Tailscale VPN: Complete HomeLab Setup Guide"
+title: "Tailscale VPN: HomeLab Setup Guide"
 date: 2025-09-24
 description: "Set up Tailscale VPN to securely access your HomeLab services from anywhere. Step-by-step guide with Proxmox, Nginx Proxy Manager, and Cloudflare."
 draft: false
 categories: ["homelab", "vpn", "tailscale"]
 tags: ["tailscale", "vpn", "homelab", "nginx", "proxmox", "cloudflare", "wireguard", "self-hosting"]
 keywords: ["tailscale", "VPN", "home lab", "self-hosting", "nginx proxy manager", "proxmox", "wireguard", "subnet routing", "exit node", "cloudflare tunnel"]
-socialImage: "img/tailscale-social.png"
 showAuthorBottom: true
 showHero: true
 sitemap:
