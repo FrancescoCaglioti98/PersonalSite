@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Some projects I've worked on"
+description: "Projects I've worked on: a multi-tenant Laravel SaaS, my homelab, this site and an integration with the Office 365 Graph API."
 date: 2025-01-01
 draft: false
 layout: "projects"

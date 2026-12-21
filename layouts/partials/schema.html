@@ -1,0 +1,46 @@
+{{/*
+  Overrides the theme's schema.html. The theme marks every non-home page as an
+  Article and describes the author with a bare name. Here the author is one
+  Person (id "#person") with role, photo and profiles, which the home page,
+  the CV, the articles and the other pages all point to.
+*/}}
+{{- $home := site.Home.Permalink -}}
+{{- $iso := "2006-01-02T15:04:05-07:00" -}}
+{{- $author := site.Params.Author -}}
+{{- $p := site.Params.person -}}
+{{- $personId := printf "%s#person" $home -}}
+{{- $websiteId := printf "%s#website" $home -}}
+{{- $personRef := dict "@id" $personId -}}
+
+{{- $person := dict "@type" "Person" "@id" $personId "name" $author.name "url" $home -}}
+{{- with $author.image }}{{ $person = merge $person (dict "image" .) }}{{ end -}}
+{{- with $author.email }}{{ $person = merge $person (dict "email" (printf "mailto:%s" .)) }}{{ end -}}
+{{- with $p.jobTitle }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end -}}
+{{- with $p.worksFor }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+{{- with $p.knowsAbout }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
+{{- with $p.sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $website := dict "@type" "WebSite" "@id" $websiteId "name" site.Title "url" $home "inLanguage" site.Language.Locale "publisher" $personRef -}}
+  {{- with site.Params.description }}{{ $website = merge $website (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $website $person -}}
+{{- else if eq .Layout "cv" -}}
+  {{- $profile := dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) "mainEntity" $personRef -}}
+  {{- with .Description }}{{ $profile = merge $profile (dict "description" .) }}{{ end -}}
+  {{- with .Lastmod }}{{ $profile = merge $profile (dict "dateModified" (.Format $iso)) }}{{ end -}}
+  {{- $graph = slice $profile $person -}}
+{{- else if and .IsPage (eq (lower .Section) "article") -}}
+  {{- $article := dict "@type" "BlogPosting" "@id" .Permalink "url" .Permalink "headline" .Title "inLanguage" site.Language.Locale "mainEntityOfPage" .Permalink "author" $personRef "publisher" $personRef "isPartOf" (dict "@id" $websiteId) "wordCount" .WordCount -}}
+  {{- with .Description }}{{ $article = merge $article (dict "description" .) }}{{ end -}}
+  {{- with .PublishDate }}{{ $article = merge $article (dict "datePublished" (.Format $iso)) }}{{ end -}}
+  {{- with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format $iso)) }}{{ end -}}
+  {{- with (.Keywords | default .Params.tags) }}{{ $article = merge $article (dict "keywords" .) }}{{ end -}}
+  {{- with .Resources.GetMatch "*feature*" }}{{ $article = merge $article (dict "image" .Permalink) }}{{ end -}}
+  {{- $graph = slice $article $person -}}
+{{- else -}}
+  {{- $page := dict "@type" "WebPage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) "about" $personRef -}}
+  {{- with (.Params.summary | default .Description) }}{{ $page = merge $page (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $page $person -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -1,6 +1,7 @@
 ---
 title: "Uses"
 description: "Gli strumenti che uso per scrivere codice e il mio homelab"
+summary: "Gli strumenti di Francesco Caglioti: PhpStorm, Neovim, kitty e Starship per il codice, e un homelab con ZimaOS, Tailscale, Caddy e Immich."
 date: 2026-12-21
 draft: false
 layout: "uses"

@@ -10,7 +10,7 @@ title = "Francesco Caglioti"
   rtl = false
   dateFormat = ":date_long"
   logo = "img/hero_image.png"
-  description = "Software Engineer in Iliad Italia. Scrivo di multi-tenancy, isolamento dei dati e testing di sistemi distribuiti."
+  description = "Francesco Caglioti, software engineer backend: PHP, Symfony e Go in Iliad Italia. Scrivo di homelab, self-hosting e di quello che imparo lavorando."
   # secondaryLogo = "img/secondary-logo.png"
   #copyright = "Copy, _right?_ :thinking_face:"
 

@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-description: "Articoli e appunti"
+description: "Articoli su backend, homelab e self-hosting: problemi veri, come li ho risolti e cosa è andato storto lungo la strada."
 sitemap:
   priority: 0.9
   changefreq: weekly

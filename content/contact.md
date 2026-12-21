@@ -1,6 +1,7 @@
 ---
 title: "Contatti"
 description: "Come raggiungermi"
+summary: "Come contattare Francesco Caglioti, software engineer backend: email, LinkedIn, GitHub oppure una call di 30 minuti da prenotare su Calendly."
 date: 2026-12-21
 draft: false
 layout: "contact"

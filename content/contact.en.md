@@ -1,6 +1,7 @@
 ---
 title: "Contact"
 description: "How to reach me"
+summary: "How to reach Francesco Caglioti, backend software engineer: email, LinkedIn, GitHub or a 30-minute call booked through Calendly."
 date: 2026-12-21
 draft: false
 layout: "contact"

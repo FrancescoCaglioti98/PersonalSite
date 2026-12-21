@@ -140,3 +140,10 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   websiteid = "487f74ab-411e-4af5-8ba1-2f68421b3040"
   domain = "cloud.umami.is"
   enableTrackEvent = true
+
+# Structured data about the author (layouts/partials/schema.html)
+[person]
+  jobTitle = "Software Engineer"
+  worksFor = "Iliad Italia"
+  knowsAbout = ["PHP", "Symfony", "Go", "PostgreSQL", "Docker", "Self-hosting"]
+  sameAs = ["https://linkedin.com/in/frcaglioti", "https://github.com/FrancescoCaglioti98"]

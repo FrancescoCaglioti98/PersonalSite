@@ -1,6 +1,6 @@
 ---
 title: "Progetti"
-description: "Alcuni progetti su cui ho lavorato"
+description: "Progetti a cui ho lavorato: un SaaS multi-tenant in Laravel, il mio homelab, questo sito e un'integrazione con le Graph API di Office 365."
 date: 2025-01-01
 draft: false
 layout: "projects"
