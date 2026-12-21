@@ -36,7 +36,7 @@
               {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>
             {{ if not $disableHeroImageFilter }}
               <div
-                class="absolute inset-0 bg-gradient-to-r from-primary-500 to-secondary-600 dark:from-primary-600 dark:to-secondary-800 mix-blend-multiply"></div>
+                class="hero-veil absolute inset-0 bg-gradient-to-r from-primary-500 to-secondary-600 dark:from-primary-600 dark:to-secondary-800 mix-blend-multiply"></div>
             {{ else }}
               <div
                 class="absolute inset-0 from-primary-500 to-secondary-600 dark:from-primary-600 dark:to-secondary-800 mix-blend-multiply"></div>
@@ -76,7 +76,7 @@
               {{ .Site.Params.Author.name | default .Site.Title }}
             </h1>
             {{ with .Site.Params.Author.headline }}
-              <h2 class="mt-0 mb-0 text-xl text-neutral-300">
+              <h2 class="hero-subtitle mt-0 mb-0 text-xl text-neutral-300">
                 {{ . | markdownify }}
               </h2>
             {{ end }}
