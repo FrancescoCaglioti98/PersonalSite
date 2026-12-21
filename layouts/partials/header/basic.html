@@ -20,7 +20,7 @@
           href="{{ .URL }}"
           target="_blank"
           rel="me"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1"
+          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
           aria-label="GitHub"
           title="GitHub">
           {{ partial "icon.html" "github" }}
@@ -35,7 +35,7 @@
           href="{{ .URL }}"
           target="_blank"
           rel="me"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1"
+          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
           aria-label="LinkedIn"
           title="LinkedIn">
           {{ partial "icon.html" "linkedin" }}
@@ -48,7 +48,7 @@
       {{ if and (eq .Identifier "email") .URL }}
         <a
           href="{{ .URL }}"
-          class="text-xl bf-icon-color-hover hidden md:flex px-1"
+          class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target"
           aria-label="Email"
           title="Email">
           {{ partial "icon.html" "envelope" }}
@@ -70,7 +70,7 @@
         aria-label="{{ i18n "footer.dark_appearance" }}"
         title="{{ i18n "footer.dark_appearance" }}"
         type="button"
-        class="text-xl bf-icon-color-hover hidden md:flex px-1">
+        class="text-xl bf-icon-color-hover hidden md:flex px-1 hit-target">
         <div class="flex items-center justify-center dark:hidden">
           {{ partial "icon.html" "moon" }}
         </div>

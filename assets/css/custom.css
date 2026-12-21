@@ -468,3 +468,65 @@
   color: rgba(var(--color-neutral-500), 1);
 }
 .dark .contact-calendly-hint { color: rgba(var(--color-neutral-400), 1); }
+
+/* ============================================================
+   Accessibility: contrast (WCAG AA) and touch targets (WCAG 2.2 SC 2.5.8)
+   Convention: in the light theme text uses primary-800 or darker
+   (4.64:1 on white); primary-500/600/700 stay for borders, fills and
+   icons only. In the dark theme, secondary text uses neutral-400
+   (lightened below) or lighter, never neutral-500.
+   ============================================================ */
+
+/* Dark scheme: lighten neutral-400 from 129,146,154 (4.39:1 on the
+   38,44,47 background) to 4.92:1. It is the colour of all secondary text. */
+:root { --color-neutral-400: 138, 155, 163; }
+
+/* Touch targets: grow the clickable area to at least 24x24 px with
+   padding, and cancel it with a negative margin so the header layout
+   does not change. */
+.hit-target { padding-block: 0.25rem; margin-block: -0.25rem; }
+#appearance-switcher-mobile.hit-target { padding: 0.25rem; margin: -0.25rem; }
+.translation > button { padding-block: 0.25rem; margin-block: -0.25rem; }
+
+/* Author box label: 9.6 px was too small to read. */
+.text-\[0\.6rem\] { font-size: 0.7rem; line-height: 0.875rem; }
+
+/* Dark theme: neutral-500 is 2.56:1, use neutral-400 for text. */
+.dark .cv-experience-meta,
+.dark .project-period,
+.dark .contact-channel-label,
+.dark .contact-calendly-hint { color: rgba(var(--color-neutral-400), 1); }
+
+/* Light theme: primary-500/600/700 are 2.2-3.5:1 on white, so text
+   uses primary-800 (4.64:1). */
+html:not(.dark) .text-primary-500,
+html:not(.dark) .text-primary-600,
+html:not(.dark) .text-primary-700 { color: rgba(var(--color-primary-800), 1); }
+html:not(.dark) .prose:not(.prose-invert) { --tw-prose-links: rgba(var(--color-primary-800), 1); }
+html:not(.dark) .prose:not(.prose-invert) a:hover,
+html:not(.dark) .hover\:text-primary-600:hover { color: rgba(var(--color-primary-900), 1); }
+html:not(.dark) .cv-current-label,
+html:not(.dark) .project-role-label,
+html:not(.dark) .project-results-title,
+html:not(.dark) .project-link { color: rgba(var(--color-primary-800), 1); }
+html:not(.dark) .project-link:hover { color: rgba(var(--color-primary-900), 1); }
+html:not(.dark) .contact-calendly-button {
+  background: rgba(var(--color-primary-800), 1);
+  border-color: rgba(var(--color-primary-700), 1);
+}
+html:not(.dark) .contact-calendly-button:hover { background: rgba(var(--color-primary-900), 1); }
+
+/* Alert with inline colours (Tailscale article): #f1faee on #e63946 is
+   3.9:1. Darken the card to #c1121f (5.82:1) and make the icon light,
+   because navy cannot reach 3:1 on a background that supports light text. */
+div[style*="#e63946"] { background-color: #c1121f !important; }
+div[style*="#e63946"] > span[style*="#1d3557"] { color: #f1faee !important; }
+
+/* Home hero, light theme: the primary-500 -> secondary-600 veil let the
+   subtitle fall to 1.9:1 over the bright part of the photo. A slightly
+   darker veil and white text give 6:1 in the worst case (measured by
+   sampling the image under the text). The dark theme is unchanged. */
+html:not(.dark) .hero-veil {
+  background-image: linear-gradient(to right, rgba(var(--color-primary-700), 1), rgba(var(--color-secondary-700), 1));
+}
+html:not(.dark) .hero-subtitle { color: #fff; }

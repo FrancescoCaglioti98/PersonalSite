@@ -112,6 +112,16 @@ so the `.cv-*`, `.project-*` and `.contact-*` class families can be reused from
 any layout rather than duplicated. Icons not shipped by Blowfish go in
 `assets/icons/` (e.g. `calendar.svg`) and work with `partial "icon.html"`.
 
+Contrast convention (WCAG AA, 4.5:1): in the light theme text uses
+`primary-800` or darker; `primary-500/600/700` are for borders, fills and
+icons only (`custom.css` remaps `.text-primary-500/600/700` and the prose link
+colour for the light theme). In the dark theme secondary text uses
+`neutral-400` (lightened in `custom.css` to 138,155,163) or lighter, never
+`neutral-500`. Clickable icons in the header get `hit-target` (padding plus an
+equal negative margin) to reach 24x24 px without moving the layout.
+`layouts/partials/header/components/mobile-menu.html` is a copy of the theme
+file with only that class added on the theme switcher.
+
 Two overrides are whole copies of theme files and must be re-synced when the
 theme is updated:
 
