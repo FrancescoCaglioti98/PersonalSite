@@ -474,22 +474,33 @@
    Convention: in the light theme text uses primary-800 or darker
    (4.64:1 on white); primary-500/600/700 stay for borders, fills and
    icons only. In the dark theme, secondary text uses neutral-400
-   (lightened below) or lighter, never neutral-500.
+   (lightened below, dark theme only) or lighter, never neutral-500.
+   In the light theme text-neutral-400 is remapped to neutral-500.
    ============================================================ */
 
-/* Dark scheme: lighten neutral-400 from 129,146,154 (4.39:1 on the
-   38,44,47 background) to 4.92:1. It is the colour of all secondary text. */
-:root { --color-neutral-400: 138, 155, 163; }
+/* Dark theme only: lighten neutral-400 from 129,146,154 (4.39:1 on the
+   38,44,47 background) to 4.92:1. It is the colour of all secondary text.
+   Blowfish defines its palette on :root, so this must not be unscoped:
+   on the light theme it made the neutral-400 text even less readable. */
+html.dark { --color-neutral-400: 138, 155, 163; }
+
+/* Light theme: text-neutral-400 (e.g. the counts in /tags/ and
+   /categories/) is only ~3.2:1 on white; use neutral-500. Only the text
+   utility is remapped: borders, fills and the palette variable are intact. */
+html:not(.dark) .text-neutral-400 { color: rgba(var(--color-neutral-500), 1); }
 
 /* Touch targets: grow the clickable area to at least 24x24 px with
    padding, and cancel it with a negative margin so the header layout
    does not change. */
 .hit-target { padding-block: 0.25rem; margin-block: -0.25rem; }
-#appearance-switcher-mobile.hit-target { padding: 0.25rem; margin: -0.25rem; }
+#appearance-switcher-mobile.hit-target,
+label[for=mobile-menu-toggle].hit-target { padding: 0.25rem; margin: -0.25rem; }
 .translation > button { padding-block: 0.25rem; margin-block: -0.25rem; }
 
-/* Author box label: 9.6 px was too small to read. */
-.text-\[0\.6rem\] { font-size: 0.7rem; line-height: 0.875rem; }
+/* Author box label ("Autore"): 9.6 px was too small to read. Scoped to the
+   author box (.author wraps it in author.html and author-extra.html) so the
+   text-[0.6rem] utility keeps its meaning everywhere else. */
+.author .text-\[0\.6rem\] { font-size: 0.7rem; line-height: 0.875rem; }
 
 /* Dark theme: neutral-500 is 2.56:1, use neutral-400 for text. */
 .dark .cv-experience-meta,
@@ -515,12 +526,6 @@ html:not(.dark) .contact-calendly-button {
   border-color: rgba(var(--color-primary-700), 1);
 }
 html:not(.dark) .contact-calendly-button:hover { background: rgba(var(--color-primary-900), 1); }
-
-/* Alert with inline colours (Tailscale article): #f1faee on #e63946 is
-   3.9:1. Darken the card to #c1121f (5.82:1) and make the icon light,
-   because navy cannot reach 3:1 on a background that supports light text. */
-div[style*="#e63946"] { background-color: #c1121f !important; }
-div[style*="#e63946"] > span[style*="#1d3557"] { color: #f1faee !important; }
 
 /* Home hero, light theme: the primary-500 -> secondary-600 veil let the
    subtitle fall to 1.9:1 over the bright part of the photo. A slightly

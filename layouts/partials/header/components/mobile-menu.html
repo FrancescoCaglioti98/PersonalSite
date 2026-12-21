@@ -1,3 +1,4 @@
+{{/* Copy of themes/blowfish/layouts/partials/header/components/mobile-menu.html. Changes: `hit-target` on the theme switcher button and on the hamburger label (open menu), so both reach 24x24 px without moving the layout (see custom.css). Re-copy on theme updates and reapply. */}}
 <div class="flex items-center h-14 gap-4">
   {{ if .Site.Params.enableSearch | default false }}
     <button
@@ -31,7 +32,7 @@
     .Site.Params.enableA11y
   }}
     <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
-    <label for="mobile-menu-toggle" class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+    <label for="mobile-menu-toggle" class="flex items-center justify-center hit-target cursor-pointer bf-icon-color-hover">
       {{ partial "icon.html" "bars" }}
     </label>
 

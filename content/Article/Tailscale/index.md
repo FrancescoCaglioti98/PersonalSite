@@ -61,7 +61,7 @@ A questo punto inserire il proprio dominio, spuntare la voce "Use DNS Challenge"
 Ultima configurazione da fare su nginx, per essere certi del suo funzionamento in futuro, è quella di andare a registrare un nuovo host.\
 Lo si può fare direttamente alla voce "**Hosts > Proxy Hosts**" e configurare il nuovo proxy.
 
-{{< alert cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee">}}
+{{< alert cardColor="#c1121f" iconColor="#f1faee" textColor="#f1faee">}}
 **Warning!** Mi Raccomando utilizzare lo stesso dominio inserito in precedenza.
 {{< /alert >}}
 
