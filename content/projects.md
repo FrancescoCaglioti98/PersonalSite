@@ -1,5 +1,5 @@
 ---
-title: "Progetti"
+title: "Lavoro"
 description: "Cosa ho costruito al lavoro e per conto mio: un servizio di fatturazione in Go, un mock server, un modulo e-commerce, un SaaS multi-tenant e l'homelab."
 date: 2025-01-01
 draft: false
