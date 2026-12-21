@@ -131,6 +131,6 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
 # Structured data about the author (layouts/partials/schema.html)
 [person]
   jobTitle = "Software Engineer"
-  worksFor = "Iliad Italia"
+  worksFor = "iliad Italia"
   knowsAbout = ["PHP", "Symfony", "Go", "PostgreSQL", "Docker", "Self-hosting"]
   sameAs = ["https://linkedin.com/in/frcaglioti", "https://github.com/FrancescoCaglioti98"]

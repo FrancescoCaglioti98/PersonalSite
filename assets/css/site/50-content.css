@@ -23,3 +23,21 @@
 
 .update-note__body > :first-child { margin-top: 0; }
 .update-note__body > :last-child { margin-bottom: 0; }
+
+/* 404 page: layouts/_default/404.html */
+.nf { padding: 4rem 0 5rem; max-width: 40rem; }
+.nf-code { margin: 0 0 0.75rem; color: var(--accent); }
+.nf h1 { margin: 0; color: var(--ink); }
+.nf-text { margin: 1rem 0 0; }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* Touch targets (last file on purpose: it must come after 30-cv and 31-projects): on coarse pointers the standalone links (footer lists, CV
+   contacts, project links, article TOC and share links) reach 44 px. */
+@media (pointer: coarse) {
+  .site-footer li a,
+  .cv-contacts a,
+  .pj-link,
+  .author-box .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .post-toc a { padding-block: 0.75rem; }
+  .post-toc--inline summary { display: flex; align-items: center; min-height: 44px; }
+}
