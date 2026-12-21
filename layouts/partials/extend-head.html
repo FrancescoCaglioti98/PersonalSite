@@ -1,32 +1,52 @@
 {{/* Calendly, loaded on demand: no widget.css/widget.js in the initial page. The
      floating badge appears after the window load (idle) on every page except
      the home page and pages that set window.hideCalendlyBadge. The popup button
-     on /contact/ calls openCalendlyPopup(), which loads the widget on first click. */}}
+     on /contact/ is a real link to Calendly; its onclick calls openCalendlyPopup(),
+     which loads the widget on first click (if that fails the page navigates to the URL). */}}
 <script>
   (function () {
     var loading;
+    // Both files are loaded once; the Promise resolves only when CSS and JS are
+    // ready (an unstyled popup otherwise) and is cleared on error so that a
+    // later click retries, removing the failed elements first (no duplicates).
     function loadCalendly() {
       if (loading) return loading;
-      loading = new Promise(function (resolve, reject) {
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = 'https://assets.calendly.com/assets/external/widget.css';
-        document.head.appendChild(css);
-        var js = document.createElement('script');
-        js.src = 'https://assets.calendly.com/assets/external/widget.js';
-        js.async = true;
-        js.onload = function () { resolve(window.Calendly); };
-        js.onerror = function () { loading = null; reject(new Error('Calendly failed to load')); };
-        document.head.appendChild(js);
+      var nodes = [];
+      function load(el, url) {
+        return new Promise(function (resolve, reject) {
+          el.onload = resolve;
+          el.onerror = function () { reject(new Error('Calendly failed to load: ' + url)); };
+          nodes.push(el);
+          document.head.appendChild(el);
+        });
+      }
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      var js = document.createElement('script');
+      js.src = 'https://assets.calendly.com/assets/external/widget.js';
+      js.async = true;
+      loading = Promise.all([load(css, css.href), load(js, js.src)]).then(function () {
+        return window.Calendly;
+      }, function (err) {
+        nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+        loading = null;
+        throw err;
       });
       return loading;
     }
 
-    window.openCalendlyPopup = function (url) {
+    // Used by the <a href> button on /contact/. Without JS the link opens
+    // Calendly in a new tab by itself. With JS the click is cancelled and the
+    // popup opens once the widget is ready; if loading fails the current tab
+    // navigates to the URL (a navigation, not window.open, so it can never be
+    // blocked as a popup even though it runs after the user gesture).
+    window.openCalendlyPopup = function (url, ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
       loadCalendly().then(function (Calendly) {
         Calendly.initPopupWidget({ url: url });
       }, function () {
-        window.open(url, '_blank', 'noopener');
+        window.location.href = url;
       });
       return false;
     };
