@@ -11,10 +11,37 @@
       {{ end }}
     </header>
 
-    <section class="flex flex-col mt-8 prose dark:prose-invert max-w-none">
-      <div class="min-w-0 min-h-0">
-        {{ .Content }}
-      </div>
+    <section class="mt-8 prose dark:prose-invert max-w-prose mx-auto text-center">
+      {{ .Content }}
     </section>
+
+    {{ with .Params.channels }}
+      <div class="contact-channels">
+        {{ range . }}
+          {{ $isEmail := hasPrefix .url "mailto:" }}
+          <a class="contact-channel" href="{{ .url | safeURL }}"
+            {{ if not $isEmail }}target="_blank" rel="me noopener noreferrer"{{ end }}>
+            <span class="contact-channel-icon">{{ partial "icon.html" .icon }}</span>
+            <span class="contact-channel-name">{{ .name }}</span>
+            <span class="contact-channel-label">{{ .label }}</span>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    {{/* A button that opens Calendly in a popup: an inline embed would be a white
+         block on the dark theme, since the free plan cannot change its colors. */}}
+    {{ with site.Params.calendlyUrl }}
+      <div class="contact-calendly-popup">
+        <button type="button" class="contact-calendly-button"
+          onclick="Calendly.initPopupWidget({ url: '{{ printf "%s?hide_gdpr_banner=1" . }}' }); return false;">
+          <span class="contact-calendly-button-icon">{{ partial "icon.html" "calendar" }}</span>
+          {{ i18n "contact.calendlyTitle" }}
+        </button>
+        <p class="contact-calendly-hint">{{ i18n "contact.calendlyHint" }}</p>
+      </div>
+      {{/* Calendly is already on this page: tell extend-head.html to skip the floating badge. */}}
+      <script>window.hideCalendlyBadge = true;</script>
+    {{ end }}
   </article>
 {{ end }}

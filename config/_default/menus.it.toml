@@ -14,6 +14,11 @@ weight = 1
   weight = 10
 
 [[main]]
+  name = "Contatti"
+  pageRef = "contact.md"
+  weight = 15
+
+[[main]]
   identifier = "github"
   pre = "github"
   url = "https://github.com/FrancescoCaglioti98"

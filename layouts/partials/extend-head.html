@@ -6,8 +6,9 @@
     var isHome = (currentPath === '/' || currentPath === '/en/' || currentPath === '');
     if (!isHome) {
       window.onload = function() {
+        if (window.hideCalendlyBadge) return;
         Calendly.initBadgeWidget({
-          url: 'https://calendly.com/personal-fcaglioti/30min?hide_event_type_details=1&hide_gdpr_banner=1',
+          url: '{{ site.Params.calendlyUrl }}?hide_event_type_details=1&hide_gdpr_banner=1',
           text: '{{ i18n "projects.calendlyText" }}',
           color: '#b6c0cc',
           textColor: '#ffffff',

@@ -13,6 +13,11 @@
   pageRef = "Article"
   weight = 10
 
+[[main]]
+  name = "Contact"
+  pageRef = "contact.md"
+  weight = 15
+
 
 [[main]]
   identifier = "github"

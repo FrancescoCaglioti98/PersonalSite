@@ -46,3 +46,7 @@ homepage:
     selfhostingDesc: "Docker, personal services"
     writing: "Technical writing"
     writingDesc: "The articles on this site"
+
+contact:
+  calendlyTitle: "Book a call"
+  calendlyHint: "30 minutes, you pick the day and time"
