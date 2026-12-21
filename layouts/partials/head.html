@@ -1,5 +1,5 @@
 {{/*
-  Copy of themes/blowfish/layouts/partials/head.html with three changes. When
+  Copy of themes/blowfish/layouts/partials/head.html with four changes. When
   the theme is updated, re-copy its head.html and reapply only these:
 
   1. The home page title uses params.homeTitle (languages.*.toml) instead of the
@@ -10,6 +10,8 @@
   3. partial "social-meta.html" replaces the _internal/opengraph.html and
      _internal/twitter_cards.html calls and the defaultSocialImage fallback block
      (1200x630 social images, see CLAUDE.md "Images").
+  4. Every assets/css/site/*.css is appended to the CSS bundle after custom.css,
+     sorted by name (one file per area, see CLAUDE.md "Theme overrides and CSS").
 */}}
 <head>
   <meta charset="utf-8">
@@ -112,6 +114,10 @@
   {{ $cssResources = $cssResources | append $cssScheme }}
   {{ $cssResources = $cssResources | append (resources.Get "css/compiled/main.css") }}
   {{ with resources.Get "css/custom.css" }}
+    {{ $cssResources = $cssResources | append . }}
+  {{ end }}
+  {{/* Site CSS, one file per area: every assets/css/site/*.css, in alphabetical order, after custom.css. */}}
+  {{ range sort (resources.Match "css/site/*.css") "Name" }}
     {{ $cssResources = $cssResources | append . }}
   {{ end }}
   {{ if not .Site.Params.disableImageZoom | default true }}

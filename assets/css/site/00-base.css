@@ -1,0 +1,418 @@
+/* ==========================================================================
+   00-base.css: tokens, fonts, type scale and shared components.
+
+   Every assets/css/site/*.css file is appended to the theme bundle in
+   alphabetical order, after custom.css (layouts/partials/head.html). Rules
+   here are UNLAYERED, so they win over the theme's Tailwind utilities, which
+   live in @layer utilities, whatever their specificity. Element defaults are
+   in @layer base, so the theme's utilities and .prose still override them.
+
+   Colour tokens (light on :root, dark on html.dark; never hard-code colours,
+   and never use the theme's --color-* triplets in new CSS):
+     --bg              page background        FAF8F5 / 14110E
+     --surface         cards, boxes           FFFFFF / 1E1A16
+     --surface-2       code, chips, table head F3EEE7 / 1A1612
+     --border          hairlines, card borders E3DDD4 / 3A332C (decorative only)
+     --ink             main text              1C1917 / EEE8E0
+     --ink-2           secondary text         5B5550 / ACA49B
+     --accent          links, primary button, focus ring  B93C0E / F59152
+     --accent-hover    hover of the above     9A3412 / FFB27F
+     --on-accent       text on --accent       FFFFFF / 14110E
+     --accent-soft     soft accent background FCE9DE / 3A2416
+     --accent-soft-ink text on --accent-soft  8A2C0B / FFC9A3
+     --ok              status / "updated" colour (teal)  0F6B63 / 5CC8B8
+   Every text/background pair above is at least 4.5:1 in both themes.
+
+   Type tokens (IBM Plex Sans for text and headings, IBM Plex Mono for code
+   and metadata; weights: Sans 400, 400 italic, 600; Mono 400, 500):
+     --font-sans, --font-mono
+     --fs-display --lh-display  48/52, 32 on mobile   (home title)
+     --fs-h1      --lh-h1       40/44, 30 on mobile   (page title)
+     --fs-h2      --lh-h2       26/32, 22 on mobile
+     --fs-h3      --lh-h3       19/26
+     --fs-lead    --lh-lead     19/29, 17 on mobile   (subtitle, standfirst)
+     --fs-article --lh-article  18/31                 (article body)
+     --fs-body    --lh-body     17/28                 (interface text, body default)
+     --fs-small   --lh-small    15/23                 (card text, secondary)
+     --fs-meta    --lh-meta     13/20                 (mono metadata)
+     --fs-label                 12                    (mono uppercase labels)
+
+   Layout tokens:
+     --container 1080px (content width of the mockups; body is already capped
+                 to it, see below), --gutter 20px / 32px from 768px,
+     --radius 8px, --radius-lg 12px, --header-h (sticky header height).
+
+   Classes (unlayered):
+     .container            width 100%, max --container, centred
+     .measure              max-width 68ch for running text
+     .t-display .t-h1 .t-h2 .t-h3 .t-lead .t-small   type scale on any element
+     .muted                --ink-2
+     .mono                 Plex Mono, inherits size
+     .mono-meta            dates, durations, stacks inline: mono 13/20 500, --ink-2
+     .mono-label           small caps-style labels (footer, sidebars): mono 12, uppercase
+     .link                 accent link, underline on hover
+     .btn + .btn-primary | .btn-ghost, size modifiers .btn-sm, .btn-block
+     .chips > .chip        stack items in mono; .chip-soft = accent-soft variant
+     .card                 surface + border + radius-lg + padding
+     .card-case            case card (home and projects); children:
+                           .case-ctx (mono context row, two ends), .case-title (h3),
+                           .case-text (secondary paragraph), .case-result
+                           (accent rule on the left), then .chips (pushed down)
+     .section-head         h2 on the left, mono link on the right
+     .visually-hidden      screen-reader-only text
+     .hit-target           grows a small icon's clickable area without moving it
+   ========================================================================== */
+
+/* ---------- Fonts (static/fonts, OFL in static/fonts/OFL.txt) ---------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-sans-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plex-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-mono-500.woff2") format("woff2");
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light;
+
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F3EEE7;
+  --border: #E3DDD4;
+  --ink: #1C1917;
+  --ink-2: #5B5550;
+  --accent: #B93C0E;
+  --accent-hover: #9A3412;
+  --on-accent: #FFFFFF;
+  --accent-soft: #FCE9DE;
+  --accent-soft-ink: #8A2C0B;
+  --ok: #0F6B63;
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-display: clamp(2rem, 1.2rem + 3.2vw, 3rem);
+  --lh-display: 1.08;
+  --fs-h1: clamp(1.875rem, 1.35rem + 2vw, 2.5rem);
+  --lh-h1: 1.1;
+  --fs-h2: clamp(1.375rem, 1.15rem + 0.9vw, 1.625rem);
+  --lh-h2: 1.23;
+  --fs-h3: 1.1875rem;
+  --lh-h3: 1.37;
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --lh-lead: 1.55;
+  --fs-article: 1.125rem;
+  --lh-article: 1.72;
+  --fs-body: 1.0625rem;
+  --lh-body: 1.65;
+  --fs-small: 0.9375rem;
+  --lh-small: 1.53;
+  --fs-meta: 0.8125rem;
+  --lh-meta: 1.54;
+  --fs-label: 0.75rem;
+
+  --container: 1080px;
+  --gutter: 20px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --header-h: 64px;
+
+  /* Tailwind (theme) variables: the theme's font-sans / font-mono utilities,
+     preflight and .prose code read these, and no utility can go above 600. */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg: #14110E;
+  --surface: #1E1A16;
+  --surface-2: #1A1612;
+  --border: #3A332C;
+  --ink: #EEE8E0;
+  --ink-2: #ACA49B;
+  --accent: #F59152;
+  --accent-hover: #FFB27F;
+  --on-accent: #14110E;
+  --accent-soft: #3A2416;
+  --accent-soft-ink: #FFC9A3;
+  --ok: #5CC8B8;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --header-h: 68px; }
+}
+
+/* ---------- Page frame ----------
+   The theme's body is `max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 h-screen`
+   (1024 px of content, 100vh tall). Here the body is the container of the
+   mockups (1080 px + gutters) and grows with its content, so the sticky
+   header stays stuck for the whole page (with h-screen it stopped after one
+   screen). The footer still sits at the bottom thanks to the theme's flex. */
+body {
+  height: auto;
+  min-height: 100vh;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+
+::selection { background: var(--accent-soft); color: var(--accent-soft-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Element defaults (overridable by theme utilities and .prose) ---------- */
+@layer base {
+  h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+  h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+  h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  b, strong { font-weight: 600; }
+  code, kbd, samp, pre { font-family: var(--font-mono); }
+}
+
+/* .prose sets weight 700/800 as literal numbers, not through the variables. */
+.prose :where(h1, h2, h3, h4, strong, b, th, dt):not(:where(.not-prose, .not-prose *)) { font-weight: 600; }
+.prose :where(code, pre, kbd, samp) { font-family: var(--font-mono); }
+
+/* ---------- Layout helpers ---------- */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; }
+.measure { max-width: 68ch; }
+
+/* ---------- Type scale ---------- */
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 600; letter-spacing: -0.015em; }
+.t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 600; letter-spacing: -0.01em; }
+.t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; letter-spacing: -0.005em; }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; }
+.t-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--ink-2); }
+.t-small { font-size: var(--fs-small); line-height: var(--lh-small); }
+.muted { color: var(--ink-2); }
+.mono { font-family: var(--font-mono); }
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- Links ---------- */
+.link { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+.link:hover { color: var(--accent-hover); text-decoration: underline; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn .icon svg { width: 1em; height: 1em; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn-sm { min-height: 38px; padding: 0.45rem 0.875rem; font-size: 0.875rem; }
+.btn-block { display: flex; width: 100%; }
+@media (pointer: coarse) { .btn-sm { min-height: 44px; } }
+
+/* ---------- Chips (stack, tags) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chip {
+  display: inline-block;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip-soft { background: var(--accent-soft); color: var(--accent-soft-ink); border-color: transparent; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.375rem 1.5rem;
+}
+
+.card-case {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.375rem 1.5rem;
+  transition: border-color 0.15s;
+}
+.card-case:hover, .card-case:focus-within { border-color: var(--accent); }
+.card-case .case-ctx {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: var(--lh-meta);
+  color: var(--ink-2);
+}
+.card-case .case-title { margin: 0; font-size: var(--fs-h3); line-height: 1.3; font-weight: 600; color: var(--ink); }
+.card-case .case-title a { color: inherit; text-decoration: none; }
+.card-case .case-title a:hover { color: var(--accent); }
+.card-case .case-text { margin: 0; font-size: 0.96875rem; line-height: 1.55; color: var(--ink-2); }
+.card-case .case-result {
+  margin: 0;
+  padding-left: 0.625rem;
+  border-left: 3px solid var(--accent);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.card-case .chips { margin-top: auto; padding-top: 0.25rem; }
+
+/* ---------- Section heading row ---------- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.375rem;
+}
+.section-head h2 { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.section-head a { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+.section-head a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Accessibility helpers ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Touch targets: grow the clickable area with padding and cancel it with an
+   equal negative margin, so the layout does not move. */
+.hit-target { padding-block: 0.25rem; margin-block: -0.25rem; }
+
+/* ==========================================================================
+   Contrast remaps for the theme's utilities on the Ruggine scale (WCAG AA,
+   4.5:1). Ratios are on the page background (FAF8F5 light, 14110E dark).
+   ========================================================================== */
+
+/* Light: neutral-400 (ACA49B) is 2.3:1, used as text in /tags/, 404 and the
+   article-link meta: use neutral-500 (6E665E, 5.32:1). */
+html:not(.dark) .text-neutral-400 { color: rgba(var(--color-neutral-500), 1); }
+
+/* Dark: neutral-500 is 3.4:1; the theme uses dark:text-neutral-500 for meta
+   text (404, author links, article-link meta): use neutral-400 (7.65:1). */
+html.dark .dark\:text-neutral-500 { color: rgba(var(--color-neutral-400), 1); }
+
+/* Light: primary-300 (FFB27F) is 1.7:1; the theme uses it for the "#"
+   heading anchors. Use the accent (5.33:1). */
+html:not(.dark) .text-primary-300 { color: var(--accent); }
+
+/* Prose: lead in dark used neutral-500 (3.4:1); hr colours were blue-grey. */
+.prose {
+  --tw-prose-hr: var(--border);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-lead: rgba(var(--color-neutral-400), 1);
+}
+
+/* Site classes still in custom.css (CV, projects, contact) that use
+   neutral-500 for text: in dark it is 3.4:1, use neutral-400. */
+.dark .cv-experience-meta,
+.dark .project-period,
+.dark .contact-channel-label,
+.dark .contact-calendly-hint { color: rgba(var(--color-neutral-400), 1); }
+
+/* Contact page button: same look as .btn-primary (its hover was primary-500
+   under white text before; now the accent hover, 7.31:1 / 10.68:1). */
+.contact-calendly-button {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.contact-calendly-button:hover { background: var(--accent-hover); color: var(--on-accent); }
+.dark .contact-calendly-button { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.dark .contact-calendly-button:hover { background: var(--accent-hover); }
+
+/* Author box label ("Autore"): 9.6 px was too small to read. Scoped to the
+   author box (.author wraps it in author.html and author-extra.html) so the
+   text-[0.6rem] utility keeps its meaning everywhere else. */
+.author .text-\[0\.6rem\] { font-size: 0.7rem; line-height: 0.875rem; }

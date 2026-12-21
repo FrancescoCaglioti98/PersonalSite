@@ -1,11 +1,15 @@
-[[main]]
-name = "Chi Sono"
-pageRef = "cv.md"
-weight = 1
+# main: the header menu (layouts/partials/header/basic.html, also in the mobile
+# menu). footer: the "Sito" column of the footer (layouts/partials/footer.html,
+# which adds RSS after these). social: the "Altrove" column of the footer.
 
 [[main]]
-  name = "Progetti"
+  name = "Lavoro"
   pageRef = "projects.md"
+  weight = 1
+
+[[main]]
+  name = "CV"
+  pageRef = "cv.md"
   weight = 5
 
 [[main]]
@@ -18,25 +22,43 @@ weight = 1
   pageRef = "contact.md"
   weight = 15
 
-[[main]]
-  identifier = "github"
-  pre = "github"
-  url = "https://github.com/FrancescoCaglioti98"
-  weight = 400
+[[footer]]
+  name = "CV"
+  pageRef = "cv.md"
+  weight = 1
 
-[[main]]
-  identifier = "linkedin"
-  pre = "linkedin"
-  url = "https://linkedin.com/in/frcaglioti"
-  weight = 500
+[[footer]]
+  name = "Lavoro"
+  pageRef = "projects.md"
+  weight = 5
 
-[[main]]
-  identifier = "email"
-  pre = "email"
-  url = "mailto:personal@fcaglioti.cc"
-  weight = 600
+[[footer]]
+  name = "Blog"
+  pageRef = "Article"
+  weight = 10
 
 [[footer]]
   name = "Uses"
   pageRef = "uses.md"
+  weight = 15
+
+[[social]]
+  identifier = "github"
+  name = "GitHub"
+  pre = "github"
+  url = "https://github.com/FrancescoCaglioti98"
+  weight = 1
+
+[[social]]
+  identifier = "linkedin"
+  name = "LinkedIn"
+  pre = "linkedin"
+  url = "https://linkedin.com/in/frcaglioti"
+  weight = 5
+
+[[social]]
+  identifier = "email"
+  name = "personal@fcaglioti.cc"
+  pre = "envelope"
+  url = "mailto:personal@fcaglioti.cc"
   weight = 10

@@ -1,71 +1,60 @@
-{{/*
-  Copy of themes/blowfish/layouts/partials/footer.html with one change: the
-  mediumZoom() call runs on DOMContentLoaded, because zoom.min.umd.js is now
-  loaded with defer (see head.html) and is not yet available when this inline
-  script is parsed. When the theme is updated, re-copy and reapply only this.
-*/}}
-<footer id="site-footer" class="py-10 print:hidden">
-  {{/* Footer menu */}}
-  {{ if .Site.Params.footer.showMenu | default true }}
-    {{ if .Site.Menus.footer }}
-      {{ $onlyIcon := true }}
-      {{ range .Site.Menus.footer }}
-        {{ if .Name }}
-          {{ $onlyIcon = false }}
-          {{ break }}
-        {{ end }}
-      {{ end }}
-      {{ $navClass := printf "flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 %s" (cond $onlyIcon "overflow-x-auto py-2" "") }}
-      {{ $ulClass := printf "flex list-none %s" (cond $onlyIcon "flex-row" "flex-col sm:flex-row") }}
-      {{ $liClass := printf "flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 %s" (cond $onlyIcon "me-4" "") }}
-      <nav class="{{ $navClass }}">
-        <ul class="{{ $ulClass }}">
-          {{ range .Site.Menus.footer }}
-            <li class=" {{ $liClass }}">
-              <a
-                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
-                href="{{ .URL }}"
-                title="{{ .Title }}">
-                {{ if .Pre }}
-                  <span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
-                    {{ partial "icon.html" .Pre }}
-                  </span>
-                {{ end }}
-                {{ .Name | markdownify }}
-              </a>
-            </li>
-          {{ end }}
-        </ul>
-      </nav>
-    {{ end }}
-  {{ end }}
-  <div class="flex items-center justify-between">
-    {{/* Copyright */}}
-    {{ if .Site.Params.footer.showCopyright | default true }}
-      <p class="text-sm text-neutral-500 dark:text-neutral-400">
-        {{- with replace .Site.Params.copyright "{ year }" now.Year }}
-          {{ . | markdownify }}
-        {{- else }}
-          &copy;
-          {{ now.Format "2006" }}
-          {{ .Site.Params.Author.name | markdownify }}
-        {{- end }}
-      </p>
-    {{ end }}
+{{- /*
+  Site footer (site original since the redesign; it keeps two things from the
+  theme's footer.html: the mediumZoom() call, run on DOMContentLoaded because
+  zoom.min.umd.js is loaded with defer in head.html, and the extend-footer hook).
+  Three columns: Contatti (short line + "Prenota 30 minuti", which opens the
+  Calendly popup through openCalendlyPopup() from extend-head.html and is a
+  plain link without JS), Sito ([[footer]] menu + RSS), Altrove ([[social]]
+  menu); last line "Fatto con Hugo · English version".
+  The id site-footer is used by the theme's appearance.js (scroll-to-top).
+  Styles: assets/css/site/10-header-footer.css (.site-footer*).
+*/ -}}
+<footer id="site-footer" class="site-footer">
+  <div class="site-footer-grid">
+    <section class="site-footer-col" aria-labelledby="footer-contact">
+      <h2 class="mono-label" id="footer-contact">{{ i18n "chrome.contactTitle" }}</h2>
+      <p>{{ i18n "chrome.contactText" }}</p>
+      {{- with site.Params.calendlyUrl }}
+        <a class="btn btn-primary btn-sm site-footer-book" href="{{ printf "%s?hide_gdpr_banner=1" . }}"
+          target="_blank" rel="noopener" onclick="return openCalendlyPopup(this.href, event);">
+          {{ partial "icon.html" "calendar" }}
+          {{ i18n "chrome.book" }}
+        </a>
+      {{- end }}
+    </section>
 
-    {{/* Theme attribution */}}
-    {{ if .Site.Params.footer.showThemeAttribution | default true }}
-      <p class="text-xs text-neutral-500 dark:text-neutral-400">
-        {{ $hugo := printf `<a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
-          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>`
-        }}
-        {{ $blowfish := printf `<a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
-          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer">Blowfish</a>`
-        }}
-        {{ i18n "footer.powered_by" (dict "Hugo" $hugo "Theme" $blowfish) | safeHTML }}
+    <nav class="site-footer-col" aria-labelledby="footer-site">
+      <h2 class="mono-label" id="footer-site">{{ i18n "chrome.siteTitle" }}</h2>
+      <ul>
+        {{- range site.Menus.footer }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+        {{- with site.Home.OutputFormats.Get "rss" }}
+          <li><a href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <section class="site-footer-col" aria-labelledby="footer-elsewhere">
+      <h2 class="mono-label" id="footer-elsewhere">{{ i18n "chrome.elsewhereTitle" }}</h2>
+      <ul>
+        {{- range site.Menus.social }}
+          {{- $external := or (hasPrefix .URL "https:") (hasPrefix .URL "http:") }}
+          <li>
+            <a href="{{ .URL }}"{{ if $external }} target="_blank" rel="me noopener"{{ end }}>
+              {{- .Name -}}
+              {{- if $external }}<span class="site-footer-ext" aria-hidden="true">&#8599;</span><span class="visually-hidden"> ({{ i18n "chrome.newTab" }})</span>{{ end -}}
+            </a>
+          </li>
+        {{- end }}
+      </ul>
+      <p class="site-footer-note mono-meta">
+        {{ i18n "chrome.madeWith" (dict "Hugo" `<a href="https://gohugo.io/">Hugo</a>`) | safeHTML }}
+        {{- with (partial "header/components/translations.html" (dict "page" . "class" "" "long" true)) }} · {{ . }}{{ end }}
       </p>
-    {{ end }}
+    </section>
   </div>
+
   {{ if not .Site.Params.disableImageZoom | default true }}
     <script>
       document.addEventListener("DOMContentLoaded", function () {

@@ -50,3 +50,18 @@ homepage:
 contact:
   calendlyTitle: "Book a call"
   calendlyHint: "30 minutes, you pick the day and time"
+
+# Site header and footer (layouts/partials/header/*, footer.html).
+# otherLanguage is the link to the other language, written in that language.
+chrome:
+  mainNav: "Main menu"
+  menu: "Menu"
+  cta: "Get in touch"
+  contactTitle: "Contact"
+  contactText: "For job opportunities, collaborations or a chat about backend and homelabs."
+  book: "Book 30 minutes"
+  siteTitle: "Site"
+  elsewhereTitle: "Elsewhere"
+  madeWith: "Made with {{ .Hugo }}"
+  otherLanguage: "Versione italiana"
+  newTab: "opens in a new tab"
