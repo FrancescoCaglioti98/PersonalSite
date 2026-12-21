@@ -10,6 +10,10 @@ hugo server -D       # includes draft: true articles
 hugo --gc --minify   # production build; the exact command CI runs
 ```
 
+`resources/_gen/` is a cache and is not tracked: `--gc` may delete anything in
+it, and Hugo regenerates it on the next build. It used to hold nine committed
+images, which `--gc` then showed as deleted files in `git status`.
+
 `-D` is drafts; `-d` is `--destination`. To build without touching `public/`, use
 `hugo -d <dir>`.
 
@@ -86,23 +90,62 @@ A markdown file dropped in `content/` without front matter is built and listed i
 the sitemap. `content/AGENTS.md` was live at `https://fcaglioti.cc/agents/` and
 submitted to search engines for this reason. Keep documentation out of `content/`.
 Files with `draft: true` are excluded from production builds
-(`buildDrafts = false`), which is what keeps `content/old_index.{md,en.md}` — the
-leftovers of a previous homepage — off the site.
+(`buildDrafts = false`). A draft page that a menu entry points to (`pageRef`) still
+gets its menu item in production, with an empty link: publish the page before
+adding it to a menu, or add both in the same commit.
 
 ## Theme overrides and CSS
 
 `themes/blowfish` is a git submodule. Files under `layouts/` shadow
 `themes/blowfish/layouts/` at the same relative path; check the theme copy before
 writing a new override. Site CSS lives in `assets/css/custom.css` and is global,
-so the `.cv-*` and `.project-*` class families can be reused from any layout
-rather than duplicated.
+so the `.cv-*`, `.project-*` and `.contact-*` class families can be reused from
+any layout rather than duplicated. Icons not shipped by Blowfish go in
+`assets/icons/` (e.g. `calendar.svg`) and work with `partial "icon.html"`.
+
+Two overrides are whole copies of theme files and must be re-synced when the
+theme is updated:
+
+- `layouts/partials/head.html`: identical to the theme's except that the home
+  page title comes from `params.homeTitle` in `languages.*.toml`. Re-copy the
+  theme file and reapply only that change.
+- `layouts/partials/schema.html`: replaces the theme's structured data. The
+  theme tagged every non-home page as an `Article`; here there is one `Person`
+  (`#person`, data in `[person]` in `params.toml`: role, employer, skills,
+  `sameAs` profiles) that the home page (`WebSite`), the CV (`ProfilePage`),
+  articles (`BlogPosting`) and other pages (`WebPage`) point to.
+
+`layouts/partials/extend-head-uncached.html` adds `hreflang="x-default"`
+pointing to the Italian version. The Italian locale is `it-IT` so `og:locale` is
+`it_IT`; English stays `en` on purpose, since `en-US` would narrow hreflang
+targeting to the US.
+
+## Calendly
+
+The event URL is `calendlyUrl` in `params.toml`. `extend-head.html` shows the
+floating "Book a call" badge on every page except the home page and any page
+that sets `window.hideCalendlyBadge = true`. The contact page does, because it
+has its own button that opens Calendly in a popup. An inline embed was tried
+and dropped: on the free plan its colors cannot be changed, so it is a white
+block on the dark theme.
+
+## Descriptions and RSS
+
+The meta description is `summary` if set, otherwise `description`. Pages whose
+`description` is shown as a short subtitle (contact, uses) set a longer
+`summary` for search engines. Aim for 120-155 characters.
+
+`summaryLength = 0` in `hugo.toml`, so `.Summary` is empty unless set in front
+matter. `layouts/_default/rss.xml` therefore uses `.Description | default
+.Summary` for items, and the home feed lists articles only.
 
 ## Deploy
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and
 force-pushes `public/` to the `deploy` branch; Cloudflare Workers serves from
 there. **A commit pushed to `main` publishes the site.** Prefer a branch for work
-that is not meant to go live. `deploy.sh` in the repo root is deprecated.
+that is not meant to go live. Right after a successful run Cloudflare can take
+about a minute to serve the new version: new pages may briefly return 404.
 
 ## Article conventions
 
