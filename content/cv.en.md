@@ -1,7 +1,7 @@
 ---
-title: "Francesco Caglioti"
+title: "Résumé"
 date: 2025-09-27
-description: "Software Engineer — backend PHP, Symfony and Go. 4+ years of experience, currently at Iliad Italia."
+description: "Résumé of Francesco Caglioti, backend software engineer: PHP, Symfony and Go, 4+ years of experience, currently at Iliad Italia."
 draft: false
 layout: "cv"
 categories: ["cv"]

@@ -1,7 +1,7 @@
 ---
-title: "Francesco Caglioti"
+title: "Curriculum"
 date: 2025-09-27
-description: "Software Engineer — backend PHP, Symfony e Go. Oltre 4 anni di esperienza, oggi in Iliad Italia."
+description: "Curriculum di Francesco Caglioti, software engineer backend: PHP, Symfony e Go, oltre 4 anni di esperienza, oggi in Iliad Italia."
 draft: false
 layout: "cv"
 categories: ["cv"]

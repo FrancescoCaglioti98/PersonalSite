@@ -31,6 +31,7 @@
               {{ $style = printf "object-position: %s;" . }}
             {{ end }}
             <img
+              alt=""
               class="h-full w-full object-cover nozoom mt-0 mr-0 mb-0 ml-0"
               src="{{ $homepageImage.RelPermalink }}"
               {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>
