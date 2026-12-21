@@ -8,6 +8,8 @@ defaultContentLanguage = "it"
 
 # hugo function useful for non-english languages, find out more in  https://gohugo.io/getting-started/configuration/#pluralizelisttitles
 pluralizeListTitles = "true"
+# Tag pages keep the tag as written in front matter ("saas", not "Saas").
+capitalizeListTitles = false
 
 enableRobotsTXT = true
 summaryLength = 0

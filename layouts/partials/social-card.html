@@ -1,0 +1,54 @@
+{{/*
+  Draws a 1200x630 JPEG social card (q82, about 40 KB) and returns it. One
+  drawing for every page: article covers (social-image.html) and the card of
+  every other page (social-meta.html). Usage:
+    partial "social-card.html" (dict "title" "..." "sub" "..." "by" "...")
+  title  big text, wrapped by hand (images.Text does not wrap)
+  sub    optional second block under the title, smaller, in --ink-2
+  by     optional line next to the panda; default
+         "<author> · software engineer backend" in the page language
+
+  Ground: assets/img/social-bg.png (Ruggine dark with the accent bar), title
+  in --ink, "fcaglioti.cc" in --accent, the rest in --ink-2, the red panda
+  (assets/img/hero_image.png) bottom left. Font: assets/fonts/IBMPlexSans-SemiBold.ttf
+  if it exists, otherwise Hugo's default font. Hugo caches processed images,
+  so the same card is generated once per build.
+*/}}
+{{- $out := "" -}}
+{{- $bg := resources.Get "img/social-bg.png" -}}
+{{- $avatar := resources.Get "img/hero_image.png" -}}
+{{- if and $bg $avatar -}}
+  {{- $font := resources.Get "fonts/IBMPlexSans-SemiBold.ttf" -}}
+  {{- $title := .title | plainify -}}
+  {{- $size := 66 -}}{{- $max := 27 -}}
+  {{- if gt (len $title) 52 }}{{ $size = 54 }}{{ $max = 33 }}{{ end -}}
+  {{- $lines := slice -}}{{- $cur := "" -}}
+  {{- range split $title " " -}}
+    {{- if and $cur (gt (add (len $cur) (len .) 1) $max) -}}
+      {{- $lines = $lines | append $cur -}}{{- $cur = . -}}
+    {{- else -}}
+      {{- $cur = cond (eq $cur "") . (printf "%s %s" $cur .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lines = $lines | append $cur -}}
+  {{- $by := .by | default (printf "%s · %s" site.Params.Author.name (cond (eq site.Language.Lang "it") "software engineer backend" "backend software engineer")) -}}
+
+  {{- $titleOpts := dict "color" "#EEE8E0" "size" $size "x" 80 "y" 150 "linespacing" 16 -}}
+  {{- $kickOpts := dict "color" "#F59152" "size" 28 "x" 80 "y" 64 -}}
+  {{- $byOpts := dict "color" "#ACA49B" "size" 26 "x" 168 "y" 546 -}}
+  {{- $subOpts := dict "color" "#ACA49B" "size" 38 "x" 80 "y" (add 150 (mul (len $lines) (add $size 16)) 24) "linespacing" 12 -}}
+  {{- with $font -}}
+    {{- $titleOpts = merge $titleOpts (dict "font" .) -}}
+    {{- $kickOpts = merge $kickOpts (dict "font" .) -}}
+    {{- $byOpts = merge $byOpts (dict "font" .) -}}
+    {{- $subOpts = merge $subOpts (dict "font" .) -}}
+  {{- end -}}
+  {{- $filters := slice
+        (images.Text "fcaglioti.cc" $kickOpts)
+        (images.Text (delimit $lines "\n") $titleOpts)
+        (images.Overlay ($avatar.Resize "64x") 80 520)
+        (images.Text $by $byOpts) -}}
+  {{- with .sub }}{{ $filters = $filters | append (images.Text . $subOpts) }}{{ end -}}
+  {{- $out = ($bg.Filter $filters).Fill "1200x630 jpg q82" -}}
+{{- end -}}
+{{- return $out -}}

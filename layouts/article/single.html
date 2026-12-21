@@ -10,7 +10,7 @@
 {{ define "main" }}
   {{ .Scratch.Set "scope" "single" }}
   {{ $toc := and (.Params.showTableOfContents | default (site.Params.article.showTableOfContents | default false)) (in .TableOfContents "<ul") }}
-  <article class="post">
+  <article class="post{{ if $toc }} has-toc{{ end }}">
     <header class="post-head">
       <p class="mono-meta post-crumb">
         <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
@@ -49,6 +49,43 @@
           <p class="mono-label">{{ i18n "blog.toc" }}</p>
           {{ .TableOfContents | emojify }}
         </aside>
+        {{/* Marks the section being read in both TOCs (.active and
+             aria-current). Without JS, or without IntersectionObserver, the
+             TOC is a plain list of links. The current section is the last
+             heading above 35% of the viewport (the observer only says when to
+             recompute); above the first heading nothing is marked. */}}
+        <script>
+          (function () {
+            if (!('IntersectionObserver' in window)) return;
+            var links = document.querySelectorAll('.post-toc a[href^="#"]');
+            var heads = [];
+            links.forEach(function (a) {
+              var h = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+              if (h && heads.indexOf(h) < 0) heads.push(h);
+            });
+            if (!heads.length) return;
+            var current = null;
+            function mark(id) {
+              if (id === current) return;
+              current = id;
+              links.forEach(function (a) {
+                var on = decodeURIComponent(a.hash.slice(1)) === id;
+                a.classList.toggle('active', on);
+                if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+              });
+            }
+            function update() {
+              var id = null;
+              for (var i = 0; i < heads.length; i++) {
+                if (heads[i].getBoundingClientRect().top < window.innerHeight * 0.35) id = heads[i].id; else break;
+              }
+              mark(id);
+            }
+            var io = new IntersectionObserver(update, { rootMargin: '0px 0px -65% 0px' });
+            heads.forEach(function (h) { io.observe(h); });
+            window.addEventListener('hashchange', update);
+          })();
+        </script>
       {{ end }}
     </div>
   </article>

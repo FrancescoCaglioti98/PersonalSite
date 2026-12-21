@@ -1,0 +1,22 @@
+{{/*
+  Taxonomy page (/tags/, /categories/, /series/): site original. Title from
+  content/<taxonomy>/_index*.md, then every term as written in front matter
+  with its page count in mono, most used first. Styles: 40-blog.css (.term-index).
+*/}}
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "terms" }}
+  <header class="post-list-head">
+    {{ with site.GetPage "/article" }}<p class="mono-meta post-crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    <h1 class="t-h1">{{ .Title }}</h1>
+    {{ with .Description }}<p class="t-lead measure">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Data.Terms.ByCount }}
+    <ul class="term-index">
+      {{ range . }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="mono-meta">{{ .Count }}</span></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="muted"><em>{{ i18n "list.no_articles" }}</em></p>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,22 @@
+{{/*
+  Tag (and category) page: site original, same look as the blog list. Mono
+  breadcrumb (Blog / taxonomy), the term as written in front matter
+  (`capitalizeListTitles = false` in hugo.toml: "saas", not "Saas"), then one
+  text row per page (partial article-link/simple.html). Styles: 40-blog.css.
+*/}}
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "list" }}
+  <header class="post-list-head">
+    <p class="mono-meta post-crumb">
+      {{- with site.GetPage "/article" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><span aria-hidden="true"> / </span>{{ end -}}
+      {{- with .Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end -}}
+    </p>
+    <h1 class="t-h1">{{ .Title }}</h1>
+  </header>
+  <section class="post-list" aria-label="{{ .Title }}">
+    {{ range (.Paginate .Pages).Pages }}
+      {{ partial "article-link/simple.html" . }}
+    {{ end }}
+  </section>
+  {{ partial "pagination.html" . }}
+{{ end }}

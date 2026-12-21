@@ -22,12 +22,12 @@
           <h2 id="pj-h-{{ $kind }}" class="pj-group-title">{{ i18n (printf "projects.group.%s" $kind) }}</h2>
           {{ range $p := . }}
             <article class="pj">
-              <div class="pj-meta">
+              <div class="pj-meta"><div class="pj-meta-row">
                 <span class="pj-context">{{ .context }}</span>
                 {{ with .period }}<span class="pj-period">{{ . }}</span>{{ end }}
                 {{ with .role }}<span class="pj-role">{{ . }}</span>{{ end }}
                 {{ with .status }}<span class="chip chip-soft pj-status">{{ . }}</span>{{ end }}
-              </div>
+              </div></div>
               <div class="pj-body">
                 <h3 class="pj-title">{{ .title }}</h3>
                 <dl class="pj-pdr">

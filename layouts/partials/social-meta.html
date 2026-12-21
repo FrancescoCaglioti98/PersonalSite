@@ -3,9 +3,9 @@
   social/internal.html) emit everything except what we override here: the
   image. Their og:image points to the original featured file (2-4 MB), so the
   image and card tags are stripped and rebuilt with a 1200x630 JPEG generated
-  by Hugo (social-image.html: the page image resource named featured, cover
-  or thumbnail) if present,
-  otherwise a default card built from the homepage background + avatar.
+  by Hugo with social-card.html: the article cover (social-image.html) on
+  articles, otherwise a card with the page title (home: name, role and city
+  from the CV `location`; CV: title, role and name).
   On the CV only (layout "cv", IT and EN) og:title and twitter:title are
   rewritten to the same "Title · Site" format as the <title> in head.html (the
   CV's title is just "Curriculum", the name would be missing from link
@@ -24,13 +24,14 @@
 
 {{ $img := partial "social-image.html" . }}
 {{ if not $img }}
-  {{ $bg := resources.Get "img/homepage_background.jpg" }}
-  {{ $avatar := resources.Get "img/hero_image.png" }}
-  {{ if and $bg $avatar }}
-    {{ $bg = $bg.Fill "1200x630 jpg q75" }}
-    {{ $avatar = $avatar.Resize "420x" }}
-    {{ $img = $bg.Filter (images.Overlay $avatar 390 105) }}
+  {{ $card := dict "title" .Title }}
+  {{ if .IsHome }}
+    {{ $card = dict "title" site.Params.Author.name "sub" (printf "%s %s" (i18n "homepage.title") (i18n "homepage.titleAccent")) }}
+    {{ with site.GetPage "/cv" }}{{ with .Params.location }}{{ $card = merge $card (dict "by" (index (split . ", ") 0)) }}{{ end }}{{ end }}
+  {{ else if eq .Layout "cv" }}
+    {{ $card = dict "title" .Title "sub" (printf "%s %s" (i18n "homepage.title") (i18n "homepage.titleAccent")) "by" site.Params.Author.name }}
   {{ end }}
+  {{ $img = partial "social-card.html" $card }}
 {{ end }}
 
 {{ $html | safeHTML }}

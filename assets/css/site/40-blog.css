@@ -41,8 +41,15 @@
 
 /* ---------- Article body and TOC ---------- */
 .post-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3.5rem; padding-top: 2rem; }
+/* From 1000 px the article itself is the grid, so the side TOC starts level
+   with the breadcrumb instead of the body: .post-grid dissolves
+   (display: contents) and its two children join the header's grid. */
 @media (min-width: 1000px) {
-  .post-grid.has-toc { grid-template-columns: minmax(0, 68ch) 15rem; justify-content: space-between; }
+  .post.has-toc { display: grid; grid-template-columns: minmax(0, 68ch) 15rem; justify-content: space-between; column-gap: 3.5rem; }
+  .post.has-toc > .post-head { grid-column: 1; grid-row: 1; }
+  .post.has-toc > .post-grid { display: contents; }
+  .post.has-toc .post-main { grid-column: 1; grid-row: 2; padding-top: 2rem; }
+  .post.has-toc .post-toc--side { grid-column: 2; grid-row: 1 / span 2; margin-top: 2.25rem; }
   .post-toc--inline { display: none; }
 }
 .post-main { min-width: 0; }
@@ -51,9 +58,13 @@
 .post-body.prose { --tw-prose-body: var(--ink); --tw-prose-invert-body: var(--ink); --tw-prose-headings: var(--ink); --tw-prose-invert-headings: var(--ink); max-width: 68ch; }
 .post-body h2 { margin-top: 2.5rem; font-size: var(--fs-h2); line-height: var(--lh-h2); }
 .post-body h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
-.post-body a:not(.not-prose) { color: var(--accent); text-underline-offset: 3px; }
+/* The theme's prose sets links to 500, a Plex Sans weight that is not served. */
+.post-body a:not(.not-prose) { color: var(--accent); font-weight: inherit; text-underline-offset: 3px; }
 .post-body a:not(.not-prose):hover { color: var(--accent-hover); }
-.post-body :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface-2); font-size: 0.88em; }
+/* Inline code: text colour on --surface-2, Plex Mono 400 (the theme's prose
+   asked for 600, which is not served and was synthesised). */
+.post-body :not(pre) > code { padding: 0.08em 0.35em; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); color: var(--ink); font-size: 0.86em; font-weight: 400; }
+.post-body a > code { color: inherit; }
 .post-body :not(pre) > code::before, .post-body :not(pre) > code::after { content: none; }
 .post-body pre { font-size: 0.9rem; line-height: 1.6; border: 1px solid var(--border); border-radius: var(--radius); }
 .post-body img { border-radius: var(--radius); }
@@ -93,7 +104,7 @@
 .author-box__text strong { color: var(--ink); }
 .author-box__actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 1rem 0 0; }
 .author-box__share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 1.125rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); }
-.author-box .link { background: none; border: 0; padding-inline: 0; cursor: pointer; font-weight: 500; }
+.author-box .link { background: none; border: 0; padding-inline: 0; cursor: pointer; }
 .share-copy[hidden] { display: none; }
 @media (max-width: 480px) {
   .author-box { grid-template-columns: 1fr; }
@@ -105,10 +116,52 @@
 @media (min-width: 640px) { .post-pager { grid-template-columns: 1fr 1fr; } }
 .post-pager__item { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.125rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; transition: border-color 0.15s; }
 .post-pager__item:hover { border-color: var(--accent); }
-.post-pager__item--next { text-align: right; }
+
 .post-pager__title { color: var(--ink); font-weight: 600; line-height: 1.35; }
 .post-pager__item:hover .post-pager__title { color: var(--accent); }
 .post-related { margin-top: 2.5rem; max-width: 68ch; }
 .post-related ul { list-style: none; padding: 0; margin: 0.75rem 0 0; }
 .post-related li { padding: 0.375rem 0; }
-.post-pager__item--next:only-child { grid-column: 2; }
+/* Next sits in the right column only when the pager has two columns: below
+   640 px a grid-column: 2 would create an implicit second column and push
+   the card right of the author box. */
+@media (min-width: 640px) {
+  .post-pager__item--next { text-align: right; }
+  .post-pager__item--next:only-child { grid-column: 2; }
+}
+
+/* ---------- Code blocks (Chroma, markup.highlight noClasses = false) ----------
+   Ruggine instead of the theme's GitHub / GitHub-dark colours (which are in
+   @layer utilities, so these unlayered rules win). As in the mockup: ground
+   --surface-2, keywords in --accent, functions and classes in --ok (teal),
+   comments in --ink-2 (upright), the rest in --ink. Strings and numbers use the one
+   code-only token, --code-str (ochre). Contrast on --surface-2
+   (light F3EEE7 / dark 1A1612): ink 15.15 / 14.78, ink-2 6.36 / 7.31,
+   accent 4.90 / 7.76, ok 5.51 / 8.92, code-str 5.94 / 10.31. The highlighted
+   line (.hl) is --surface in light and 2A241E in dark: every token stays
+   above 4.5:1 on it (lowest: accent 5.33 / 6.61). */
+:root { --code-str: #7A5300; --code-hl: var(--surface); }
+html.dark { --code-str: #E2C077; --code-hl: #2A241E; }
+
+.highlight-wrapper { box-shadow: none; }
+/* Plex Mono is served in 400 and 500 upright only: no bold (GitHub-dark sets
+   700 on functions and classes) and no italic, both would be synthesised. */
+.chroma span[class] { font-weight: 400; font-style: normal; }
+.chroma, .bg, .codeblock-title { background-color: var(--surface-2); color: var(--ink); }
+.codeblock-title { border-color: var(--border); }
+.chroma .hl { background-color: var(--code-hl); }
+.chroma .lnt, .chroma .ln { color: var(--ink-2); }
+.chroma .err { color: var(--accent); background: none; }
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nt) { color: var(--accent); }
+.chroma :is(.nf, .fm, .nc, .nb, .bp, .nd, .ne, .nn) { color: var(--ok); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .m, .mb, .mf, .mh, .mi, .il, .mo, .no) { color: var(--code-str); }
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--ink-2); }
+.chroma :is(.na, .nx, .nv, .vc, .vg, .vi, .vm, .ni, .nl, .o, .p, .go, .ge, .gl, .gh, .gu, .gp, .gs, .w) { color: var(--ink); }
+.chroma .gd { color: var(--accent-soft-ink); background-color: var(--accent-soft); }
+.chroma .gi { color: var(--ok); background-color: var(--surface); }
+.chroma .gs { font-weight: 500; }
+
+/* ---------- Taxonomy pages (layouts/_default/term{,s}.html) ---------- */
+.term-index { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 1.5rem 0; list-style: none; border-top: 1px solid var(--border); }
+.term-index a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.term-index a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

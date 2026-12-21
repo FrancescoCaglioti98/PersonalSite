@@ -110,12 +110,12 @@
 
 /* On mobile the "all projects/posts" link moves below the list. */
 .home-section .section-head a { display: none; }
-.home-more { margin-top: 0.875rem; font-size: 0.875rem; font-weight: 500; }
-.home-more a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-more { margin-top: 0.875rem; font-size: 0.875rem; }
+.home-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 
 .home-cases { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .home-case-link { font-size: var(--fs-small); }
-.home-case-link a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.625rem; font-weight: 500; }
+.home-case-link a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.625rem; font-weight: 600; }
 
 /* Mobile cards, as in the mockup: the result line carries the case, the
    first sentence of the work is left to the projects page. */
@@ -150,7 +150,7 @@
   color: var(--ink-2);
 }
 .home-aside strong { color: var(--ink); }
-.home-aside a { font-weight: 500; white-space: nowrap; }
+.home-aside a { white-space: nowrap; }
 
 /* ---------- Tablet and desktop ---------- */
 @media (min-width: 768px) {

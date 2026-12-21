@@ -1,52 +1,14 @@
 {{/*
   Cover generated from the title: a 1200x630 JPEG for articles, or "" for any
-  other page (social-meta.html then builds the default card). One source for
-  og:image / twitter:image (social-meta.html), the BlogPosting image
-  (schema.html) and <media:content> in the RSS feeds (_default/rss.xml), so
-  Hugo generates one file per page and the featured originals are never
-  referenced. Usage: partial "social-image.html" $page
-
-  Drawing: assets/img/social-bg.png (Ruggine dark ground with the accent bar),
-  title in --ink, "fcaglioti.cc" in --accent, author line in --ink-2, the red
-  panda (assets/img/hero_image.png) bottom left. The title is wrapped by hand
-  because images.Text does not wrap. Font: if assets/fonts/IBMPlexSans-SemiBold.ttf
-  exists it is used, otherwise Hugo's default font; drop the TTF in
-  assets/fonts/ and nothing else has to change.
+  other page (social-meta.html then asks social-card.html for the page card).
+  One source for og:image / twitter:image (social-meta.html), the
+  BlogPosting image (schema.html) and <media:content> in the RSS feeds
+  (_default/rss.xml), so Hugo generates one file per article and the featured
+  originals are never referenced. The drawing is in social-card.html.
+  Usage: partial "social-image.html" $page
 */}}
 {{- $out := "" -}}
 {{- if and .IsPage (eq (lower .Section) "article") -}}
-  {{- $bg := resources.Get "img/social-bg.png" -}}
-  {{- $avatar := resources.Get "img/hero_image.png" -}}
-  {{- if and $bg $avatar -}}
-    {{- $font := resources.Get "fonts/IBMPlexSans-SemiBold.ttf" -}}
-    {{- $title := .Title | plainify -}}
-    {{- $size := 66 -}}{{- $max := 27 -}}
-    {{- if gt (len $title) 52 }}{{ $size = 54 }}{{ $max = 33 }}{{ end -}}
-    {{- $lines := slice -}}{{- $cur := "" -}}
-    {{- range split $title " " -}}
-      {{- if and $cur (gt (add (len $cur) (len .) 1) $max) -}}
-        {{- $lines = $lines | append $cur -}}{{- $cur = . -}}
-      {{- else -}}
-        {{- $cur = cond (eq $cur "") . (printf "%s %s" $cur .) -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $lines = $lines | append $cur -}}
-    {{- $text := delimit $lines "\n" -}}
-    {{- $titleOpts := dict "color" "#EEE8E0" "size" $size "x" 80 "y" 150 "linespacing" 16 -}}
-    {{- $kickOpts := dict "color" "#F59152" "size" 28 "x" 80 "y" 64 -}}
-    {{- $byOpts := dict "color" "#ACA49B" "size" 26 "x" 168 "y" 546 -}}
-    {{- with $font -}}
-      {{- $titleOpts = merge $titleOpts (dict "font" .) -}}
-      {{- $kickOpts = merge $kickOpts (dict "font" .) -}}
-      {{- $byOpts = merge $byOpts (dict "font" .) -}}
-    {{- end -}}
-    {{- $avatar = $avatar.Resize "64x" -}}
-    {{- $img := $bg.Filter
-          (images.Text "fcaglioti.cc" $kickOpts)
-          (images.Text $text $titleOpts)
-          (images.Overlay $avatar 80 520)
-          (images.Text (printf "%s · %s" site.Params.Author.name (cond (eq site.Language.Lang "it") "software engineer backend" "backend software engineer")) $byOpts) -}}
-    {{- $out = $img.Fill "1200x630 jpg q82" -}}
-  {{- end -}}
+  {{- $out = partial "social-card.html" (dict "title" .Title) -}}
 {{- end -}}
 {{- return $out -}}

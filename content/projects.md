@@ -25,9 +25,9 @@ projects:
     period: "2024 – oggi"
     role: "Software Engineer"
     title: "Servizio di fatturazione multi-tenant in Go"
-    problem: "La piattaforma di gestione clienti business aveva bisogno di un nuovo servizio di fatturazione multi-tenant."
+    problem: "Più servizi interni dovevano emettere fatture, note di credito e note di debito elettroniche verso lo SDI: serviva un unico servizio condiviso, con un pannello per il team finance."
     work: "Co-progettato con il team backend: ho definito il perimetro dell'MVP e scritto le prime righe di codice. Oggi sono uno dei due sviluppatori attivi."
-    outcome: ""
+    outcome: "MVP completato a dicembre 2026: fatture, note di credito e di debito, PDF e notifiche ai servizi."
     stack: ["Go", "multi-tenant"]
     featured: true
     kind: "work"
@@ -70,10 +70,10 @@ projects:
   - context: "Progetto personale"
     period: ""
     title: "Mestolo"
-    problem: ""
+    problem: "Ricette sparse tra siti, screenshot e note, lista della spesa rifatta a mano ogni settimana, e nessuna app che volessi davvero usare: a pagamento, piene di pubblicità o con i miei dati altrove."
     work: "Un'app per ricette, piano settimanale dei pasti, lista della spesa e dispensa. È un'immagine Docker pubblicata su GHCR, con i dati in SQLite."
     outcome: "Gira nel mio homelab, raggiungibile solo da casa e via Tailscale."
-    stack: ["Docker", "SQLite"]
+    stack: ["Python", "TypeScript", "Docker", "SQLite"]
     featured: false
     kind: "personal"
     link: "https://github.com/FrancescoCaglioti98/Mestolo"

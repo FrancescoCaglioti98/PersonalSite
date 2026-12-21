@@ -76,7 +76,11 @@ at the top of `content/projects.md`. Empty or missing `problem`, `outcome`,
 `period` and `role` are left out of the row; `status` is free text shown as a
 chip; the outcome label is `projects.outcome.work` ("Risultato") or
 `projects.outcome.personal` ("Com'è andata"); a `link` not starting with `/`
-opens in a new tab.
+opens in a new tab. The mobile meta row (`.pj-meta` > `.pj-meta-row`) wraps
+without a "·" at the start of a line: each item carries its separator in a
+left padding, the row is pulled left by the same amount and `.pj-meta` clips it
+(`overflow-x: clip`). CV `period` values in Italian use lowercase months
+("ago 2024 – oggi").
 
 `{{< update-note date="YYYY-MM-DD" >}}text{{< /update-note >}}`
 (`layouts/shortcodes/update-note.html`, styled in `assets/css/site/50-content.css`)
@@ -168,7 +172,10 @@ background and text come from `00-base.css` (FAF8F5 / 14110E). Fonts: IBM Plex
 Sans (400, 400 italic, 600) and Plex Mono (400, 500), self-hosted in
 `static/fonts/` (OFL), `@font-face` in `00-base.css`, Sans 400/600 preloaded in
 `extend-head.html`. Nothing is heavier than 600 (`--font-weight-bold/extrabold`
-are set to 600).
+are set to 600). Only those weights exist: Sans text uses 400 or 600 (500
+would fall back to 400), mono 400 or 500, and no mono italic or bold (the
+browser would synthesise them); the theme's prose links (500) and inline code
+(600) are reset in `40-blog.css`.
 
 Contrast convention (WCAG AA, 4.5:1), ratios in `00-base.css` and
 `ruggine.css`: every semantic text token passes on `--bg`, `--surface` and
@@ -196,8 +203,8 @@ home page. `footer.html` has three columns: Contatti (Calendly popup), Sito
 `chrome.*` i18n keys.
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
-sync: `404.html` (at the root of `layouts/`: the theme's is `layouts/404.html`, which beats a `_default/404.html`), `_default/{contact,uses,projects,cv}.html`, `partials/{
-extend-head,extend-head-uncached,social-meta,social-image}.html`,
+sync: `404.html` (at the root of `layouts/`: the theme's is `layouts/404.html`, which beats a `_default/404.html`), `_default/{contact,uses,projects,cv,term,terms}.html`, `partials/{
+extend-head,extend-head-uncached,social-meta,social-image,social-card}.html`,
 `partials/home/*.html`, `partials/social/internal.html`,
 `partials/footer.html`, `partials/header/basic.html`,
 `partials/header/components/{mobile-menu,translations}.html` and
@@ -234,30 +241,37 @@ reapply only the change:
   one wider than the original.
 - `_default/rss.xml`: item and feed changes (see "Descriptions and RSS");
   `<media:content>` is the 1200x630 JPEG from `social-image.html`.
+- `assets/js/appearance.js` (not a layout: `head.html` loads it with
+  `resources.Get`, which prefers the site's file): the
+  `prefers-color-scheme` "change" listener returns early when localStorage
+  `appearance` is set. The theme's listener ignored the saved choice, so
+  "Scarica PDF" on the CV in light mode (the print dialog flips the media
+  query) left the page dark. Mermaid, switcher and labels are unchanged.
 
 ## Images
 
-Never commit large originals as-is. The old homepage background
-(`assets/img/homepage_background.jpg`, now used only by the default social card)
-is 1800 px, JPEG q50, EXIF stripped: keep
-that when replacing it (`sips -Z 1800 -s formatOptions 50`, then remove the
-APP1/APP13 segments). Articles no longer use featured images: the files
+Never commit large originals as-is: resize (`sips -Z 1800 -s formatOptions 50`
+for a photo) and remove the APP1/APP13 segments. The old homepage background
+(`homepage_background.jpg`) is gone: nothing used it once the social cards
+were generated. Articles no longer use featured images: the files
 `featured*` beside an article's `index.md` are leftovers that no template reads
 (`showHero = false`, cards never look one up). `_default/_markup/render-image.html`
 is the theme hook with `./` stripped from paths, which otherwise never match the
 page resource and lose width/height/srcset.
 
-Article covers are generated, not drawn: `partials/social-image.html` returns a
-1200x630 JPEG (q82, about 40 KB) per article, made with `images.Text` on
-`assets/img/social-bg.png` (Ruggine dark ground with the accent bar): title
-wrapped by hand (images.Text does not wrap), "fcaglioti.cc", the red panda and
-the author line. Font: `assets/fonts/IBMPlexSans-SemiBold.ttf` if it exists,
-otherwise Hugo's default font; adding the TTF needs no code change. It returns ""
-for every page that is not an article. It feeds `social-meta.html` (og:image,
-twitter:image; pages without one get a card made of the homepage background plus
-`img/hero_image.png`), the `BlogPosting` schema and `<media:content>` in
-`_default/rss.xml`; the cover is not shown in the article itself. Never reference
-the originals.
+Social images are generated, not drawn. `partials/social-card.html` draws a
+1200x630 JPEG (q82, 30-45 KB) with `images.Text` on `assets/img/social-bg.png`
+(Ruggine dark ground with the accent bar): "fcaglioti.cc", a title wrapped by
+hand (images.Text does not wrap), an optional smaller line under it, the red
+panda and a byline (default "<author> · software engineer backend"). Font:
+`assets/fonts/IBMPlexSans-SemiBold.ttf` if it exists, otherwise Hugo's default
+font. `partials/social-image.html` is the article cover (the article title; ""
+for any other page) and feeds `social-meta.html`, the `BlogPosting` schema and
+`<media:content>` in `_default/rss.xml`; the cover is not shown in the article
+itself. Every other page gets its card in `social-meta.html`: the page title;
+on the home the author name, the `homepage.title`/`titleAccent` line and the
+city from the CV `location`; on the CV the title, the same line and the name.
+Never reference the originals.
 `social-meta.html` rewrites `og:title` and `twitter:title` as "Title · site
 title" on the CV only (`eq .Layout "cv"`, IT and EN); everywhere else they keep
 the theme's plain title, because Umami uses `og:title` for its events and the
@@ -297,8 +311,10 @@ changed, so it is a white block on the dark theme.
 ## Descriptions and RSS
 
 The meta description is `summary` if set, otherwise `description`. Pages whose
-`description` is shown as a short subtitle (contact, uses) set a longer
-`summary` for search engines. Aim for 120-155 characters.
+`description` is shown as a short subtitle (uses) set a longer `summary` for
+search engines. The contact pages have no `description` (the subtitle "Come
+raggiungermi" only repeated "Contatti"), only `summary`, which is also their
+og:description. Aim for 120-155 characters.
 
 `summaryLength = 0` in `hugo.toml`, so `.Summary` is empty unless set in front
 matter. `layouts/_default/rss.xml` therefore uses `.Description | default
@@ -333,6 +349,22 @@ LinkedIn / email / copy link; the copy button is `hidden` until a tiny inline
 script shows it) and `partials/article-pagination.html` (previous/next). Related
 articles are off (`showRelatedContent = false`: two unrelated articles would only
 be noise); `partials/related.html` is a sober list ready for when there are more.
+From 1000 px the article (`.post.has-toc`) is the grid and `.post-grid` is
+`display: contents`, so the side TOC starts level with the breadcrumb. An inline
+script after the TOC marks the section being read (`.active` and
+`aria-current="location"` on the links of both TOCs: the last heading above 35%
+of the viewport, recomputed by an IntersectionObserver); without JS the TOC is a
+plain list. Code blocks use the palette, not the theme's GitHub colours: Chroma
+classes are restyled at the end of `40-blog.css` (ground `--surface-2`,
+keywords `--accent`, functions and classes `--ok`, strings and numbers the
+code-only `--code-str`, comments `--ink-2`; ratios in the comment there);
+inline code is `--ink` on `--surface-2`, mono 400.
+Tag and category pages (`_default/term.html`, `_default/terms.html`) are site
+originals in the blog style: `term.html` is the `post-row` list,
+`terms.html` the terms with their count. `capitalizeListTitles = false` in
+`hugo.toml` keeps tags as written in front matter ("saas", not "Saas"); the
+taxonomy titles ("Tag", "Categorie", "Serie" and the English ones) come from
+`content/{tags,categories,series}/_index*.md`.
 Strings: `blog.*` in i18n. Styles: `assets/css/site/40-blog.css`. The alert
 shortcode in the Tailscale article uses its default look, restyled in
 `40-blog.css` (Hugo strips `var()` from the shortcode's colour parameters).

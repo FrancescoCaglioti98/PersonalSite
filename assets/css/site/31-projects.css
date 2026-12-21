@@ -38,19 +38,28 @@
 }
 .pj-group-title + .pj { border-top-color: transparent; }
 
+/* Mobile meta row: "context · period · role" wraps, and a separator must not
+   start a line. Every item but the first carries its "·" in a 1.25rem left
+   padding; the row is pulled 1.25rem left and .pj-meta clips it, so the
+   separator of whatever item starts a line falls in the clipped strip. */
 .pj-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0;
+  overflow-x: clip;
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
   line-height: 1.6;
   color: var(--ink-2);
 }
-.pj-meta > span:not(.pj-status) + span:not(.pj-status)::before { content: "·"; margin: 0 0.5rem; }
+.pj-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+  margin-left: -1.25rem;
+}
+.pj-meta-row > span:not(.pj-status) { position: relative; padding-left: 1.25rem; }
+.pj-meta-row > span:not(.pj-status)::before { content: "·"; position: absolute; left: 0; width: 1.25rem; text-align: center; }
 .pj-context { color: var(--ink); font-weight: 500; }
-.pj-status { margin-left: 0.625rem; }
+.pj-status { margin-left: 1.25rem; }
 
 .pj-title { margin: 0 0 0.5rem; font-size: 1.375rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
 
@@ -84,8 +93,10 @@
   .pj-page { padding: 3rem 0 4.5rem; }
   .pj-intro { margin-bottom: 2.75rem; }
   .pj { grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; padding: 1.75rem 0; }
-  .pj-meta { flex-direction: column; align-items: flex-start; gap: 0.125rem; line-height: 1.7; }
-  .pj-meta > span:not(.pj-status) + span:not(.pj-status)::before { content: none; }
+  .pj-meta { line-height: 1.7; }
+  .pj-meta-row { flex-direction: column; align-items: flex-start; gap: 0.125rem; margin-left: 0; }
+  .pj-meta-row > span:not(.pj-status) { padding-left: 0; }
+  .pj-meta-row > span:not(.pj-status)::before { content: none; }
   .pj-status { margin: 0.5rem 0 0; }
 }
 

@@ -27,7 +27,7 @@ experiences:
   - role: "Software Engineer"
     company: "iliad Italia"
     location: "Milano"
-    period: "Ago 2024 – oggi"
+    period: "ago 2024 – oggi"
     description: "Backend PHP/Symfony della piattaforma di gestione clienti business. Metodologia Agile (Scrum, Kanban)."
     highlights:
       - "Co-progettato con il team backend un nuovo **servizio di fatturazione multi-tenant in Go**: definito il perimetro dell'MVP, scritte le prime righe di codice, attualmente uno dei due sviluppatori attivi."
@@ -39,7 +39,7 @@ experiences:
   - role: "Web Developer"
     company: "Atik S.r.l."
     location: "Lissone"
-    period: "Apr 2022 – Ago 2024"
+    period: "apr 2022 – ago 2024"
     description: "ERP/CRM proprietario per PMI (PHP 5.6), integrato con i gestionali Microarea Mago via database e API XML. Circa 50 clienti, ciascuno con installazione dedicata on-premise o su server gestiti."
     highlights:
       - "Riscritto da zero, in autonomia, il modulo e-commerce con diversi canali integrati (Amazon, eBay, Shopify, PrestaShop e altri): sostituita la conversione dei dati a runtime con la normalizzazione in fase di ingestione verso un formato JSON canonico comune a tutte le piattaforme. Caricamento della vista ordini **da circa 2 minuti a meno di 5 secondi**."

@@ -25,9 +25,9 @@ projects:
     period: "2024 – present"
     role: "Software Engineer"
     title: "Multi-tenant invoicing service in Go"
-    problem: "The business customer management platform needed a new multi-tenant invoicing service."
+    problem: "Several internal services needed to issue electronic invoices, credit notes and debit notes through SDI, Italy's e-invoicing exchange: they needed one shared service, with a dashboard for the finance team."
     work: "Co-designed with the backend team: I defined the MVP scope and wrote the first lines of code. Today I'm one of the two active developers."
-    outcome: ""
+    outcome: "MVP completed in December 2026: invoices, credit and debit notes, PDFs and notifications to the services."
     stack: ["Go", "multi-tenant"]
     featured: true
     kind: "work"
@@ -70,10 +70,10 @@ projects:
   - context: "Personal project"
     period: ""
     title: "Mestolo"
-    problem: ""
+    problem: "Recipes scattered across websites, screenshots and notes, a shopping list rewritten by hand every week, and no app I actually wanted to use: paid, full of ads, or keeping my data somewhere else."
     work: "An app for recipes, weekly meal plan, shopping list and pantry. It's a Docker image published on GHCR, with data in SQLite."
     outcome: "It runs in my homelab, reachable only from home and over Tailscale."
-    stack: ["Docker", "SQLite"]
+    stack: ["Python", "TypeScript", "Docker", "SQLite"]
     featured: false
     kind: "personal"
     link: "https://github.com/FrancescoCaglioti98/Mestolo"
