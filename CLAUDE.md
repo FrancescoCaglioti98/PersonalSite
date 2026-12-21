@@ -18,10 +18,19 @@ images, which `--gc` then showed as deleted files in `git status`.
 `hugo -d <dir>`.
 
 There is no test suite, no linter and no `package.json`. Validation is build-only:
-a clean `hugo --gc --minify` is the check. Two `WARN` lines are pre-existing and
-come from the Blowfish submodule, not from local changes — the theme/Hugo version
-compatibility notice and the `.Language.LanguageCode` deprecation. Treat only
-*new* warnings as regressions.
+a clean `hugo --gc --minify` is the check, and it currently prints no `WARN`
+lines: treat any warning as a regression.
+
+Blowfish is pinned to v2.106.0, the last 2.x release, which supports Hugo
+0.158-0.165 (CI and local use 0.161). Blowfish 3.x needs Hugo 0.169 or later, so
+moving to it means raising `HUGO_VERSION` in `.github/workflows/deploy.yml` and
+the local Hugo first. Each Blowfish tag declares its Hugo range in
+`themes/blowfish/config.toml` (`[module.hugoVersion]`).
+
+The theme injects the `footer.dark_appearance`/`light_appearance` translations
+into single-quoted JavaScript strings, so an apostrophe breaks the build
+(`MINIFY: failed to transform "js/appearance.js"`). The theme's Italian strings
+have one; `i18n/it.yaml` overrides them without.
 
 ## Bilingual content
 

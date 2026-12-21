@@ -50,3 +50,9 @@ homepage:
 contact:
   calendlyTitle: "Prenota una call"
   calendlyHint: "30 minuti, scegli tu il giorno e l'ora"
+
+# The theme injects these into single-quoted JS strings (assets/js/appearance.js):
+# an apostrophe, as in the theme's "Passa all'aspetto scuro", breaks the build.
+footer:
+  dark_appearance: "Passa al tema scuro"
+  light_appearance: "Passa al tema chiaro"

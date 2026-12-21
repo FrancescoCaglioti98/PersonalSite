@@ -67,7 +67,8 @@
     {{ if .Site.Params.footer.showAppearanceSwitcher | default false }}
       <button
         id="appearance-switcher"
-        aria-label="Dark mode switcher"
+        aria-label="{{ i18n "footer.dark_appearance" }}"
+        title="{{ i18n "footer.dark_appearance" }}"
         type="button"
         class="text-xl bf-icon-color-hover hidden md:flex px-1">
         <div class="flex items-center justify-center dark:hidden">

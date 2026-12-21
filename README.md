@@ -4,7 +4,7 @@ Sito personale e blog, costruito con [Hugo](https://gohugo.io/) e il tema [Blowf
 
 ## Stack
 
-- **Hugo** (v0.161.0) con tema Blowfish (Tailwind CSS)
+- **Hugo** (v0.161.0) con tema Blowfish v2.106.0 (Tailwind CSS)
 - **Bilingue**: italiano (default) + inglese
 - **Analytics**: Umami
 - **Deploy**: GitHub Actions → branch `deploy` → Cloudflare Workers
