@@ -3,6 +3,9 @@
   Article and describes the author with a bare name. Here the author is one
   Person (id "#person") with role, photo and profiles, which the home page,
   the CV, the articles and the other pages all point to.
+  The ProfilePage name carries the person's name ("Curriculum · Francesco
+  Caglioti"), like the <title>, since the page title is only "Curriculum".
+  The BlogPosting image is the 1200x630 JPEG from social-image.html.
 */}}
 {{- $home := site.Home.Permalink -}}
 {{- $iso := "2006-01-02T15:04:05-07:00" -}}
@@ -26,7 +29,7 @@
   {{- with site.Params.description }}{{ $website = merge $website (dict "description" .) }}{{ end -}}
   {{- $graph = slice $website $person -}}
 {{- else if eq .Layout "cv" -}}
-  {{- $profile := dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) "mainEntity" $personRef -}}
+  {{- $profile := dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" (printf "%s · %s" (.Title | plainify) site.Title) "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) "mainEntity" $personRef -}}
   {{- with .Description }}{{ $profile = merge $profile (dict "description" .) }}{{ end -}}
   {{- with .Lastmod }}{{ $profile = merge $profile (dict "dateModified" (.Format $iso)) }}{{ end -}}
   {{- $graph = slice $profile $person -}}
@@ -36,7 +39,7 @@
   {{- with .PublishDate }}{{ $article = merge $article (dict "datePublished" (.Format $iso)) }}{{ end -}}
   {{- with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format $iso)) }}{{ end -}}
   {{- with (.Keywords | default .Params.tags) }}{{ $article = merge $article (dict "keywords" .) }}{{ end -}}
-  {{- with .Resources.GetMatch "*feature*" }}{{ $article = merge $article (dict "image" .Permalink) }}{{ end -}}
+  {{- with partial "social-image.html" . }}{{ $article = merge $article (dict "image" (dict "@type" "ImageObject" "url" .Permalink "width" .Width "height" .Height)) }}{{ end -}}
   {{- $graph = slice $article $person -}}
 {{- else -}}
   {{- $page := dict "@type" "WebPage" "@id" .Permalink "url" .Permalink "name" .Title "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) "about" $personRef -}}

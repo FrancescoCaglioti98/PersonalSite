@@ -3,20 +3,24 @@
   social/internal.html) emit everything except what we override here: the
   image. Their og:image points to the original featured file (2-4 MB), so the
   image and card tags are stripped and rebuilt with a 1200x630 JPEG generated
-  by Hugo: the page image resource named featured, cover or thumbnail if present,
+  by Hugo (social-image.html: the page image resource named featured, cover
+  or thumbnail) if present,
   otherwise a default card built from the homepage background + avatar.
+  On pages other than the home page og:title and twitter:title are rewritten
+  to the same "Title · Site" format as the <title> in head.html (the CV's
+  title is just "Curriculum", the name would be missing from link previews).
 */}}
 {{ $html := partial "social/internal.html" . | string }}
 {{ $html = $html | replaceRE `<meta (property="og:image[^"]*"|name="twitter:image[^"]*"|name="twitter:card")[^>]*>\s*` "" }}
 
-{{ $img := "" }}
-{{ $pageImages := .Resources.ByType "image" }}
-{{ range slice "*featured*" "*cover*" "*thumbnail*" }}
-  {{ if not $img }}{{ $img = $pageImages.GetMatch . }}{{ end }}
+{{ if not .IsHome }}
+  {{ $t := printf "%s &middot; %s" (.Title | plainify | emojify | htmlEscape) (site.Title | emojify | htmlEscape) }}
+  {{ $t = replace $t "$" "$$" }}
+  {{ $html = $html | replaceRE `(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"` (printf `${1}%s"` $t) }}
 {{ end }}
-{{ if $img }}
-  {{ $img = $img.Fill "1200x630 jpg q80" }}
-{{ else }}
+
+{{ $img := partial "social-image.html" . }}
+{{ if not $img }}
   {{ $bg := resources.Get "img/homepage_background.jpg" }}
   {{ $avatar := resources.Get "img/hero_image.png" }}
   {{ if and $bg $avatar }}

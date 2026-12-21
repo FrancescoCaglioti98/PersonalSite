@@ -1,4 +1,4 @@
-{{/* Copy of themes/blowfish/layouts/_default/_markup/render-image.html; only change: "./" prefix is stripped before resource lookup, so relative images get width/height and srcset. Re-copy on theme updates and reapply. */}}
+{{/* Copy of themes/blowfish/layouts/_default/_markup/render-image.html; only change: "./" prefix is stripped before resource lookup, so relative images get width/height and srcset. Second change: the srcset w descriptors use the real width of each variant (a 998 px image is listed as 998w, not 1280w) and no variant is wider than the original. Re-copy on theme updates and reapply both. */}}
 {{- define "RenderImageSimple" -}}
   {{- $imgObj := .imgObj -}}
   {{- $src := .src -}}
@@ -47,7 +47,11 @@
     {{- $img1280 = $imgObj.Resize "1280x" -}}
   {{- end -}}
 
-  {{- $srcset := printf "%s 800w, %s 1280w" $img800.RelPermalink $img1280.RelPermalink -}}
+  {{/* Real widths: an original between 800 and 1280 px is the largest candidate. */}}
+  {{- $srcset := printf "%s %dw" $img800.RelPermalink $img800.Width -}}
+  {{- if ne $img1280.Width $img800.Width -}}
+    {{- $srcset = printf "%s, %s %dw" $srcset $img1280.RelPermalink $img1280.Width -}}
+  {{- end -}}
 
 
   <img

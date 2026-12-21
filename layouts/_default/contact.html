@@ -33,11 +33,12 @@
          block on the dark theme, since the free plan cannot change its colors. */}}
     {{ with site.Params.calendlyUrl }}
       <div class="contact-calendly-popup">
-        <button type="button" class="contact-calendly-button"
-          onclick="return openCalendlyPopup('{{ printf "%s?hide_gdpr_banner=1" . }}');">
+        {{ $url := printf "%s?hide_gdpr_banner=1" . }}
+        <a href="{{ $url }}" target="_blank" rel="noopener" class="contact-calendly-button"
+          onclick="return openCalendlyPopup(this.href, event);">
           <span class="contact-calendly-button-icon">{{ partial "icon.html" "calendar" }}</span>
           {{ i18n "contact.calendlyTitle" }}
-        </button>
+        </a>
         <p class="contact-calendly-hint">{{ i18n "contact.calendlyHint" }}</p>
       </div>
       {{/* Calendly is already on this page: tell extend-head.html to skip the floating badge. */}}
