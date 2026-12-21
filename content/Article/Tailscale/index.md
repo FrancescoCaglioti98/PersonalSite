@@ -6,7 +6,6 @@ draft: false
 categories: ["homelab", "vpn", "tailscale"]
 tags: ["tailscale", "vpn", "homelab", "nginx", "proxmox", "cloudflare", "wireguard", "self-hosting"]
 keywords: ["tailscale", "VPN", "home lab", "self-hosting", "nginx proxy manager", "proxmox", "wireguard", "subnet routing", "exit node", "cloudflare tunnel"]
-showAuthorBottom: true
 sitemap:
   priority: 0.7
   changefreq: monthly

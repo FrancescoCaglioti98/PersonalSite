@@ -7,12 +7,6 @@ layout: "cv"
 categories: ["cv"]
 sitemap:
   priority: 0.8
-showAuthorBottom: false
-showAuthor: false
-showDate: false
-showReadingTime: false
-sharingLinks: false
-showHero: true
 
 subtitle: "Software Engineer — Backend · PHP · Symfony · Go"
 location: "Castellanza (VA), Italia"

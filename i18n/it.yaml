@@ -10,10 +10,6 @@ cv:
   printHint: "Oppure stampa la pagina: il layout di stampa è pensato per un A4."
 
 projects:
-  status:
-    active: "Attivo"
-    wip: "In sviluppo"
-    completed: "Completato"
   group:
     work: "Al lavoro"
     personal: "Personali"
@@ -24,8 +20,6 @@ projects:
     personal: "Com'è andata"
   stack: "Stack"
   linkText: "Scopri di più"
-  featuredTitle: "Progetti in evidenza"
-  allProjects: "Tutti i progetti"
 
 homepage:
   # layouts/partials/home/*.html. Facts in proof.* must already be in content/cv.md.
@@ -103,3 +97,9 @@ blog:
   more: "Altri articoli"
   prev: "Precedente"
   next: "Successivo"
+
+notFound:
+  title: "Pagina non trovata"
+  text: "La pagina che cerchi non esiste o è stata spostata. Puoi ripartire dalla home o dagli articoli."
+  home: "Torna alla home"
+  articles: "Leggi gli articoli"

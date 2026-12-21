@@ -206,3 +206,14 @@ html.dark .theme-icon-dark { display: block; }
 @media print {
   body > header, .site-footer { display: none; }
 }
+
+/* Skip link (theme baseof: #the-top > a). Visible on focus only; the theme's
+   primary-200 / neutral-600 background left its arrow at 3.2-3.8:1. */
+#the-top { z-index: 100; }
+#the-top a { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+#the-top a span { color: inherit; }
+#the-top a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* The scroll-to-top button is only faded out by the theme (opacity-0): keep it
+   out of the tab order and away from screen readers until it shows. */
+#scroll-to-top.opacity-0 { visibility: hidden; }

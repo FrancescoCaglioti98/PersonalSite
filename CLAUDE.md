@@ -55,8 +55,9 @@ not from the markdown body:
   " — " into two lines), `location`, `contacts`, `experiences` (`period` split
   on " – " into the date column), `projects`, `skills`, `education`,
   `languages`, `interests`. The markdown body is only the profile paragraph.
-  `current` is not shown on the CV (it feeds the homepage); `showHero` is
-  ignored. Two columns from 880 px, one below with the blocks reordered by
+  `current` is not shown on the CV (it feeds the homepage). The theme's
+  `show*`/`sharingLinks`/`showHero` front matter params do nothing on the CV
+  and articles (own layouts) and were removed. Two columns from 880 px, one below with the blocks reordered by
   CSS `order` (profile before contacts, skills after the experiences).
   "Scarica PDF" is a `window.print()` button: the `@media print` block of
   `30-cv.css` (scoped with `:has(.cv)`) is the PDF layout, A4, black on white,
@@ -145,12 +146,14 @@ writing a new override. Icons not shipped by Blowfish go in
 `assets/icons/` (e.g. `calendar.svg`) and work with `partial "icon.html"`.
 
 CSS: `head.html` bundles the scheme, the theme's compiled Tailwind, then
-`assets/css/custom.css`, then every `assets/css/site/*.css` sorted by name,
+`assets/css/custom.css` (a comment only, kept because the theme looks for it), then every `assets/css/site/*.css` sorted by name,
 one file per area:
 `00-base.css` (tokens, fonts, type scale, shared classes, contrast remaps),
 `10-header-footer.css`, `20-home.css`, `30-cv.css` (`.cv-*`, CV print
 layout), `31-projects.css` (`.pj-*` projects page and `.contact-*` contact
-page), `40-blog.css`, `50-content.css`. A new file there is picked up without touching
+page), `40-blog.css`, `50-content.css` (update note, 404 page, and the
+`pointer: coarse` touch-target block, which must stay in the last file so it
+beats the earlier per-area `min-height`s). A new file there is picked up without touching
 any template. Write new CSS with the semantic variables and classes documented
 at the top of `00-base.css` (`--bg`, `--surface`, `--ink`, `--ink-2`, `--accent`,
 `.btn`, `.chip`, `.mono-meta`, `.card-case`...), not with Tailwind utilities:
@@ -193,7 +196,7 @@ home page. `footer.html` has three columns: Contatti (Calendly popup), Sito
 `chrome.*` i18n keys.
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
-sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{
+sync: `404.html` (at the root of `layouts/`: the theme's is `layouts/404.html`, which beats a `_default/404.html`), `_default/{contact,uses,projects,cv}.html`, `partials/{
 extend-head,extend-head-uncached,social-meta,social-image}.html`,
 `partials/home/*.html`, `partials/social/internal.html`,
 `partials/footer.html`, `partials/header/basic.html`,
@@ -221,8 +224,9 @@ reapply only the change:
   calls `mediumZoom()` on `DOMContentLoaded`); `social-meta.html`
   replaces the theme's opengraph/twitter_cards calls and the `defaultSocialImage`
   fallback; `assets/css/site/*.css` appended to the bundle.
-- `partials/hero/basic.html`: featured images resized to WebP, `alt=""`; unused now
-  (`showHero = false`). `partials/article-link/{card,_shortcode}.html` are copies
+- `partials/hero/basic.html`: featured images resized to WebP, `alt=""`; it
+  shadows the theme file that the theme's own list/term/single templates call
+  when `showHero` is on (it is off), so keep it. `partials/article-link/{card,_shortcode}.html` are copies
   with the featured-image lookup switched off (`{{ if false }}`): articles have no
   featured image any more, so no WebP variant of one is published.
 - `_default/_markup/render-image.html`: `./` stripped from paths before the
@@ -332,3 +336,22 @@ be noise); `partials/related.html` is a sober list ready for when there are more
 Strings: `blog.*` in i18n. Styles: `assets/css/site/40-blog.css`. The alert
 shortcode in the Tailscale article uses its default look, restyled in
 `40-blog.css` (Hugo strips `var()` from the shortcode's colour parameters).
+
+## 404 and Uses pages
+
+`layouts/404.html` (strings `notFound.*`, styles `.nf-*` in
+`50-content.css`) and `layouts/_default/uses.html` are site originals. Uses
+reuses the article reading layout (`.post-head`, `.post-body` of
+`40-blog.css`) without breadcrumb, TOC or author box. The skip link and the
+scroll-to-top button come from the theme's `baseof.html`; `10-header-footer.css`
+restyles the skip link (accent background, readable arrow) and hides the
+button from the tab order until it is shown.
+
+## Checks done on the finished redesign
+
+Layout and a11y were checked at 1440/768/430/390/360 px, IT and EN, light and
+dark: no horizontal scroll, one h1 per page and no skipped levels, visible focus
+on every control, 44 px touch targets on coarse pointers, AA contrast measured
+with `getComputedStyle` on every text node. To repeat the contrast check, walk
+the text nodes, resolve the effective background by blending the ancestors'
+`background-color`, and compare with 4.5:1 (3:1 for text of 24 px or bold 18.66 px).

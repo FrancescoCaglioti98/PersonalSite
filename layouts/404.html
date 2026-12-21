@@ -1,0 +1,12 @@
+{{/* 404 page: site original. Strings: i18n notFound.*; styles: .nf-* in assets/css/site/50-content.css. */}}
+{{ define "main" }}
+  <section class="nf">
+    <p class="mono-label nf-code">404</p>
+    <h1 class="t-h1">{{ i18n "notFound.title" }}</h1>
+    <p class="t-lead nf-text">{{ i18n "notFound.text" }}</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="{{ "/" | relLangURL }}">{{ i18n "notFound.home" }}</a>
+      <a class="btn btn-ghost" href="{{ "/article/" | relLangURL }}">{{ i18n "notFound.articles" }}</a>
+    </div>
+  </section>
+{{ end }}
