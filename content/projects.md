@@ -28,14 +28,14 @@ projects:
     role: "Maintainer"
     status: "active"
     featured: true
-    tech: ["Proxmox", "Docker", "Tailscale", "Nginx Proxy Manager", "HomeAssistant"]
-    link: "/article/tailscale/"
-    linkText: "Vedi dettagli tecnici"
+    tech: ["ZimaOS", "Docker", "Tailscale", "Caddy", "Grafana", "restic"]
+    link: "/uses/"
+    linkText: "Vedi lo stack completo"
     highlights:
-      - "HomeAssistant per la domotica"
-      - "Paperless per la gestione documentale"
-      - "Trilium Notes per la knowledge base"
-      - "Vikunja per il task management"
+      - "Immich per le foto, con solo gli album condivisi esposti su Internet"
+      - "Mestolo, un mio progetto, per ricette, spesa e dispensa"
+      - "Monitoraggio con Grafana e VictoriaMetrics, alert su Telegram e mail"
+      - "Backup notturno con restic e Backrest, ripristino provato"
 
   - name: "Personal Website"
     description: "Il mio sito personale e blog, un work-in-progress continuo dove sperimento nuove funzionalità."

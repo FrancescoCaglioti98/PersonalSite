@@ -1,7 +1,7 @@
 ---
 title: "Multi-Tenant con Laravel: Isolamento Dati e Global Scope"
 date: 2026-05-11
-description: "Come ho costruito un SaaS B2B multi-tenant con isolamento dati automatico"
+description: "Come ho isolato i dati dei clienti in un SaaS B2B multi-tenant con Laravel: database condiviso, Global Scope, TenantContext, test e il buco del context vuoto."
 draft: false
 categories: ["saas", "laravel", "backend"]
 tags: ["multi-tenant", "laravel", "eloquent", "postgresql", "saas"]

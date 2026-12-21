@@ -41,7 +41,7 @@ homepage:
 
   hobbies:
     homelab: "Homelab"
-    homelabDesc: "Proxmox, LXC containers, reverse proxy with SSL"
+    homelabDesc: "Mini PC with ZimaOS, access through Tailscale, Caddy reverse proxy with HTTPS"
     selfhosting: "Self-hosting"
     selfhostingDesc: "Docker, personal services"
     writing: "Technical writing"
