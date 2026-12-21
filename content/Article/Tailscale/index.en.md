@@ -1,7 +1,7 @@
 ---
-title: "Tailscale VPN: HomeLab Setup Guide"
+title: "Tailscale VPN: Homelab Setup Guide"
 date: 2025-09-24
-description: "Set up Tailscale VPN to securely access your HomeLab services from anywhere. Step-by-step guide with Proxmox, Nginx Proxy Manager, and Cloudflare."
+description: "How to reach your homelab services remotely with Tailscale without exposing them to the Internet: subnet router, reverse proxy with SSL and Cloudflare."
 draft: false
 categories: ["homelab", "vpn", "tailscale"]
 tags: ["tailscale", "vpn", "homelab", "nginx", "proxmox", "cloudflare", "wireguard", "self-hosting"]
@@ -12,15 +12,19 @@ sitemap:
   priority: 0.7
   changefreq: monthly
 ---
-If you run a self-hosted HomeLab, you know the dilemma: expose everything to the internet with Cloudflare Tunnel or stay isolated on your local network?
+{{< update-note date="2026-12-21" >}}
+Today my homelab runs on ZimaOS with Caddy instead of Proxmox and Nginx Proxy Manager. The Tailscale part still holds.
+{{< /update-note >}}
+
+If you run a self-hosted homelab, you know the dilemma: expose everything to the internet with Cloudflare Tunnel or stay isolated on your local network?
 
 It took me some months of trial and error to figure out how to balance security and accessibility. The solution? Tailscale VPN.
 
-In this guide, I'll show you exactly how I configured Tailscale on my Proxmox HomeLab to securely access all my services remotely, without exposing them publicly.
+In this guide, I'll show you exactly how I configured Tailscale on my Proxmox homelab to securely access all my services remotely, without exposing them publicly.
 
-## HomeLab
+## Homelab
 
-I run a HomeLab with very basic functionality, for example:
+I run a homelab with very basic functionality, for example:
 - HomeAssistant
 - Paperless
 - Trilium Notes
@@ -32,7 +36,7 @@ So over time I considered using a VPN, so that only myself and the people I gran
 This decision comes with some drawbacks, like not being able to share documents from Paperless via link, or losing some of the
 "**away from zone**" features in HomeAssistant — nothing that a hybrid solution can't mitigate.
 
-To give some context on my HomeLab structure, I have a [MiniPC](https://www.amazon.it/dp/B0CXCT4M2F) running Proxmox. Inside it
+To give some context on my homelab structure, I have a [MiniPC](https://www.amazon.it/dp/B0CXCT4M2F) running Proxmox. Inside it
 there's an LXC container for the Cloudflare Tunnel, which up to now (together with the Cloudflare dashboard configuration panel)
 has acted as a Reverse Proxy for the services I wanted available outside my network.
 

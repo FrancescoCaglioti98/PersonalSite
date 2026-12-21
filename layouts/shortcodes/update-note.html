@@ -1,0 +1,13 @@
+{{- /*
+  Update note at the top of an old article.
+  Usage: {{< update-note date="2026-12-21" >}}text{{< /update-note >}}
+  Optional: label="..." overrides the default "Aggiornamento" / "Update".
+*/ -}}
+{{- $label := .Get "label" | default (cond (eq .Page.Language.Lang "it") "Aggiornamento" "Update") -}}
+<aside class="update-note" role="note">
+  <p class="update-note__label">
+    <span>{{ $label }}</span>
+    {{- with .Get "date" }} · <time datetime="{{ . }}">{{ time.Format ":date_long" (time.AsTime .) }}</time>{{ end }}
+  </p>
+  <div class="update-note__body">{{ .Inner | markdownify }}</div>
+</aside>

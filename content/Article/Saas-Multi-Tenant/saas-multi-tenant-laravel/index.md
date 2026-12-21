@@ -1,5 +1,5 @@
 ---
-title: "Laravel Multi-Tenant: Isolamento Dati"
+title: "Laravel multi-tenant: isolamento dei dati"
 date: 2026-05-11
 description: "Come ho isolato i dati dei clienti in un SaaS B2B multi-tenant con Laravel: database condiviso, Global Scope, TenantContext, test e il buco del context vuoto."
 draft: false
@@ -11,7 +11,7 @@ showHero: true
 sitemap:
   priority: 0.7
 ---
-## Il Progetto
+## Il progetto
 
 Ho creato una piattaforma SaaS per aiutare le aziende di trasporti a gestire i loro servizi. È un progetto personale, nato per noia e cresciuto in un tentativo di prodotto che non è mai diventato tale: la scheda sintetica sta nella [pagina progetti](/projects/). Questa piattaforma è un sistema B2B multi-tenant, cioè ogni azienda cliente ha il proprio spazio dove può gestire la sua flotta, i suoi autisti, i magazzini ed i trasporti, senza vedere dati e/o azioni degli altri clienti.
 
@@ -23,7 +23,7 @@ Ho dovuto però imparare come dividere, isolare e gestire i dati dei clienti a c
 
 In questo articolo racconto come ho applicato questo isolamento con Laravel, senza l'utilizzo di package esterni, quali errori ho commesso e cosa farei di diverso se dovessi riscrivere da capo una gestione del genere.
 
-## Il Flusso Logico
+## Il flusso logico
 
 Ecco come i dati vengono isolati dal momento della richiesta fino alla risposta del database:
 
@@ -56,7 +56,7 @@ DATABASE QUERY
 RISPOSTA DATI ISOLATI (Successo!)
 ```
 
-## Shared Database: Perché questa scelta?
+## Shared database: perché questa scelta?
 
 La decisione di usare un database condiviso (Single-Database Multi-tenancy) non è stata solo dettata dal costo. In un sistema B2B, la facilità di evoluzione del database è critica.
 
@@ -65,7 +65,7 @@ La decisione di usare un database condiviso (Single-Database Multi-tenancy) non 
 
 Se avessi optato per database separati, avrei avuto un isolamento hardware perfetto, ma gestire 500 migrazioni (se mai arriverò ad avere così tanti tenant) diverse ogni volta che rilascio una feature sarebbe diventato un lavoro a tempo pieno.
 
-## Testare l'Isolamento (Seriamente)
+## Testare l'isolamento (seriamente)
 
 La parte più importante è, e sarà sempre, scrivere dei test per ogni nuovo endpoint o funzione.
 
@@ -160,7 +160,7 @@ Le strade che ho valutato, con i loro compromessi:
 
 Quella che prenderei è la terza con la prima come rete: scope sempre attivo, eccezione se il context manca, e un opt-out esplicito e cercabile per i casi legittimi. Non l'ho ancora fatta perché finché non ho job in coda il rischio resta potenziale, e preferisco scriverlo qui piuttosto che raccontare di averlo sistemato.
 
-## Il Middleware EnsureTenantAccess
+## Il middleware EnsureTenantAccess
 
 Il middleware è il "ponte" che popola il nostro `TenantContext` all'inizio di ogni richiesta.
 
@@ -192,7 +192,7 @@ public function handle($request, Closure $next)
 
 Questo middleware è applicato a tutte le rotte che operano con i dati di un tenant. Una volta che si passa da qua l'utente attualmente loggato è "bloccato" nel contesto di quel tenant ed il GlobalScope sa come agire.
 
-## Il Caso Super Admin e l'Impersonificazione
+## Il caso super admin e l'impersonificazione
 
 Un sistema B2B non può funzionare senza un servizio di supporto.
 Il `super_admin` deve poter "entrare" nell'account di un cliente per diagnosticare problemi, senza però che i suoi dati si mescolino con quelli del cliente.
@@ -205,7 +205,7 @@ La soluzione che ho adottato è l'**impersonificazione**:
 
 In caso di supporto questo ci permette di avere le stesse ed identiche viste di un cliente.
 
-## Il Flag is_read_only
+## Il flag is_read_only
 
 Una flag che si è rivelata utile è `is_read_only` sulla tabella dei tenants.
 
@@ -219,7 +219,7 @@ Questo mi serve per:
 Il middleware `EnsureTenantAccess` controlla questo flag e blocca le scritture automaticamente.
 Niente logica sparsa nei controller, tutto centralizzato.
 
-## Anti-Pattern che ho imparato ad evitare
+## Anti-pattern che ho imparato a evitare
 
 - **Assegnazione manuale del tenant_id**: Se lo facessi prima o poi me ne dimenticherei (come è successo più di una volta). Qua tornano comodi i test ed il `BelongsToTenant`.
 - **Unique index senza scope**: Tutti gli indici che creo sulle entità verranno quasi sempre verificati in combinazione con il `tenant_id`. Due aziende diverse possono avere un veicolo con la stessa targa, quindi il vincolo va sulla coppia, non sulla colonna:

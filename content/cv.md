@@ -1,7 +1,7 @@
 ---
 title: "Curriculum"
 date: 2025-09-27
-description: "Curriculum di Francesco Caglioti, software engineer backend: PHP, Symfony e Go, oltre 4 anni di esperienza, oggi in Iliad Italia."
+description: "Curriculum di Francesco Caglioti, software engineer backend: PHP, Symfony e Go, oltre 4 anni di esperienza, oggi in iliad Italia."
 draft: false
 layout: "cv"
 categories: ["cv"]
@@ -26,12 +26,12 @@ contacts:
     url: "https://github.com/FrancescoCaglioti98"
 
 current:
-  role: "Software Engineer @ Iliad Italia"
+  role: "Software Engineer @ iliad Italia"
   stack: "PHP 8.3, Symfony 6.4, PostgreSQL, Go, Docker"
 
 experiences:
   - role: "Software Engineer"
-    company: "Iliad Italia"
+    company: "iliad Italia"
     location: "Milano"
     period: "Ago 2024 – oggi"
     description: "Backend PHP/Symfony della piattaforma di gestione clienti business. Metodologia Agile (Scrum, Kanban)."
@@ -90,7 +90,7 @@ languages:
 
 interests:
   - name: "Homelab"
-    description: "Proxmox, container LXC, reverse proxy con SSL, networking e servizi self-hosted"
+    description: "MiniPC con ZimaOS, accesso remoto con Tailscale, reverse proxy Caddy con HTTPS, Immich, monitoraggio con Grafana e backup con restic"
   - name: "Divulgazione tecnica"
     description: "Gli articoli di questo sito, dove racconto le scelte tecniche e gli errori"
 ---

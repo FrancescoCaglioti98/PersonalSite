@@ -1,7 +1,7 @@
 ---
 title: "Résumé"
 date: 2025-09-27
-description: "Résumé of Francesco Caglioti, backend software engineer: PHP, Symfony and Go, 4+ years of experience, currently at Iliad Italia."
+description: "Résumé of Francesco Caglioti, backend software engineer: PHP, Symfony and Go, 4+ years of experience, currently at iliad Italia."
 draft: false
 layout: "cv"
 categories: ["cv"]
@@ -26,12 +26,12 @@ contacts:
     url: "https://github.com/FrancescoCaglioti98"
 
 current:
-  role: "Software Engineer @ Iliad Italia"
+  role: "Software Engineer @ iliad Italia"
   stack: "PHP 8.3, Symfony 6.4, PostgreSQL, Go, Docker"
 
 experiences:
   - role: "Software Engineer"
-    company: "Iliad Italia"
+    company: "iliad Italia"
     location: "Milan"
     period: "Aug 2024 – Present"
     description: "PHP/Symfony backend of the business customer management platform. Agile (Scrum, Kanban)."
@@ -90,7 +90,7 @@ languages:
 
 interests:
   - name: "Homelab"
-    description: "Proxmox, LXC containers, reverse proxy with SSL, networking and self-hosted services"
+    description: "MiniPC running ZimaOS, remote access with Tailscale, Caddy reverse proxy with HTTPS, Immich, Grafana monitoring and restic backups"
   - name: "Technical writing"
     description: "The articles on this site, where I write up technical decisions and mistakes"
 ---

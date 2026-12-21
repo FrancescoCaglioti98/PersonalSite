@@ -1,0 +1,25 @@
+/* Content components (owner: contenuti). Colors come from 00-base.css variables. */
+
+/* Update note at the top of an old article: see layouts/shortcodes/update-note.html */
+.update-note {
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface, rgba(127, 127, 127, 0.08));
+  border-left: 3px solid var(--ok, #2a9d8f);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink-2, inherit);
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+.update-note__label {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ok, #2a9d8f);
+}
+
+.update-note__body > :first-child { margin-top: 0; }
+.update-note__body > :last-child { margin-bottom: 0; }
