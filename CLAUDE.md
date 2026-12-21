@@ -128,11 +128,17 @@ alert gets its readable colours from the shortcode parameters in the content
 (`cardColor`, `iconColor`, `textColor`), not from CSS.
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
-sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,related,
+sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,
 related-inline,extend-head,extend-head-uncached,social-meta,social-image}.html`,
 `partials/home/{custom,featured-projects}.html`, `partials/social/internal.html`,
-`partials/header/basic.html` and `partials/header/components/desktop-menu.html`
-(the last two are rewritten, they share only the path with the theme).
+`partials/header/basic.html`, `partials/header/components/desktop-menu.html` and
+`partials/related.html` (the last three are rewritten, they share only the path
+with the theme), and `_partials/_funcs/get-page-images.html`, which replaces a
+template embedded in Hugo (not in the theme; Hugo 0.161 looks for it under
+`layouts/_partials/`, not `layouts/partials/`) and returns an empty `slice`:
+the internal `opengraph.html`/`twitter_cards.html` call `.Permalink` on the
+featured image through it, which published the original. og:image and
+twitter:image come from `social-meta.html` anyway.
 `partials/schema.html` is also a replacement, not a copy: the theme tagged every
 non-home page as an `Article`; here there is one `Person` (`#person`, data in
 `[person]` in `params.toml`) that the home page (`WebSite`), the CV
@@ -157,7 +163,9 @@ reapply only the change:
   `hero-subtitle` classes (light-theme contrast in `custom.css`), and the
   recent-articles block removed (`home/custom.html` composes it).
 - `partials/hero/basic.html` and `partials/article-link/{card,card-related,simple,_shortcode}.html`:
-  featured images resized to WebP, thumbnails get `alt=""`.
+  featured images resized to WebP, thumbnails get `alt=""`; `$featuredURL =
+  .RelPermalink` only in the branch that does not resize (svg or optimization
+  disabled), so the original is not published when the variant is used.
 - `_default/_markup/render-image.html`: `./` stripped from paths before the
   resource lookup; `srcset` uses the real width of each variant and never lists
   one wider than the original.
@@ -181,11 +189,20 @@ Social images come from `partials/social-image.html`: a 1200x630 JPEG
 `social-meta.html` (og:image, twitter:image; pages without a featured image get a
 card made of the homepage background plus `img/hero_image.png`), by the
 `BlogPosting` schema and by `<media:content>` in `_default/rss.xml`. Never
-reference the originals. `social-meta.html` also rewrites `og:title` and
-`twitter:title` as "Title · site title" on every page but the home page. There
-is no `defaultSocialImage` param any more. Hugo still publishes the originals
-of page bundles to `public/`: `build.publishResources: false` in front matter
-did not stop it (not investigated further).
+reference the originals. `social-image.html` uses the
+same globs and order as the theme (`*feature*`, `*cover*`, `*thumbnail*`).
+`social-meta.html` rewrites `og:title` and `twitter:title` as "Title · site
+title" on the CV only (`eq .Layout "cv"`, IT and EN); everywhere else they keep
+the theme's plain title, because Umami uses `og:title` for its events and the
+statistics would change. There is no `defaultSocialImage` param any more.
+
+Originals of page bundles (the featured images) are not published:
+`content/Article/_index.md` and `_index.en.md` have `cascade: build:
+publishResources: false`, which applies to every article bundle, plus the
+`get-page-images` override and the `$featuredURL` change described above.
+Inline images used by `render-image.html` (`data-zoom-src`, `srcset`) stay
+published, because those are the ones the page links. When adding an image to
+a bundle that no template links, check `public/` for it.
 
 `layouts/partials/extend-head-uncached.html` adds `hreflang="x-default"`
 pointing to the Italian version. The Italian locale is `it-IT` so `og:locale` is
@@ -202,7 +219,9 @@ is never downloaded, and any page that sets `window.hideCalendlyBadge = true`.
 The contact page does, because it has its own button: an `<a href>` to the
 Calendly page (`target=_blank`, so it works without JavaScript) whose `onclick`
 calls `openCalendlyPopup(this.href, event)`. That prevents the navigation, loads
-the widget and opens the popup; if the load fails it sets `location.href` to the
+the widget and opens the popup; an `opening` flag ignores further clicks until
+the popup is open (or the load failed), so a double click opens one popup;
+Cmd/Ctrl/Shift+click is deliberately not handled. If the load fails it sets `location.href` to the
 URL (a navigation, so no popup blocker). `loadCalendly()` resolves only when both
 CSS and JS have loaded and, after an error, removes the nodes so a retry does not
 duplicate them. The badge uses dark text (`#0f172a`) on `#b6c0cc` for a 9:1 contrast.

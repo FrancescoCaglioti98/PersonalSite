@@ -2,7 +2,8 @@
      floating badge appears after the window load (idle) on every page except
      the home page and pages that set window.hideCalendlyBadge. The popup button
      on /contact/ is a real link to Calendly; its onclick calls openCalendlyPopup(),
-     which loads the widget on first click (if that fails the page navigates to the URL). */}}
+     which loads the widget on first click (if that fails the page navigates to the URL).
+     While a popup is opening further clicks are ignored (one popup, not two). */}}
 <script>
   (function () {
     var loading;
@@ -41,11 +42,20 @@
     // popup opens once the widget is ready; if loading fails the current tab
     // navigates to the URL (a navigation, not window.open, so it can never be
     // blocked as a popup even though it runs after the user gesture).
+    // `opening` ignores clicks while a popup is being opened (a second click
+    // during the widget load would call initPopupWidget twice and stack two
+    // popups); it is cleared once the popup has been opened, or if loading
+    // fails, so a later click works again.
+    var opening = false;
     window.openCalendlyPopup = function (url, ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
+      if (opening) return false;
+      opening = true;
       loadCalendly().then(function (Calendly) {
         Calendly.initPopupWidget({ url: url });
+        opening = false;
       }, function () {
+        opening = false;
         window.location.href = url;
       });
       return false;

@@ -1,13 +1,13 @@
 {{/*
-  The 1200x630 JPEG of a page's featured image (resource named featured, cover
-  or thumbnail), or "" if the page has none. Single source for og:image
+  The 1200x630 JPEG of a page's featured image (resource matching *feature*, *cover*
+  or *thumbnail*, same names and priority as the theme), or "" if the page has none. Single source for og:image
   (social-meta.html), the BlogPosting image (schema.html) and <media:content>
   in the RSS feeds (_default/rss.xml): same Fill options, so Hugo generates one
   file and nobody references the 2-4 MB original. Usage: partial "social-image.html" $page
 */}}
 {{- $img := "" -}}
 {{- $pageImages := .Resources.ByType "image" -}}
-{{- range slice "*featured*" "*cover*" "*thumbnail*" -}}
+{{- range slice "*feature*" "*cover*" "*thumbnail*" -}}
   {{- if not $img }}{{ $img = $pageImages.GetMatch . }}{{ end -}}
 {{- end -}}
 {{- if $img }}{{ $img = $img.Fill "1200x630 jpg q80" }}{{ end -}}

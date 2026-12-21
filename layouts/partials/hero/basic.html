@@ -1,4 +1,4 @@
-{{/* Copy of themes/blowfish/layouts/partials/hero/basic.html: images served as WebP, decorative img gets alt="". Re-copy on theme updates and reapply. */}}
+{{/* Copy of themes/blowfish/layouts/partials/hero/basic.html: images served as WebP, decorative img gets alt="". The original is linked only without the resized variant, so it is not published for nothing. Re-copy on theme updates and reapply. */}}
 {{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
 
 {{ $useDefault := false }}
@@ -40,8 +40,9 @@
 {{/* generate image URL if not hotlink */}}
 {{ if not $featuredURL }}
   {{ with $featured }}
-    {{ $featuredURL = .RelPermalink }}
-    {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
+    {{ if or $disableImageOptimization (eq .MediaType.SubType "svg") }}
+      {{ $featuredURL = .RelPermalink }}
+    {{ else }}
       {{ $size := site.Store.Get "backgroundImageWidth" }}
       {{ $featuredURL = (.Resize (printf "%s webp q75" (strings.TrimSpace $size))).RelPermalink }}
     {{ end }}
