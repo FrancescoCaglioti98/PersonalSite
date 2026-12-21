@@ -7,6 +7,7 @@ title = "Francesco Caglioti"
 [params]
   displayName = "EN"
   isoCode = "en"
+  homeTitle = "Francesco Caglioti · Backend Software Engineer"
   rtl = false
   dateFormat = ":date_long"
   logo = "img/hero_image.png"

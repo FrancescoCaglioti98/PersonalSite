@@ -1,0 +1,6 @@
+{{/* hreflang="x-default": the Italian version is the default for visitors in other languages. */}}
+{{- $default := . -}}
+{{- range .AllTranslations -}}
+  {{- if eq .Language.Lang (index hugo.Sites 0).Language.Lang -}}{{- $default = . -}}{{- end -}}
+{{- end -}}
+<link rel="alternate" hreflang="x-default" href="{{ $default.Permalink }}">

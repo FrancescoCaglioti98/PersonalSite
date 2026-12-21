@@ -1,5 +1,5 @@
 disabled = false
-locale = "it"
+locale = "it-IT"
 label = "Italiano"
 weight = 1
 title = "Francesco Caglioti"
@@ -7,6 +7,7 @@ title = "Francesco Caglioti"
 [params]
   displayName = "IT"
   isoCode = "it"
+  homeTitle = "Francesco Caglioti · Software Engineer backend"
   rtl = false
   dateFormat = ":date_long"
   logo = "img/hero_image.png"
