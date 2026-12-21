@@ -1,24 +1,29 @@
 cv:
-  experiences: "Esperienze Lavorative"
-  skills: "Competenze Tecniche"
-  methodologies: "Metodologie di lavoro"
+  experiences: "Esperienze"
+  skills: "Competenze"
   projects: "Progetti"
   interests: "Oltre il lavoro"
   education: "Formazione"
   languages: "Lingue"
-  currently: "Attualmente"
-  role: "Ruolo"
-  stack: "Stack"
+  contacts: "Contatti"
+  downloadPdf: "Scarica PDF"
+  printHint: "Oppure stampa la pagina: il layout di stampa è pensato per un A4."
 
 projects:
   status:
     active: "Attivo"
     wip: "In sviluppo"
     completed: "Completato"
-  roleLabel: "Ruolo"
-  resultsTitle: "Risultati"
+  group:
+    work: "Al lavoro"
+    personal: "Personali"
+  problem: "Problema"
+  work: "Cosa ho fatto"
+  outcome:
+    work: "Risultato"
+    personal: "Com'è andata"
+  stack: "Stack"
   linkText: "Scopri di più"
-  calendlyText: "Prenota una call"
   featuredTitle: "Progetti in evidenza"
   allProjects: "Tutti i progetti"
 
@@ -50,6 +55,7 @@ homepage:
 contact:
   calendlyTitle: "Prenota una call"
   calendlyHint: "30 minuti, scegli tu il giorno e l'ora"
+  calendlyButton: "Prenota 30 minuti"
 
 # The theme injects these into single-quoted JS strings (assets/js/appearance.js):
 # an apostrophe, as in the theme's "Passa all'aspetto scuro", breaks the build.

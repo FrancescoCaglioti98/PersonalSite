@@ -1,48 +1,49 @@
+{{/* Contact page (/contact/): site original, styled at the end of
+     assets/css/site/31-projects.css. Title, `description` as subtitle, the
+     markdown body, the `channels` cards and the Calendly card. */}}
 {{ define "main" }}
-  <article class="max-w-3xl mx-auto">
-    <header class="mt-5 max-w-prose mx-auto">
-      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral text-center">
-        {{ .Title | emojify }}
-      </h1>
-      {{ with .Params.description }}
-        <p class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 text-center">
-          {{ . }}
-        </p>
-      {{ end }}
+  <article class="contact-page">
+    <header class="contact-intro">
+      <h1 class="t-h1">{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="t-lead">{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="contact-body">{{ . }}</div>{{ end }}
     </header>
 
-    <section class="mt-8 prose dark:prose-invert max-w-prose mx-auto text-center">
-      {{ .Content }}
-    </section>
-
     {{ with .Params.channels }}
-      <div class="contact-channels">
+      <ul class="contact-channels">
         {{ range . }}
           {{ $isEmail := hasPrefix .url "mailto:" }}
-          <a class="contact-channel" href="{{ .url | safeURL }}"
-            {{ if not $isEmail }}target="_blank" rel="me noopener noreferrer"{{ end }}>
-            <span class="contact-channel-icon">{{ partial "icon.html" .icon }}</span>
-            <span class="contact-channel-name">{{ .name }}</span>
-            <span class="contact-channel-label">{{ .label }}</span>
-          </a>
+          <li>
+            <a class="contact-channel" href="{{ .url | safeURL }}"
+              {{- if not $isEmail }} target="_blank" rel="me noopener noreferrer"{{ end }}>
+              <span class="contact-channel-icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+              <span class="contact-channel-text">
+                <span class="contact-channel-name">{{ .name }}</span>
+                <span class="contact-channel-label mono-meta">{{ .label }}</span>
+              </span>
+            </a>
+          </li>
         {{ end }}
-      </div>
+      </ul>
     {{ end }}
 
-    {{/* A button that opens Calendly in a popup: an inline embed would be a white
-         block on the dark theme, since the free plan cannot change its colors. */}}
+    {{/* A button that opens Calendly in a popup (openCalendlyPopup in
+         extend-head.html); without JS the link opens Calendly in a new tab.
+         An inline embed would be a white block on the dark theme, since the
+         free plan cannot change its colors. */}}
     {{ with site.Params.calendlyUrl }}
-      <div class="contact-calendly-popup">
-        {{ $url := printf "%s?hide_gdpr_banner=1" . }}
-        <a href="{{ $url }}" target="_blank" rel="noopener" class="contact-calendly-button"
+      {{ $url := printf "%s?hide_gdpr_banner=1" . }}
+      <section class="card contact-book" aria-labelledby="contact-h-book">
+        <div>
+          <h2 id="contact-h-book">{{ i18n "contact.calendlyTitle" }}</h2>
+          <p class="muted t-small">{{ i18n "contact.calendlyHint" }}</p>
+        </div>
+        <a href="{{ $url }}" target="_blank" rel="noopener" class="btn btn-primary"
           onclick="return openCalendlyPopup(this.href, event);">
-          <span class="contact-calendly-button-icon">{{ partial "icon.html" "calendar" }}</span>
-          {{ i18n "contact.calendlyTitle" }}
+          {{ partial "icon.html" "calendar" }}
+          {{ i18n "contact.calendlyButton" }}
         </a>
-        <p class="contact-calendly-hint">{{ i18n "contact.calendlyHint" }}</p>
-      </div>
-      {{/* Calendly is already on this page: tell extend-head.html to skip the floating badge. */}}
-      <script>window.hideCalendlyBadge = true;</script>
+      </section>
     {{ end }}
   </article>
 {{ end }}

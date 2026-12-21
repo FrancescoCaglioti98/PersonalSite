@@ -1,146 +1,158 @@
+{{/* CV (/cv/, /en/cv/): site original, styled in assets/css/site/30-cv.css.
+     Two columns from 880 px: a sidebar (identity, "Scarica PDF", contacts,
+     skills, languages, education, interests) and the main column (profile,
+     experiences, projects). Below 880 px both wrappers become
+     `display: contents` and the blocks are reordered with `order`: identity,
+     profile, contacts, experiences, projects, then skills and the rest.
+     The same page is the PDF: "Scarica PDF" calls window.print() and the
+     @media print block of 30-cv.css lays it out on A4.
+     Data comes from the front matter of content/cv*.md (see CLAUDE.md);
+     `current`, `showHero` and `location` beyond the header are not rendered
+     here (`current` feeds the homepage). */}}
 {{ define "main" }}
-  <article>
-    {{ if .Params.showHero | default (site.Params.article.showHero | default false) }}
-      {{ $heroStyle := .Params.heroStyle }}
-      {{ if not $heroStyle }}{{ $heroStyle = site.Params.article.heroStyle }}{{ end }}
-      {{ $heroStyle := print "hero/" $heroStyle ".html" }}
-      {{ if templates.Exists ( printf "partials/%s" $heroStyle ) }}
-        {{ partial $heroStyle . }}
-      {{ else }}
-        {{ partial "hero/basic.html" . }}
-      {{ end }}
-    {{ end }}
-
-    <header id="single_header" class="mt-5 max-w-prose">
-      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        {{ site.Params.author.name | default .Title | emojify }}
-      </h1>
-      {{ with .Params.subtitle }}
-        <p class="mt-1 mb-1 text-lg text-neutral-700 dark:text-neutral-300">{{ . }}</p>
-      {{ end }}
-      {{ with .Params.location }}
-        <p class="mt-0 mb-6 text-base text-neutral-500 dark:text-neutral-400">{{ . }}</p>
-      {{ end }}
-    </header>
-
-    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert">
-      <div class="min-w-0 min-h-0 max-w-prose mb-20">
-
-        {{ with .Params.contacts }}
-          <p class="cv-contacts">
-            {{ range $i, $c := . }}
-              {{ if $i }} · {{ end }}<a href="{{ $c.url }}"{{ if not (hasPrefix $c.url "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $c.label }}</a>
-            {{ end }}
-          </p>
+  {{ $avatar := "" }}
+  {{ with resources.Get "img/hero_image.png" }}{{ $avatar = .Fill "176x176 webp q85" }}{{ end }}
+  <article class="cv">
+    <div class="cv-side">
+      <header class="cv-id">
+        {{ with $avatar }}
+          <img class="cv-avatar nozoom" src="{{ .RelPermalink }}" width="88" height="88" alt="">
         {{ end }}
-
-        {{ with .Content }}{{ . }}{{ end }}
-
-        {{ with .Params.current }}
-          <h2>{{ i18n "cv.currently" }}</h2>
-          <div class="cv-current">
-            {{ with .role }}
-              <div class="cv-current-item">
-                <span class="cv-current-label">{{ i18n "cv.role" }}</span>
-                <span class="cv-current-value">{{ . }}</span>
-              </div>
-            {{ end }}
-            {{ with .stack }}
-              <div class="cv-current-item">
-                <span class="cv-current-label">{{ i18n "cv.stack" }}</span>
-                <span class="cv-current-value">{{ . }}</span>
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
-
-        <hr>
-
-        {{ with .Params.experiences }}
-          <h2>{{ i18n "cv.experiences" }}</h2>
-          {{ range . }}
-            <div class="cv-experience">
-              <div class="cv-experience-header">
-                <h3 class="cv-experience-role">
-                  {{ .role }}
-                  {{- with .company }} <span class="cv-experience-meta">| {{ . }}</span>{{ end }}
-                  {{- with .location }} <span class="cv-experience-meta">| {{ . }}</span>{{ end }}
-                </h3>
-                {{ with .period }}<span class="cv-experience-period">{{ . }}</span>{{ end }}
-              </div>
-              {{ with .description }}<p>{{ . | markdownify }}</p>{{ end }}
-              {{ with .highlights }}
-                <ul>
-                  {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
-                </ul>
-              {{ end }}
-            </div>
+        <div>
+          <h1 class="cv-name">{{ site.Params.author.name | default .Title }}</h1>
+          {{ with .Params.subtitle }}
+            {{ $parts := split . " — " }}
+            <p class="cv-role">{{ index $parts 0 }}{{ with after 1 $parts }}<br>{{ delimit . " — " }}{{ end }}</p>
           {{ end }}
-        {{ end }}
+          {{ with .Params.location }}<p class="cv-location mono-meta">{{ . }}</p>{{ end }}
+        </div>
+      </header>
 
-        <hr>
-
-        {{ with .Params.projects }}
-          <h2>{{ i18n "cv.projects" }}</h2>
-          {{ range . }}
-            <div class="cv-experience">
-              <div class="cv-experience-header">
-                <h3 class="cv-experience-role">
-                  {{ .name }}
-                  {{- with .label }} <span class="cv-experience-meta">| {{ . }}</span>{{ end }}
-                </h3>
-                {{ with .tech }}<span class="cv-experience-period">{{ . }}</span>{{ end }}
-              </div>
-              {{ with .description }}<p>{{ . | markdownify }}</p>{{ end }}
-            </div>
-          {{ end }}
-        {{ end }}
-
-        {{ with .Params.skills }}
-          <h2>{{ i18n "cv.skills" }}</h2>
-          <div class="cv-current">
-            {{ range . }}
-              <div class="cv-current-item">
-                <span class="cv-current-label">{{ .group }}</span>
-                <span class="cv-current-value">{{ .items }}</span>
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
-
-        {{ with .Params.education }}
-          <h2>{{ i18n "cv.education" }}</h2>
-          {{ range . }}
-            <div class="cv-experience">
-              <div class="cv-experience-header">
-                <h3 class="cv-experience-role">
-                  {{ .title }}
-                  {{- with .note }} <span class="cv-experience-meta">| {{ . }}</span>{{ end }}
-                </h3>
-                {{ with .period }}<span class="cv-experience-period">{{ . }}</span>{{ end }}
-              </div>
-            </div>
-          {{ end }}
-        {{ end }}
-
-        {{ with .Params.languages }}
-          <h2>{{ i18n "cv.languages" }}</h2>
-          <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
-        {{ end }}
-
-        {{ with .Params.interests }}
-          <h2>{{ i18n "cv.interests" }}</h2>
-          <div class="cv-interests">
-            {{ range . }}
-              <div class="cv-interest">
-                <p class="cv-interest-title">{{ .name }}</p>
-                <p class="cv-interest-desc">{{ .description }}</p>
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
-
+      <div class="cv-print">
+        <button type="button" class="btn btn-primary btn-block" onclick="window.print()">
+          {{ partial "icon.html" "download" }}
+          {{ i18n "cv.downloadPdf" }}
+        </button>
+        <p class="cv-print-hint">{{ i18n "cv.printHint" }}</p>
       </div>
-    </section>
+
+      {{ with .Params.contacts }}
+        <section class="cv-block cv-contacts" aria-labelledby="cv-h-contacts">
+          <h2 id="cv-h-contacts" class="mono-label">{{ i18n "cv.contacts" }}</h2>
+          <ul>
+            {{ range . }}
+              <li><a class="link" href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a></li>
+            {{ end }}
+            {{/* Print only: where the online version lives. */}}
+            <li class="cv-print-only">{{ strings.TrimSuffix "/" (replaceRE `^https?://` "" $.Permalink) }}</li>
+          </ul>
+        </section>
+      {{ end }}
+
+      {{ with .Params.skills }}
+        <section class="cv-block cv-skills" aria-labelledby="cv-h-skills">
+          <h2 id="cv-h-skills" class="mono-label">{{ i18n "cv.skills" }}</h2>
+          <dl>
+            {{ range . }}
+              <div class="cv-skill">
+                <dt>{{ .group }}</dt>
+                <dd>{{ .items }}</dd>
+              </div>
+            {{ end }}
+          </dl>
+        </section>
+      {{ end }}
+
+      {{ with .Params.languages }}
+        <section class="cv-block cv-langs" aria-labelledby="cv-h-langs">
+          <h2 id="cv-h-langs" class="mono-label">{{ i18n "cv.languages" }}</h2>
+          <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        </section>
+      {{ end }}
+
+      {{ with .Params.education }}
+        <section class="cv-block cv-edu" aria-labelledby="cv-h-edu">
+          <h2 id="cv-h-edu" class="mono-label">{{ i18n "cv.education" }}</h2>
+          <ul>
+            {{ range . }}
+              <li>
+                {{ .title }}{{ with .period }}, <span class="cv-nowrap">{{ . }}</span>{{ end }}
+                {{ with .note }}<span class="cv-note">{{ . }}</span>{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+
+      {{ with .Params.interests }}
+        <section class="cv-block cv-int" aria-labelledby="cv-h-int">
+          <h2 id="cv-h-int" class="mono-label">{{ i18n "cv.interests" }}</h2>
+          <ul>
+            {{ range . }}
+              <li><strong>{{ .name }}</strong> <span class="cv-note">{{ .description }}</span></li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    </div>
+
+    <div class="cv-main">
+      {{ with .Content }}<div class="cv-profile">{{ . }}</div>{{ end }}
+
+      {{ with .Params.experiences }}
+        <section class="cv-section cv-exp" aria-labelledby="cv-h-exp">
+          <h2 id="cv-h-exp" class="cv-section-title">{{ i18n "cv.experiences" }}</h2>
+          {{ range . }}
+            <div class="cv-job">
+              <p class="cv-when">
+                {{- with .period -}}
+                  {{- $p := split . " – " -}}
+                  {{- index $p 0 -}}{{- with after 1 $p }}<span class="cv-when-sep"> – </span><br>{{ delimit . " – " }}{{ end -}}
+                {{- end -}}
+                {{- with .location }}<span class="cv-where">{{ . }}</span>{{ end -}}
+              </p>
+              <div class="cv-job-body">
+                <h3 class="cv-job-title">{{ .role }}{{ with .company }} <span>· {{ . }}</span>{{ end }}</h3>
+                {{ with .description }}<p class="cv-job-ctx">{{ . | markdownify }}</p>{{ end }}
+                {{ with .highlights }}
+                  <ul class="cv-job-list">
+                    {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                  </ul>
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </section>
+      {{ end }}
+
+      {{ with .Params.projects }}
+        <section class="cv-section cv-proj" aria-labelledby="cv-h-proj">
+          <h2 id="cv-h-proj" class="cv-section-title">{{ i18n "cv.projects" }}</h2>
+          {{ range . }}
+            <div class="cv-job">
+              <p class="cv-when">{{ .label }}</p>
+              <div class="cv-job-body">
+                <h3 class="cv-job-title">{{ .name }}</h3>
+                {{ with .description }}<p class="cv-job-ctx">{{ . | markdownify }}</p>{{ end }}
+                {{ with .tech }}
+                  <ul class="chips">{{ range split . ", " }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
   </article>
+
+  {{/* The PDF is saved with the document title as file name: use a clear one
+       while printing (button or Ctrl/Cmd+P), then restore it. */}}
+  <script>
+    (function () {
+      var original = document.title;
+      var pdfName = {{ printf "%s - %s" (site.Params.author.name | default site.Title) .Title }};
+      window.addEventListener('beforeprint', function () { document.title = pdfName; });
+      window.addEventListener('afterprint', function () { document.title = original; });
+    })();
+  </script>
 {{ end }}

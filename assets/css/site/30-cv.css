@@ -1,3 +1,239 @@
-/* 30-cv.css: CV page.
-   Loaded automatically after custom.css and the files before it (see 00-base.css
-   for the tokens and shared classes to use). Empty placeholder for now. */
+/* ==========================================================================
+   30-cv.css: CV page (layouts/_default/cv.html, /cv/ and /en/cv/).
+
+   Two columns from 880 px (sidebar 300 px + main), one column below with the
+   blocks reordered: the wrappers .cv-side and .cv-main become
+   `display: contents` and each block gets an `order`, so the mobile sequence
+   is identity, PDF button, profile, contacts, experiences, projects,
+   skills, languages, education, interests.
+
+   The @media print block at the end is the "Scarica PDF": A4, black on white,
+   no header/footer/buttons, sidebar on the left (52 mm), page breaks between
+   experiences, link targets printed after inline links.
+   ========================================================================== */
+
+.cv {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.75rem 0 3.5rem;
+}
+.cv-side, .cv-main { display: contents; }
+
+/* Mobile order (DOM order is sidebar first, then main). */
+.cv-id { order: 1; }
+.cv-print { order: 2; }
+.cv-profile { order: 3; }
+.cv-contacts { order: 4; }
+.cv-exp { order: 5; }
+.cv-proj { order: 6; }
+.cv-skills { order: 7; }
+.cv-langs { order: 8; }
+.cv-edu { order: 9; }
+.cv-int { order: 10; }
+
+/* ---------- Identity ---------- */
+.cv-id { display: flex; align-items: center; gap: 1rem; }
+.cv-avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.cv-name {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cv-role { margin: 0.375rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.cv-location { margin: 0.5rem 0 0; }
+
+/* ---------- PDF button ---------- */
+.cv-print .btn { max-width: 22rem; }
+.cv-print-hint {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ---------- Sidebar blocks ---------- */
+.cv-block h2 { margin: 0 0 0.625rem; }
+.cv-block ul { margin: 0; padding: 0; list-style: none; }
+.cv-block li { font-size: 0.90625rem; line-height: 1.6; color: var(--ink); }
+.cv-block li + li { margin-top: 0.375rem; }
+.cv-contacts li { overflow-wrap: anywhere; }
+.cv-contacts li + li { margin-top: 0.125rem; }
+.cv-contacts a { display: inline-block; min-height: 28px; }
+.cv-note { display: block; color: var(--ink-2); }
+.cv-int strong { font-weight: 600; }
+.cv-nowrap { white-space: nowrap; }
+
+.cv-skills dl { margin: 0; }
+.cv-skill + .cv-skill { margin-top: 0.75rem; }
+.cv-skill dt { font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.cv-skill dd {
+  margin: 0.125rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---------- Main column ---------- */
+.cv-profile p {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--ink);
+}
+.cv-section-title {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.cv-proj { margin-top: 0.5rem; }
+
+.cv-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+.cv-when {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+/* Mobile: period and place on one line ("Ago 2024 – oggi · Milano"). */
+.cv-when br { display: none; }
+.cv-where::before { content: " · "; }
+
+.cv-job-title { margin: 0; font-size: 1.125rem; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.cv-job-title span { font-weight: 400; color: var(--ink-2); }
+.cv-job-ctx { margin: 0.25rem 0 0.625rem; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-2); }
+.cv-job-ctx a { color: var(--accent); text-underline-offset: 3px; }
+.cv-job-ctx a:hover { color: var(--accent-hover); }
+.cv-job-list { margin: 0; padding-left: 1.125rem; list-style: disc; font-size: 0.96875rem; line-height: 1.6; color: var(--ink); }
+.cv-job-list li { margin: 0 0 0.375rem; padding-left: 0.125rem; }
+.cv-job-list li::marker { color: var(--accent); }
+.cv-job-list strong, .cv-job-ctx strong { font-weight: 600; color: var(--ink); }
+.cv-job .chips { margin-top: 0.25rem; }
+
+@media (min-width: 640px) {
+  .cv-job { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1.375rem 0; }
+  .cv-when br { display: inline; }
+  .cv-when-sep { display: none; }
+  .cv-where { display: block; margin-top: 0.75rem; }
+  .cv-where::before { content: none; }
+}
+
+/* ---------- Two columns ---------- */
+@media (min-width: 880px) {
+  .cv {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 3.5rem;
+    padding: 3rem 0 4.5rem;
+  }
+  .cv-side { display: flex; flex-direction: column; gap: 1.625rem; }
+  .cv-main { display: block; }
+  .cv-id { flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .cv-name { font-size: 1.875rem; }
+  .cv-print .btn { max-width: none; }
+  .cv-profile { margin-bottom: 2.25rem; }
+  .cv-proj { margin-top: 2rem; }
+}
+
+/* ==========================================================================
+   Print: the PDF of the CV ("Scarica PDF" or Ctrl/Cmd+P).
+   Scoped with :has(.cv) so other pages print as before.
+   ========================================================================== */
+.cv-print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+
+  html:has(.cv), html.dark:has(.cv) {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --border: #bfbfbf;
+    --ink: #000;
+    --ink-2: #3d3d3d;
+    --accent: #000;
+    --accent-hover: #000;
+    color-scheme: light;
+    font-size: 13px;
+  }
+  html:has(.cv) body {
+    max-width: none;
+    padding: 0;
+    background: #fff !important;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body:has(.cv) #the-top,
+  body:has(.cv) #scroll-to-top,
+  .cv-print { display: none !important; }
+  .cv-print-only { display: list-item; }
+
+  .cv {
+    display: grid;
+    grid-template-columns: 50mm minmax(0, 1fr);
+    align-items: start;
+    gap: 9mm;
+    padding: 0;
+  }
+  .cv-side { display: flex; flex-direction: column; gap: 5mm; }
+  .cv-main { display: block; }
+
+  .cv-id { flex-direction: column; align-items: flex-start; gap: 3mm; }
+  .cv-avatar { width: 18mm; height: 18mm; }
+  .cv-name { font-size: 1.75rem; }
+  .cv-role { font-size: 1rem; }
+  .cv-block { break-inside: avoid; }
+  .cv-block li { font-size: 0.875rem; line-height: 1.45; }
+  .cv-contacts a { min-height: 0; color: #000; text-decoration: none; }
+  .cv-skill dd { font-size: 0.8125rem; }
+
+  .cv-profile { margin-bottom: 6mm; }
+  .cv-profile p { font-size: 1.0625rem; line-height: 1.55; }
+  .cv-section-title { font-size: 1.25rem; margin-bottom: 2mm; break-after: avoid; }
+  .cv-proj { margin-top: 5mm; }
+
+  .cv-job {
+    grid-template-columns: 22mm minmax(0, 1fr);
+    gap: 4mm;
+    padding: 3.5mm 0;
+    break-inside: avoid;
+  }
+  .cv-when { font-size: 0.8125rem; }
+  .cv-when br { display: inline; }
+  .cv-when-sep { display: none; }
+  .cv-where { display: block; margin-top: 2mm; }
+  .cv-where::before { content: none; }
+  .cv-job-title { font-size: 1.0625rem; }
+  .cv-job-ctx { font-size: 0.9375rem; line-height: 1.45; margin-bottom: 1.5mm; }
+  .cv-job-list { font-size: 0.9375rem; line-height: 1.45; }
+  .cv-job-list li { margin-bottom: 1mm; break-inside: avoid; }
+  .cv-job-list li::marker { color: #000; }
+  .chip { background: #fff; border-color: #bfbfbf; color: #000; }
+
+  /* Inline links in the text: print where they go. */
+  .cv-job-ctx a { color: #000; text-decoration: underline; }
+  .cv-job-ctx a[href^="/"]::after { content: " (fcaglioti.cc" attr(href) ")"; display: inline-block; font-size: 0.85em; color: #3d3d3d; text-decoration: none; }
+  .cv-job-ctx a[href^="http"]::after { content: " (" attr(href) ")"; display: inline-block; font-size: 0.85em; color: #3d3d3d; text-decoration: none; }
+}
