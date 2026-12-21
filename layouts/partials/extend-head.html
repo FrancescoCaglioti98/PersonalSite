@@ -1,20 +1,56 @@
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-<script type="text/javascript">
-  (function() {
-    var currentPath = window.location.pathname;
-    var isHome = (currentPath === '/' || currentPath === '/en/' || currentPath === '');
-    if (!isHome) {
-      window.onload = function() {
-        if (window.hideCalendlyBadge) return;
+{{/* Calendly, loaded on demand: no widget.css/widget.js in the initial page. The
+     floating badge appears after the window load (idle) on every page except
+     the home page and pages that set window.hideCalendlyBadge. The popup button
+     on /contact/ calls openCalendlyPopup(), which loads the widget on first click. */}}
+<script>
+  (function () {
+    var loading;
+    function loadCalendly() {
+      if (loading) return loading;
+      loading = new Promise(function (resolve, reject) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://assets.calendly.com/assets/external/widget.css';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = 'https://assets.calendly.com/assets/external/widget.js';
+        js.async = true;
+        js.onload = function () { resolve(window.Calendly); };
+        js.onerror = function () { loading = null; reject(new Error('Calendly failed to load')); };
+        document.head.appendChild(js);
+      });
+      return loading;
+    }
+
+    window.openCalendlyPopup = function (url) {
+      loadCalendly().then(function (Calendly) {
+        Calendly.initPopupWidget({ url: url });
+      }, function () {
+        window.open(url, '_blank', 'noopener');
+      });
+      return false;
+    };
+
+    var path = window.location.pathname;
+    var isHome = (path === '/' || path === '/en/' || path === '');
+    if (isHome) return;
+
+    function showBadge() {
+      if (window.hideCalendlyBadge) return;
+      loadCalendly().then(function (Calendly) {
         Calendly.initBadgeWidget({
           url: '{{ site.Params.calendlyUrl }}?hide_event_type_details=1&hide_gdpr_banner=1',
           text: '{{ i18n "projects.calendlyText" }}',
           color: '#b6c0cc',
-          textColor: '#ffffff',
+          textColor: '#0f172a',
           branding: true
         });
-      };
+      }, function () {});
     }
+    window.addEventListener('load', function () {
+      if (window.hideCalendlyBadge) return;
+      if ('requestIdleCallback' in window) requestIdleCallback(showBadge, { timeout: 3000 });
+      else setTimeout(showBadge, 1500);
+    });
   })();
 </script>

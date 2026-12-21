@@ -116,10 +116,15 @@ Two overrides are whole copies of theme files and must be re-synced when the
 theme is updated:
 
 - `layouts/partials/head.html`: identical to the theme's except that the home
-  page title comes from `params.homeTitle` in `languages.*.toml`. Re-copy the
-  theme file and reapply only that change, plus the `social-meta.html` call
-  that replaces the theme's `_internal/opengraph.html` and `twitter_cards.html`
-  calls and the `defaultSocialImage` fallback block.
+  page title comes from `params.homeTitle` in `languages.*.toml`; that
+  `zoom.min.umd.js` is loaded with `defer` (`appearance.js` stays blocking on
+  purpose); and the `social-meta.html` call that replaces the theme's
+  `_internal/opengraph.html` and `twitter_cards.html` calls and the
+  `defaultSocialImage` fallback block. Re-copy the theme file and reapply only
+  those changes.
+- `layouts/partials/footer.html`: identical to the theme's except that the
+  `mediumZoom()` call runs on `DOMContentLoaded`, since the zoom library is
+  deferred. Re-copy and reapply only that change.
 - `layouts/partials/schema.html`: replaces the theme's structured data. The
   theme tagged every non-home page as an `Article`; here there is one `Person`
   (`#person`, data in `[person]` in `params.toml`: role, employer, skills,
@@ -151,12 +156,17 @@ targeting to the US.
 
 ## Calendly
 
-The event URL is `calendlyUrl` in `params.toml`. `extend-head.html` shows the
-floating "Book a call" badge on every page except the home page and any page
-that sets `window.hideCalendlyBadge = true`. The contact page does, because it
-has its own button that opens Calendly in a popup. An inline embed was tried
-and dropped: on the free plan its colors cannot be changed, so it is a white
-block on the dark theme.
+The event URL is `calendlyUrl` in `params.toml`. Nothing from Calendly is in the
+initial page: `extend-head.html` defines `loadCalendly()`, which injects
+`widget.css`/`widget.js` on demand. The floating "Book a call" badge is created
+after the window load (idle) on every page except the home page, where Calendly
+is never downloaded, and any page that sets `window.hideCalendlyBadge = true`.
+The contact page does, because it has its own button: its `onclick` calls
+`openCalendlyPopup(url)`, which loads the widget on the first click and opens the
+popup when it is ready (falling back to opening the URL in a new tab if the load
+fails). The badge uses dark text (`#0f172a`) on `#b6c0cc` for a 9:1 contrast.
+An inline embed was tried and dropped: on the free plan its colors cannot be
+changed, so it is a white block on the dark theme.
 
 ## Descriptions and RSS
 
