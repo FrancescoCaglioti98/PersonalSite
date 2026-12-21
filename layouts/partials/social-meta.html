@@ -1,0 +1,38 @@
+{{/*
+  Open Graph and Twitter Card tags. Hugo's internal templates (rendered by
+  social/internal.html) emit everything except what we override here: the
+  image. Their og:image points to the original featured file (2-4 MB), so the
+  image and card tags are stripped and rebuilt with a 1200x630 JPEG generated
+  by Hugo: the page image resource named featured, cover or thumbnail if present,
+  otherwise a default card built from the homepage background + avatar.
+*/}}
+{{ $html := partial "social/internal.html" . | string }}
+{{ $html = $html | replaceRE `<meta (property="og:image[^"]*"|name="twitter:image[^"]*"|name="twitter:card")[^>]*>\s*` "" }}
+
+{{ $img := "" }}
+{{ $pageImages := .Resources.ByType "image" }}
+{{ range slice "*featured*" "*cover*" "*thumbnail*" }}
+  {{ if not $img }}{{ $img = $pageImages.GetMatch . }}{{ end }}
+{{ end }}
+{{ if $img }}
+  {{ $img = $img.Fill "1200x630 jpg q80" }}
+{{ else }}
+  {{ $bg := resources.Get "img/homepage_background.jpg" }}
+  {{ $avatar := resources.Get "img/hero_image.png" }}
+  {{ if and $bg $avatar }}
+    {{ $bg = $bg.Fill "1200x630 jpg q75" }}
+    {{ $avatar = $avatar.Resize "420x" }}
+    {{ $img = $bg.Filter (images.Overlay $avatar 390 105) }}
+  {{ end }}
+{{ end }}
+
+{{ $html | safeHTML }}
+{{ with $img }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  <meta property="og:image:width" content="{{ .Width }}">
+  <meta property="og:image:height" content="{{ .Height }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ .Permalink }}">
+{{ else }}
+  <meta name="twitter:card" content="summary">
+{{ end }}
