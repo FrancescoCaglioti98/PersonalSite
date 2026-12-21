@@ -36,3 +36,8 @@
   pre = "email"
   url = "mailto:personal@fcaglioti.cc"
   weight = 600
+
+[[footer]]
+  name = "Uses"
+  pageRef = "uses.md"
+  weight = 10
