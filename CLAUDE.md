@@ -51,16 +51,31 @@ are hardcoded.
 `/cv/` and `/projects/` take almost all their content from front-matter arrays,
 not from the markdown body:
 
-- `content/cv.md` → `layouts/_default/cv.html` reads `contacts`, `current`,
-  `experiences`, `projects`, `skills`, `education`, `languages`, `interests`.
-  The markdown body is only the profile paragraph.
-- `content/projects.md` → `layouts/_default/projects.html` reads `projects[]`.
-  An entry with `featured: true` also appears on the homepage.
+- `content/cv.md` → `layouts/_default/cv.html` reads `subtitle` (split on
+  " — " into two lines), `location`, `contacts`, `experiences` (`period` split
+  on " – " into the date column), `projects`, `skills`, `education`,
+  `languages`, `interests`. The markdown body is only the profile paragraph.
+  `current` is not shown on the CV (it feeds the homepage); `showHero` is
+  ignored. Two columns from 880 px, one below with the blocks reordered by
+  CSS `order` (profile before contacts, skills after the experiences).
+  "Scarica PDF" is a `window.print()` button: the `@media print` block of
+  `30-cv.css` (scoped with `:has(.cv)`) is the PDF layout, A4, black on white,
+  page breaks between experiences. Check it with
+  `chrome --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf <url>`.
+  Bold (`**...**`) in `highlights` is kept to two or three results per job.
+- `content/projects.md` → `layouts/_default/projects.html` reads `projects[]`
+  and renders them as case rows in two groups by `kind` ("Al lavoro" first,
+  then "Personali"). An entry with `featured: true` also appears on the
+  homepage.
 
 `projects[]` fields (both languages): `context`, `period`, `role`, `title`,
 `problem`, `work`, `outcome`, `stack` (list), `featured`, `kind` (`work` or
 `personal`), optional `link`/`linkText`/`status`. The schema is also commented
-at the top of `content/projects.md`.
+at the top of `content/projects.md`. Empty or missing `problem`, `outcome`,
+`period` and `role` are left out of the row; `status` is free text shown as a
+chip; the outcome label is `projects.outcome.work` ("Risultato") or
+`projects.outcome.personal` ("Com'è andata"); a `link` not starting with `/`
+opens in a new tab.
 
 `{{< update-note date="YYYY-MM-DD" >}}text{{< /update-note >}}`
 (`layouts/shortcodes/update-note.html`, styled in `assets/css/site/50-content.css`)
@@ -130,11 +145,12 @@ writing a new override. Icons not shipped by Blowfish go in
 `assets/icons/` (e.g. `calendar.svg`) and work with `partial "icon.html"`.
 
 CSS: `head.html` bundles the scheme, the theme's compiled Tailwind, then
-`assets/css/custom.css` (the older `.cv-*`, `.project-*`, `.contact-*` classes),
-then every `assets/css/site/*.css` sorted by name, one file per area:
+`assets/css/custom.css`, then every `assets/css/site/*.css` sorted by name,
+one file per area:
 `00-base.css` (tokens, fonts, type scale, shared classes, contrast remaps),
-`10-header-footer.css`, `20-home.css`, `30-cv.css`, `31-projects.css`,
-`40-blog.css`, `50-content.css`. A new file there is picked up without touching
+`10-header-footer.css`, `20-home.css`, `30-cv.css` (`.cv-*`, CV print
+layout), `31-projects.css` (`.pj-*` projects page and `.contact-*` contact
+page), `40-blog.css`, `50-content.css`. A new file there is picked up without touching
 any template. Write new CSS with the semantic variables and classes documented
 at the top of `00-base.css` (`--bg`, `--surface`, `--ink`, `--ink-2`, `--accent`,
 `.btn`, `.chip`, `.mono-meta`, `.card-case`...), not with Tailwind utilities:
@@ -267,8 +283,7 @@ the popup is open (or the load failed), so a double click opens one popup;
 Cmd/Ctrl/Shift+click is deliberately not handled. If the load fails it sets `location.href` to the
 URL (a navigation, so no popup blocker). `loadCalendly()` resolves only when both
 CSS and JS have loaded and, after an error, removes the nodes so a retry does not
-duplicate them. `window.hideCalendlyBadge`, still set by `contact.html`, no
-longer does anything.
+duplicate them.
 An inline embed was tried and dropped: on the free plan its colors cannot be
 changed, so it is a white block on the dark theme.
 

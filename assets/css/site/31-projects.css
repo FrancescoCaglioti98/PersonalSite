@@ -1,3 +1,164 @@
-/* 31-projects.css: projects page, menu Lavoro.
-   Loaded automatically after custom.css and the files before it (see 00-base.css
-   for the tokens and shared classes to use). Empty placeholder for now. */
+/* ==========================================================================
+   31-projects.css: projects page (layouts/_default/projects.html, menu
+   "Lavoro") and contact page (layouts/_default/contact.html).
+
+   Projects: intro, then two groups ("Al lavoro", "Personali") of case rows:
+   from 880 px a 220 px mono column on the left (context, period, role,
+   status) and the case on the right; below, the meta is one wrapped mono
+   line above the title. Problem / What I did / Outcome is a <dl> with mono
+   labels in a 110 px column from 640 px, stacked below.
+   ========================================================================== */
+
+.pj-page { padding: 1.75rem 0 3.5rem; }
+
+.pj-intro { max-width: 45rem; margin-bottom: 2.25rem; }
+.pj-intro h1 { margin: 0 0 0.75rem; }
+.pj-lead p {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+
+.pj-group + .pj-group { margin-top: 3rem; }
+.pj-group-title {
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+}
+
+/* ---------- Case row ---------- */
+.pj {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.pj-group-title + .pj { border-top-color: transparent; }
+
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.pj-meta > span:not(.pj-status) + span:not(.pj-status)::before { content: "·"; margin: 0 0.5rem; }
+.pj-context { color: var(--ink); font-weight: 500; }
+.pj-status { margin-left: 0.625rem; }
+
+.pj-title { margin: 0 0 0.5rem; font-size: 1.375rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+
+.pj-pdr { margin: 0 0 1rem; font-size: 0.96875rem; line-height: 1.55; color: var(--ink); }
+.pj-pdr > div + div { margin-top: 0.75rem; }
+.pj-pdr dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.pj-pdr dd { margin: 0.125rem 0 0; }
+.pj-outcome dd { padding-left: 0.625rem; border-left: 3px solid var(--accent); }
+.pj-pdr a { color: var(--accent); text-underline-offset: 3px; }
+
+.pj-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.pj-link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 32px; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; }
+
+@media (min-width: 640px) {
+  .pj-pdr > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
+  .pj-pdr > div + div { margin-top: 0.5rem; }
+  .pj-pdr dt { line-height: 1.9; }
+  .pj-pdr dd { margin: 0; }
+  .pj-foot { padding-left: 8rem; }
+}
+
+@media (min-width: 880px) {
+  .pj-page { padding: 3rem 0 4.5rem; }
+  .pj-intro { margin-bottom: 2.75rem; }
+  .pj { grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; padding: 1.75rem 0; }
+  .pj-meta { flex-direction: column; align-items: flex-start; gap: 0.125rem; line-height: 1.7; }
+  .pj-meta > span:not(.pj-status) + span:not(.pj-status)::before { content: none; }
+  .pj-status { margin: 0.5rem 0 0; }
+}
+
+/* ==========================================================================
+   Contact page: left-aligned like the other pages; three channel cards and a
+   Calendly card with the primary button (openCalendlyPopup, extend-head.html).
+   ========================================================================== */
+
+.contact-page { padding: 1.75rem 0 3.5rem; }
+.contact-intro { max-width: 45rem; margin-bottom: 2rem; }
+.contact-intro h1 { margin: 0 0 0.75rem; }
+.contact-intro .t-lead { margin: 0; }
+.contact-body { margin-top: 1rem; }
+.contact-body p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); }
+
+.contact-channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 1rem 1.125rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.contact-channel:hover, .contact-channel:focus-visible { border-color: var(--accent); }
+.contact-channel-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+.contact-channel-icon svg { width: 1.125rem; height: 1.125rem; }
+.contact-channel-text { display: flex; flex-direction: column; min-width: 0; }
+.contact-channel-name { font-weight: 600; line-height: 1.3; }
+.contact-channel-label { overflow-wrap: anywhere; }
+.contact-channel:hover .contact-channel-name { color: var(--accent); }
+
+.contact-book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.contact-book h2 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.contact-book p { margin: 0.25rem 0 0; }
+.contact-book .btn { flex: none; }
+
+@media (min-width: 768px) {
+  .contact-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 880px) {
+  .contact-page { padding: 3rem 0 4.5rem; }
+  .contact-intro { margin-bottom: 2.5rem; }
+}
+@media (max-width: 539px) {
+  .contact-book .btn { width: 100%; }
+}

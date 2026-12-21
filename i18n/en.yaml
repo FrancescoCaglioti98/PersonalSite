@@ -1,24 +1,29 @@
 cv:
-  experiences: "Work Experience"
-  skills: "Technical Skills"
-  methodologies: "Working Methodologies"
+  experiences: "Experience"
+  skills: "Skills"
   projects: "Projects"
-  interests: "Outside Work"
+  interests: "Outside work"
   education: "Education"
   languages: "Languages"
-  currently: "Currently"
-  role: "Role"
-  stack: "Stack"
+  contacts: "Contact"
+  downloadPdf: "Download PDF"
+  printHint: "Or print the page: the print layout is made for A4."
 
 projects:
   status:
     active: "Active"
     wip: "In Progress"
     completed: "Completed"
-  roleLabel: "Role"
-  resultsTitle: "Results"
+  group:
+    work: "At work"
+    personal: "Personal"
+  problem: "Problem"
+  work: "What I did"
+  outcome:
+    work: "Outcome"
+    personal: "How it went"
+  stack: "Stack"
   linkText: "Learn more"
-  calendlyText: "Book a call"
   featuredTitle: "Featured Projects"
   allProjects: "All projects"
 
@@ -60,6 +65,7 @@ homepage:
 contact:
   calendlyTitle: "Book a call"
   calendlyHint: "30 minutes, you pick the day and time"
+  calendlyButton: "Book 30 minutes"
 
 # Site header and footer (layouts/partials/header/*, footer.html).
 # otherLanguage is the link to the other language, written in that language.
