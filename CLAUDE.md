@@ -57,6 +57,15 @@ not from the markdown body:
 - `content/projects.md` → `layouts/_default/projects.html` reads `projects[]`.
   An entry with `featured: true` also appears on the homepage.
 
+`projects[]` fields (both languages): `context`, `period`, `role`, `title`,
+`problem`, `work`, `outcome`, `stack` (list), `featured`, `kind` (`work` or
+`personal`), optional `link`/`linkText`/`status`. The schema is also commented
+at the top of `content/projects.md`.
+
+`{{< update-note date="YYYY-MM-DD" >}}text{{< /update-note >}}`
+(`layouts/shortcodes/update-note.html`, styled in `assets/css/site/50-content.css`)
+adds an update box at the top of an old article; the Tailscale article uses it.
+
 Adding a field to these pages means editing the content file (both languages)
 **and** the layout, otherwise it renders nothing and fails silently. This has
 already happened: `interests` sat in `cv.md` for months while `cv.html` never
