@@ -14,10 +14,9 @@ hugo --gc --minify   # production build; the exact command CI runs
 `hugo -d <dir>`.
 
 There is no test suite, no linter and no `package.json`. Validation is build-only:
-a clean `hugo --gc --minify` is the check. Two `WARN` lines are pre-existing and
-come from the Blowfish submodule, not from local changes — the theme/Hugo version
-compatibility notice and the `.Language.LanguageCode` deprecation. Treat only
-*new* warnings as regressions.
+a clean `hugo --gc --minify` is the check. One `WARN` line is pre-existing and
+comes from the Blowfish submodule, not from local changes: the
+`.Language.LanguageCode` deprecation. Treat only *new* warnings as regressions.
 
 ## Bilingual content
 
