@@ -61,7 +61,7 @@ Then enter your domain, check "Use DNS Challenge" and configure it for your prov
 The last bit of Nginx configuration, to make sure things work going forward, is to register a new host.\
 You can do that directly under "**Hosts > Proxy Hosts**" and configure the new proxy.
 
-{{< alert cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee">}}
+{{< alert cardColor="#c1121f" iconColor="#f1faee" textColor="#f1faee">}}
 **Warning!** Make sure to use the same domain you entered earlier.
 {{< /alert >}}
 

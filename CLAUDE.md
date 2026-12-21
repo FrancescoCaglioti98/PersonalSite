@@ -116,30 +116,49 @@ Contrast convention (WCAG AA, 4.5:1): in the light theme text uses
 `primary-800` or darker; `primary-500/600/700` are for borders, fills and
 icons only (`custom.css` remaps `.text-primary-500/600/700` and the prose link
 colour for the light theme). In the dark theme secondary text uses
-`neutral-400` (lightened in `custom.css` to 138,155,163) or lighter, never
-`neutral-500`. Clickable icons in the header get `hit-target` (padding plus an
-equal negative margin) to reach 24x24 px without moving the layout.
-`layouts/partials/header/components/mobile-menu.html` is a copy of the theme
-file with only that class added on the theme switcher.
+`neutral-400` (lightened in `custom.css` to 138,155,163, under `html.dark`
+only, because Blowfish defines the palette on `:root`) or lighter, never
+`neutral-500`. In the light theme `.text-neutral-400` is remapped to
+`neutral-500` (it was about 3.2:1 on white). Clickable icons in the header get
+`hit-target` (padding plus an equal negative margin) to reach 24x24 px without
+moving the layout: social icons, theme switcher, language button and the mobile
+hamburger. The "Autore" label of the author box is enlarged by a rule scoped to
+`.author`, not by redefining the `text-[0.6rem]` utility. The Tailscale article
+alert gets its readable colours from the shortcode parameters in the content
+(`cardColor`, `iconColor`, `textColor`), not from CSS.
 
-Two overrides are whole copies of theme files and must be re-synced when the
-theme is updated:
+Files in `layouts/` are of three kinds. Site originals with no theme file to
+sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,related,
+related-inline,extend-head,extend-head-uncached,social-meta}.html`,
+`partials/home/{custom,featured-projects}.html`, `partials/social/internal.html`,
+`partials/header/basic.html` and `partials/header/components/desktop-menu.html`
+(the last two are rewritten, they share only the path with the theme).
+`partials/schema.html` is also a replacement, not a copy: the theme tagged every
+non-home page as an `Article`; here there is one `Person` (`#person`, data in
+`[person]` in `params.toml`) that the home page (`WebSite`), the CV
+(`ProfilePage`), articles (`BlogPosting`) and other pages (`WebPage`) point to.
 
-- `layouts/partials/head.html`: identical to the theme's except that the home
-  page title comes from `params.homeTitle` in `languages.*.toml`; that
-  `zoom.min.umd.js` is loaded with `defer` (`appearance.js` stays blocking on
-  purpose); and the `social-meta.html` call that replaces the theme's
-  `_internal/opengraph.html` and `twitter_cards.html` calls and the
-  `defaultSocialImage` fallback block. Re-copy the theme file and reapply only
-  those changes.
-- `layouts/partials/footer.html`: identical to the theme's except that the
-  `mediumZoom()` call runs on `DOMContentLoaded`, since the zoom library is
-  deferred. Re-copy and reapply only that change.
-- `layouts/partials/schema.html`: replaces the theme's structured data. The
-  theme tagged every non-home page as an `Article`; here there is one `Person`
-  (`#person`, data in `[person]` in `params.toml`: role, employer, skills,
-  `sameAs` profiles) that the home page (`WebSite`), the CV (`ProfilePage`),
-  articles (`BlogPosting`) and other pages (`WebPage`) point to.
+The rest are copies of the theme file with a small change (most start with a
+comment that says so). Re-copy them from the theme when it is updated and
+reapply only the change:
+
+- `partials/head.html`: home title from `params.homeTitle`; `zoom.min.umd.js`
+  loaded with `defer` (`appearance.js` stays blocking on purpose); `social-meta.html`
+  replaces the theme's opengraph/twitter_cards calls and the `defaultSocialImage`
+  fallback.
+- `partials/footer.html`: `mediumZoom()` runs on `DOMContentLoaded` (zoom is deferred).
+- `partials/header/components/mobile-menu.html`: `hit-target` on the theme
+  switcher and on the hamburger label.
+- `partials/header/components/translations.html`: language link has `lang`/`hreflang`
+  and the language label as title.
+- `partials/home/hero.html`: `alt=""` on the decorative image, `hero-veil` and
+  `hero-subtitle` classes (light-theme contrast in `custom.css`), and the
+  recent-articles block removed (`home/custom.html` composes it).
+- `partials/hero/basic.html` and `partials/article-link/{card,card-related,simple,_shortcode}.html`:
+  featured images resized to WebP, thumbnails get `alt=""`.
+- `_default/_markup/render-image.html`: `./` stripped from paths before the
+  resource lookup.
+- `_default/rss.xml`: item and feed changes (see "Descriptions and RSS").
 
 ## Images
 
