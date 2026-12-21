@@ -23,29 +23,39 @@ projects:
   allProjects: "Tutti i progetti"
 
 homepage:
-  whatIDo: "Cosa faccio"
-  whatIDoIntro: "Mi interessa come si tengono separati i dati di clienti diversi dentro lo stesso database, e come si rende testabile un sistema che dipende da servizi esterni. Di lavoro sono Software Engineer in Iliad Italia: backend PHP e Symfony su una piattaforma di gestione clienti business, più un servizio di fatturazione multi-tenant in Go che sto co-progettando."
-
-  skills:
-    backend: "Backend"
-    backendDesc: "PHP 8.3, Symfony 6.4, API Platform"
-    database: "Database"
-    databaseDesc: "PostgreSQL, MySQL"
-    quality: "Testing e qualità"
-    qualityDesc: "PHPUnit, PHPStan, PHP CS Fixer"
-    go: "Go"
-    goDesc: "In apprendimento, in produzione dal 2026"
-
-  outsideWork: "Oltre il lavoro"
-  outsideWorkIntro: "Quando non scrivo codice per lavoro gestisco il mio homelab, e provo a scrivere quello che imparo."
-
-  hobbies:
-    homelab: "Homelab"
-    homelabDesc: "MiniPC con ZimaOS, accesso via Tailscale, reverse proxy Caddy con HTTPS"
-    selfhosting: "Self-hosting"
-    selfhostingDesc: "Docker, servizi personali"
-    writing: "Divulgazione tecnica"
-    writingDesc: "Gli articoli di questo sito"
+  # layouts/partials/home/*.html. Facts in proof.* must already be in content/cv.md.
+  title: "Software engineer backend:"
+  titleAccent: "PHP, Symfony e Go."
+  subtitle: "Lavoro in iliad Italia sulla piattaforma di gestione clienti business e co-progetto un servizio di fatturazione multi-tenant in Go. Oltre 4 anni di PHP, dal 5.6 all'8.3."
+  ctaCv: "Leggi il CV"
+  now:
+    title: "~/attualmente"
+    role: "ruolo"
+    stack: "stack"
+    focus: "focus"
+    focusValue: "multi-tenancy, sistemi testabili"
+    languages: "lingue"
+  proof:
+    label: "In numeri"
+    orders:
+      value: "2 min → <5 s"
+      text: "caricamento della vista ordini dopo la riscrittura del modulo e-commerce multicanale"
+    installs:
+      value: "~50"
+      text: "installazioni single-tenant presso i clienti, aggiornate da remoto con uno script"
+    ci:
+      value: "ogni MR"
+      text: "PHPStan e PHP CS Fixer introdotti nelle pipeline GitLab CI del progetto principale"
+  workTitle: "Lavoro selezionato"
+  workAll: "Tutti i progetti"
+  workMore: "Approfondisci"
+  stack: "Stack"
+  writingTitle: "Scritti"
+  writingAll: "Tutto il blog"
+  readingTime: "{{ .Count }} min"
+  homelabLabel: "Homelab"
+  homelab: "**Fuori orario** gestisco un MiniPC con ZimaOS: Immich, Grafana, backup con restic provati davvero, e Mestolo, un'app mia per ricette e spesa."
+  homelabLink: "Cosa uso"
 
 contact:
   calendlyTitle: "Prenota una call"

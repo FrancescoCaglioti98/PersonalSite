@@ -1,0 +1,15 @@
+{{- /*
+  Home "riga delle prove": three numbers in mono with one line each. Strings are
+  i18n keys homepage.proof.<id>.value/text; every fact must already be in the
+  CV (content/cv.md, experiences[].highlights and description).
+*/ -}}
+<section class="home-proof" aria-label="{{ i18n "homepage.proof.label" }}">
+  <ul>
+    {{- range slice "orders" "installs" "ci" }}
+      <li>
+        <strong class="home-proof-value">{{ i18n (printf "homepage.proof.%s.value" .) }}</strong>
+        <span class="home-proof-text">{{ i18n (printf "homepage.proof.%s.text" .) }}</span>
+      </li>
+    {{- end }}
+  </ul>
+</section>
