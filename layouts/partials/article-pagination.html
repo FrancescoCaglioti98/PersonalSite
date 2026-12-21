@@ -1,0 +1,30 @@
+{{/*
+  Site original (replaces the theme's): previous/next article as two text
+  links with the date in mono. Shown only when the section has another
+  article. Styles: 40-blog.css (.post-pager).
+*/}}
+{{ if .Params.showPagination | default (site.Params.article.showPagination | default true) }}
+  {{ $prev := .PrevInSection }}
+  {{ $next := .NextInSection }}
+  {{ if .Params.invertPagination | default (site.Params.article.invertPagination | default false) }}
+    {{ $prev = .NextInSection }}{{ $next = .PrevInSection }}
+  {{ end }}
+  {{ if or $prev $next }}
+    <nav class="post-pager" aria-label="{{ i18n "blog.more" }}">
+      {{ with $prev }}
+        <a class="post-pager__item" href="{{ .RelPermalink }}" rel="prev">
+          <span class="mono-label">&larr; {{ i18n "blog.prev" }}</span>
+          <span class="post-pager__title">{{ .Title | emojify }}</span>
+          <span class="mono-meta">{{ .Date | time.Format ":date_long" }}</span>
+        </a>
+      {{ end }}
+      {{ with $next }}
+        <a class="post-pager__item post-pager__item--next" href="{{ .RelPermalink }}" rel="next">
+          <span class="mono-label">{{ i18n "blog.next" }} &rarr;</span>
+          <span class="post-pager__title">{{ .Title | emojify }}</span>
+          <span class="mono-meta">{{ .Date | time.Format ":date_long" }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  {{ end }}
+{{ end }}

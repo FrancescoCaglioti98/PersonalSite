@@ -7,7 +7,6 @@ categories: ["homelab", "vpn", "tailscale"]
 tags: ["tailscale", "vpn", "homelab", "nginx", "proxmox", "cloudflare", "wireguard", "self-hosting"]
 keywords: ["tailscale", "VPN", "home lab", "self-hosting", "nginx proxy manager", "proxmox", "wireguard", "subnet routing", "exit node", "cloudflare tunnel"]
 showAuthorBottom: true
-showHero: true
 sitemap:
   priority: 0.7
   changefreq: monthly
@@ -65,8 +64,8 @@ Then enter your domain, check "Use DNS Challenge" and configure it for your prov
 The last bit of Nginx configuration, to make sure things work going forward, is to register a new host.\
 You can do that directly under "**Hosts > Proxy Hosts**" and configure the new proxy.
 
-{{< alert cardColor="#c1121f" iconColor="#f1faee" textColor="#f1faee">}}
-**Warning!** Make sure to use the same domain you entered earlier.
+{{< alert >}}
+**Heads up:** make sure to use the same domain you entered earlier.
 {{< /alert >}}
 
 Once the new proxy is configured, try connecting directly with the new URL and check that you can reach your service.

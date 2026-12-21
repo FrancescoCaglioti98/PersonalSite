@@ -1,0 +1,42 @@
+{{/*
+  Author box at the end of an article: red panda, one line about who writes,
+  links to the CV and the contact page, and three share links (LinkedIn,
+  email, copy link). Copy link needs JavaScript, so its button is hidden until
+  the small script below reveals it: without JS the other two remain.
+  Replaces the theme's author.html ("Ciao, sono Francesco") and
+  sharing-links.html (seven buttons). Strings: i18n keys blog.author_*, blog.share_*.
+*/}}
+{{ $avatar := resources.Get "img/hero_image.png" }}
+{{ $url := .Permalink }}
+<aside class="author-box" aria-labelledby="author-box-name">
+  {{ with $avatar }}{{ $a := .Fill "112x112 webp" }}
+    <img class="author-box__avatar" src="{{ $a.RelPermalink }}" width="56" height="56" alt="" loading="lazy" decoding="async">
+  {{ end }}
+  <div class="author-box__main">
+    <p class="author-box__text"><strong id="author-box-name">{{ site.Params.Author.name }}</strong> · {{ i18n "blog.author_bio" }}</p>
+    <p class="author-box__actions">
+      <a class="btn btn-ghost btn-sm" href="{{ "cv/" | relLangURL }}">{{ i18n "blog.author_cv" }}</a>
+      <a class="btn btn-primary btn-sm" href="{{ "contact/" | relLangURL }}">{{ i18n "blog.author_contact" }}</a>
+    </p>
+    <p class="author-box__share">
+      <span class="mono-label">{{ i18n "blog.share" }}</span>
+      <a class="link mono-meta hit-target" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url | urlquery }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link mono-meta hit-target" href="mailto:?subject={{ .Title | urlquery }}&amp;body={{ $url | urlquery }}">Email</a>
+      <button type="button" class="link mono-meta hit-target share-copy" data-url="{{ $url }}" data-done="{{ i18n "blog.share_copied" }}" hidden>{{ i18n "blog.share_copy" }}</button>
+    </p>
+  </div>
+</aside>
+<script>
+  (function () {
+    var b = document.querySelector('.share-copy');
+    if (!b || !navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var label = b.textContent;
+      navigator.clipboard.writeText(b.dataset.url).then(function () {
+        b.textContent = b.dataset.done;
+        setTimeout(function () { b.textContent = label; }, 2000);
+      });
+    });
+  })();
+</script>

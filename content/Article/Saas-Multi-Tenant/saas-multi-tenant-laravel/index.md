@@ -7,7 +7,6 @@ categories: ["saas", "laravel", "backend"]
 tags: ["multi-tenant", "laravel", "eloquent", "postgresql", "saas"]
 keywords: ["laravel multi-tenant", "saas isolamento dati", "global scope eloquent", "tenant isolation"]
 showAuthorBottom: true
-showHero: true
 sitemap:
   priority: 0.7
 ---

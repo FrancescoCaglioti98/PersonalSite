@@ -87,3 +87,19 @@ chrome:
   madeWith: "Fatto con {{ .Hugo }}"
   otherLanguage: "English version"
   newTab: "si apre in una nuova scheda"
+
+# Blog and articles (layouts/article/*, partials/article/author-box.html, article-link/simple.html)
+blog:
+  reading_time:
+    one: "{{ .Count }} min di lettura"
+    other: "{{ .Count }} min di lettura"
+  toc: "In questo articolo"
+  author_bio: "software engineer backend in iliad Italia. Scrivo di homelab e di quello che imparo lavorando."
+  author_cv: "Il mio CV"
+  author_contact: "Scrivimi"
+  share: "Condividi"
+  share_copy: "Copia link"
+  share_copied: "Link copiato"
+  more: "Altri articoli"
+  prev: "Precedente"
+  next: "Successivo"

@@ -1,0 +1,55 @@
+{{/*
+  Article page (section Article). Site original, not a copy of the theme's
+  single.html: breadcrumb and section in mono, H1, standfirst (description),
+  mono meta row, reading-width body with "In questo articolo" on the side
+  (desktop) or folded above the text (mobile), author box with an invitation
+  and three share links, then previous/next. Styles: assets/css/site/40-blog.css.
+  No hero/cover here: the cover generated from the title (social-image.html) is
+  only the social image.
+*/}}
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "single" }}
+  {{ $toc := and (.Params.showTableOfContents | default (site.Params.article.showTableOfContents | default false)) (in .TableOfContents "<ul") }}
+  <article class="post">
+    <header class="post-head">
+      <p class="mono-meta post-crumb">
+        <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+        {{- with index (.Params.categories | default slice) 0 }}<span aria-hidden="true"> / </span><span>{{ . }}</span>{{ end -}}
+      </p>
+      <h1 class="t-h1 post-title">{{ .Title | emojify }}</h1>
+      {{ with .Description }}<p class="t-lead post-lead">{{ . | emojify }}</p>{{ end }}
+      <p class="mono-meta post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        {{- if ne .ReadingTime 0 }}<span aria-hidden="true"> · </span><span>{{ i18n "blog.reading_time" .ReadingTime }}</span>{{ end -}}
+        {{- with .Params.tags }}<span aria-hidden="true"> · </span><span>{{ delimit (first 3 .) " · " }}</span>{{ end -}}
+        {{- if and .Draft site.Params.article.showDraftLabel }}<span aria-hidden="true"> · </span><span class="chip chip-soft">{{ i18n "article.draft" }}</span>{{ end -}}
+      </p>
+    </header>
+
+    <div class="post-grid{{ if $toc }} has-toc{{ end }}">
+      {{ if $toc }}
+        <details class="post-toc post-toc--inline">
+          <summary class="mono-label">{{ i18n "blog.toc" }}</summary>
+          {{ .TableOfContents | emojify }}
+        </details>
+      {{ end }}
+
+      <div class="post-main">
+        <div class="post-body article-content prose dark:prose-invert">
+          {{ .Content }}
+        </div>
+
+        {{ partial "article/author-box.html" . }}
+        {{ if site.Params.article.showRelatedContent }}{{ partial "related.html" . }}{{ end }}
+        {{ partial "article-pagination.html" . }}
+      </div>
+
+      {{ if $toc }}
+        <aside class="post-toc post-toc--side" aria-label="{{ i18n "blog.toc" }}">
+          <p class="mono-label">{{ i18n "blog.toc" }}</p>
+          {{ .TableOfContents | emojify }}
+        </aside>
+      {{ end }}
+    </div>
+  </article>
+{{ end }}

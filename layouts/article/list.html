@@ -1,0 +1,23 @@
+{{/*
+  Blog list (section Article). Site original: text only, no covers. One row per
+  article: date in mono, title, description from the front matter, reading time
+  and tags in mono (partial article-link/simple.html, shared with the homepage
+  list and the tag pages). Styles: assets/css/site/40-blog.css.
+*/}}
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "list" }}
+  <header class="post-list-head">
+    <h1 class="t-h1">{{ .Title | emojify }}</h1>
+    {{ with .Description }}<p class="t-lead measure">{{ . | emojify }}</p>{{ end }}
+  </header>
+  {{ if gt (len .Pages) 0 }}
+    <section class="post-list" aria-label="{{ .Title }}">
+      {{ range (.Paginate .Pages).Pages }}
+        {{ partial "article-link/simple.html" . }}
+      {{ end }}
+    </section>
+  {{ else }}
+    <p class="muted"><em>{{ i18n "list.no_articles" | emojify }}</em></p>
+  {{ end }}
+  {{ partial "pagination.html" . }}
+{{ end }}
