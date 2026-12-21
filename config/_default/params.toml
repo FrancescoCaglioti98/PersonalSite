@@ -49,16 +49,10 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showScrollToTop = true
 
 [homepage]
-  layout = "custom" # valid options: page, profile, hero, card, background, custom
-  homepageImage = "img/homepage_background.jpg" # used in: hero, and card
-  showRecent = true
-  showRecentItems = 3
-  showMoreLink = true
-  showMoreLinkDest = "/Article/"
-  cardView = true
-  cardViewScreenWidth = false
-  layoutBackgroundBlur = false # only used when layout equals background
-  disableHeroImageFilter = false # only used when layout equals hero
+  # layouts/partials/home/custom.html composes the homepage itself: the theme's
+  # other [homepage] options (hero image, cardView, showMoreLink...) do nothing here.
+  layout = "custom"
+  showRecentItems = 3 # articles in "Scritti" (home/recent-articles.html)
 
 [article]
   showDate = true

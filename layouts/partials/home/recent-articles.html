@@ -1,0 +1,40 @@
+{{- /*
+  Home "Scritti": the latest articles of the Article section as a text list
+  (no covers): date in mono, title, front-matter description, reading time.
+  How many: [homepage] showRecentItems in params.toml (default 3).
+  Below 640 px the description is hidden and the reading time joins the date
+  (.home-post-rt-inline); the right-hand column is display:none, so screen
+  readers get the reading time once at every width.
+*/ -}}
+{{- with site.GetPage "/article" }}
+  {{- $section := . }}
+  {{- $n := site.Params.homepage.showRecentItems | default 3 }}
+  {{- with first $n .RegularPagesRecursive.ByDate.Reverse }}
+    {{- $dateFormat := site.Params.dateFormat | default ":date_long" }}
+    <section class="home-section home-writing" aria-labelledby="home-writing-title">
+      <div class="section-head">
+        <h2 id="home-writing-title">{{ i18n "homepage.writingTitle" }}</h2>
+        <a href="{{ $section.RelPermalink }}">{{ i18n "homepage.writingAll" }} &rarr;</a>
+      </div>
+
+      <ul class="home-posts">
+        {{- range . }}
+          {{- $rt := i18n "homepage.readingTime" .ReadingTime }}
+          <li class="home-post">
+            <p class="home-post-date mono-meta">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $dateFormat .Date }}</time>
+              {{- if site.Params.article.showReadingTime }}<span class="home-post-rt-inline"> · {{ $rt }}</span>{{ end }}
+            </p>
+            <div class="home-post-body">
+              <h3 class="home-post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{- with .Description }}<p class="home-post-desc">{{ . }}</p>{{ end }}
+            </div>
+            {{- if site.Params.article.showReadingTime }}<p class="home-post-rt mono-meta">{{ $rt }}</p>{{ end }}
+          </li>
+        {{- end }}
+      </ul>
+
+      <p class="home-more"><a class="link mono" href="{{ $section.RelPermalink }}">{{ i18n "homepage.writingAll" }} &rarr;</a></p>
+    </section>
+  {{- end }}
+{{- end }}

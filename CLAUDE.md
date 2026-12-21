@@ -74,18 +74,28 @@ referenced it.
 ## Homepage composition
 
 `params.toml` sets `[homepage] layout = "custom"`, which makes the theme's
-`index.html` dispatch to `layouts/partials/home/custom.html`. The other
-`[homepage]` params are **not** applied automatically on that path — `custom.html`
-has to invoke the partials itself. `showRecent` and `showRecentItems` were set to
-`true`/`3` and silently ignored for exactly this reason.
+`index.html` dispatch to `layouts/partials/home/custom.html`. The theme's other
+`[homepage]` params (hero image, `showRecent`, `cardView`...) do nothing on that
+path and were removed; the only other one left is `showRecentItems`, which
+`home/recent-articles.html` reads.
 
-`custom.html` composes, in order: `home/hero.html`, `aboutme.html`,
-`recent-articles/main.html`, `home/featured-projects.html`.
+All home partials are site originals, styled in `assets/css/site/20-home.css`
+(`.home-*`). `custom.html` composes, in order:
 
-`home/hero.html` renders `{{ .Content }}` inside the hero, so creating
-`content/_index.md` would put prose over the hero image. That file deliberately
-does not exist: the "what I do" copy lives in the i18n key
-`homepage.whatIDoIntro` and renders below the hero instead.
+- `home/hero.html`: place (CV `location` up to the first comma), title,
+  subtitle, "Leggi il CV" and "Scrivimi", text links from the `[[social]]` menu,
+  and the "~/attualmente" card, whose role, stack and languages come from the
+  CV front matter (`current`, `languages`); only "focus" is an i18n string.
+- `home/proof.html`: three numbers, i18n `homepage.proof.*`. Every number must
+  already be in the CV.
+- `home/featured-projects.html`: `projects[]` with `featured: true`, as
+  `.card-case`; text is the first sentence of `work`, the result is `outcome`
+  or, if empty, the rest of `work`.
+- `home/recent-articles.html`: latest articles as a text list (no covers).
+- `home/homelab.html`: one paragraph (`homepage.homelab`) with a link to /uses/.
+
+The contact block is the site footer. `content/_index.md` does not exist and is
+not read by the home: the copy is in the `homepage.*` i18n keys.
 
 ## i18n
 
@@ -167,9 +177,9 @@ home page. `footer.html` has three columns: Contatti (Calendly popup), Sito
 `chrome.*` i18n keys.
 
 Files in `layouts/` are of three kinds. Site originals with no theme file to
-sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{aboutme,
+sync: `_default/{contact,uses,404,projects,cv}.html`, `partials/{
 related-inline,extend-head,extend-head-uncached,social-meta,social-image}.html`,
-`partials/home/{custom,featured-projects}.html`, `partials/social/internal.html`,
+`partials/home/*.html`, `partials/social/internal.html`,
 `partials/footer.html`, `partials/header/basic.html`,
 `partials/header/components/{mobile-menu,translations}.html` and
 `partials/related.html` (the last five are rewritten, they share only the path
@@ -195,9 +205,6 @@ reapply only the change:
   calls `mediumZoom()` on `DOMContentLoaded`); `social-meta.html`
   replaces the theme's opengraph/twitter_cards calls and the `defaultSocialImage`
   fallback; `assets/css/site/*.css` appended to the bundle.
-- `partials/home/hero.html`: `alt=""` on the decorative image, `hero-veil` and
-  `hero-subtitle` classes (light-theme contrast in `custom.css`), and the
-  recent-articles block removed (`home/custom.html` composes it).
 - `partials/hero/basic.html` and `partials/article-link/{card,card-related,simple,_shortcode}.html`:
   featured images resized to WebP, thumbnails get `alt=""`; `$featuredURL =
   .RelPermalink` only in the branch that does not resize (svg or optimization
@@ -210,8 +217,9 @@ reapply only the change:
 
 ## Images
 
-Never commit large originals as-is. The homepage background
-(`assets/img/homepage_background.jpg`) is 1800 px, JPEG q50, EXIF stripped: keep
+Never commit large originals as-is. The old homepage background
+(`assets/img/homepage_background.jpg`, now used only by the default social card)
+is 1800 px, JPEG q50, EXIF stripped: keep
 that when replacing it (`sips -Z 1800 -s formatOptions 50`, then remove the
 APP1/APP13 segments). Featured images (`featured*`, `cover*`, `thumbnail*`
 beside an article's `index.md`) are served as WebP by copies of the theme's

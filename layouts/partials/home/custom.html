@@ -1,15 +1,19 @@
-<div id="hero">
+{{- /*
+  Homepage (site original). params.toml sets [homepage] layout = "custom", so
+  the theme's index.html renders this partial. Sections, in the order of the
+  redesign mockup:
+    home/hero.html               testata: place, title, subtitle, CTAs, links, "currently" card
+    home/proof.html              three numbers taken from the CV
+    home/featured-projects.html  projects[] with featured: true (content/projects.md)
+    home/recent-articles.html    latest articles as a text list
+    home/homelab.html            one paragraph on the homelab, link to /uses/
+  The contact block of the mockup is the site footer (footer.html), not repeated here.
+  Styles: assets/css/site/20-home.css (.home-*).
+*/ -}}
+<div class="home">
   {{ partial "home/hero.html" . }}
-</div>
-
-<section class="max-w-7xl mx-auto px-4">
-  {{ partial "aboutme.html" . }}
-</section>
-
-<section class="max-w-7xl mx-auto px-4">
-  {{ partial "recent-articles/main.html" . }}
-</section>
-
-<section class="max-w-7xl mx-auto px-4">
+  {{ partial "home/proof.html" . }}
   {{ partial "home/featured-projects.html" . }}
-</section>
+  {{ partial "home/recent-articles.html" . }}
+  {{ partial "home/homelab.html" . }}
+</div>

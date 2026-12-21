@@ -1,3 +1,213 @@
-/* 20-home.css: homepage.
-   Loaded automatically after custom.css and the files before it (see 00-base.css
-   for the tokens and shared classes to use). Empty placeholder for now. */
+/* ==========================================================================
+   20-home.css: homepage (layouts/partials/home/*.html).
+   Tokens and shared classes (.btn, .card-case, .chips, .section-head,
+   .t-display, .t-lead, .mono-meta) are in 00-base.css. The body is already the
+   1080 px container with gutters, so nothing here sets a max width.
+   Mobile first; the desktop layout starts at 768 px (hero grid at 880 px,
+   like the header menu).
+   ========================================================================== */
+
+.home { padding-bottom: 1rem; }
+:where(.home) p { margin: 0; }
+:where(.home) ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Testata ---------- */
+.home-hero { padding: 2rem 0 1.75rem; }
+
+.home-place { display: flex; align-items: center; letter-spacing: 0.04em; }
+.home-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.home-title { margin: 0.625rem 0 0.875rem; color: var(--ink); }
+.home-title em { font-style: normal; color: var(--accent); }
+
+.home-lead { max-width: 34em; }
+
+.home-ctas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  margin-top: 1.375rem;
+}
+.home-ctas .btn { padding-inline: 0.75rem; }
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.125rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  font-weight: 500;
+}
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.home-ext { margin-left: 0.25em; }
+.home-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* "Currently" card, config-file style. */
+.home-now {
+  margin-top: 1.375rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.home-now-bar { display: none; }
+.home-now-name { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.home-now-path { font-size: var(--fs-meta); color: var(--ink-2); }
+.home-now dl {
+  display: grid;
+  grid-template-columns: 5.75rem 1fr;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0.875rem 1.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+}
+.home-now dt { color: var(--ink-2); }
+.home-now dd { margin: 0; color: var(--ink); }
+
+/* ---------- Riga delle prove ---------- */
+.home-proof ul {
+  display: grid;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.home-proof li { padding: 1rem 0; }
+.home-proof li + li { border-top: 1px solid var(--border); }
+.home-proof-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.home-proof-text {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 0.90625rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* ---------- Sections ---------- */
+.home-section { padding-top: 2.75rem; }
+
+/* On mobile the "all projects/posts" link moves below the list. */
+.home-section .section-head a { display: none; }
+.home-more { margin-top: 0.875rem; font-size: 0.875rem; font-weight: 500; }
+.home-more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.home-cases { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.home-case-link { font-size: var(--fs-small); }
+.home-case-link a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.625rem; font-weight: 500; }
+
+/* Mobile cards, as in the mockup: the result line carries the case, the
+   first sentence of the work is left to the projects page. */
+@media (max-width: 767px) {
+  .card-case:has(.case-result) .case-text { display: none; }
+}
+
+/* Writing: text list. */
+.home-posts { border-top: 1px solid var(--border); }
+.home-post {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.125rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.home-post-date { font-weight: 400; }
+.home-post-title { margin: 0; font-size: var(--fs-h3); line-height: 1.35; }
+.home-post-title a { color: var(--ink); text-decoration: none; }
+.home-post-title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.home-post-desc { display: none; }
+.home-post-rt { display: none; }
+
+/* Homelab paragraph. */
+.home-aside {
+  padding: 1.125rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.home-aside strong { color: var(--ink); }
+.home-aside a { font-weight: 500; white-space: nowrap; }
+
+/* ---------- Tablet and desktop ---------- */
+@media (min-width: 768px) {
+  .home-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .home-ctas .btn { padding-inline: 1.125rem; }
+  .home-links { margin-top: 0.75rem; }
+  .home-links a { min-height: 0; }
+  .home-case-link a { min-height: 0; margin-block: 0; }
+
+  .home-proof ul { grid-template-columns: repeat(3, 1fr); }
+  .home-proof li { padding: 1.375rem 1.5rem; }
+  .home-proof li:first-child { padding-left: 0; }
+  .home-proof li + li { border-top: 0; border-left: 1px solid var(--border); }
+  .home-proof-value { font-size: 1.625rem; }
+
+  .home-section { padding-top: 4rem; }
+  .home-section .section-head a { display: inline; }
+  .home-more { display: none; }
+
+  .home-cases { grid-template-columns: 1fr 1fr; }
+
+  .home-post {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 5rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+  }
+  .home-post-rt-inline { display: none; }
+  .home-post-desc {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .home-post-rt { display: block; font-weight: 400; text-align: right; }
+
+  .home-aside { padding: 1.25rem 1.5rem; font-size: 0.96875rem; }
+}
+
+@media (min-width: 880px) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 4.5rem 0 3.5rem;
+  }
+  .home-title { margin: 0.875rem 0 1.125rem; }
+  .home-now { margin-top: 0; }
+  .home-now-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .home-now-bar img { width: 56px; height: 56px; border-radius: 50%; }
+  .home-now dl { grid-template-columns: 4.5rem 1fr; }
+}

@@ -1,0 +1,10 @@
+{{- /*
+  Home: one paragraph on the homelab with a link to the Uses page (replaced the
+  three "Oltre il lavoro" cards). Text: i18n homepage.homelab (markdown).
+*/ -}}
+<section class="home-section home-homelab" aria-label="{{ i18n "homepage.homelabLabel" }}">
+  <p class="home-aside">
+    {{ i18n "homepage.homelab" | markdownify }}
+    {{- with site.GetPage "/uses" }} <a class="link" href="{{ .RelPermalink }}">{{ i18n "homepage.homelabLink" }}&nbsp;&rarr;</a>{{ end }}
+  </p>
+</section>

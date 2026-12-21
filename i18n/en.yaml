@@ -23,29 +23,39 @@ projects:
   allProjects: "All projects"
 
 homepage:
-  whatIDo: "What I Do"
-  whatIDoIntro: "I'm interested in how you keep different customers' data separated inside the same database, and in how you make a system that depends on external services testable. For a living I'm a Software Engineer at Iliad Italia: PHP and Symfony backend on a business customer management platform, plus a multi-tenant billing service in Go that I'm co-designing."
-
-  skills:
-    backend: "Backend"
-    backendDesc: "PHP 8.3, Symfony 6.4, API Platform"
-    database: "Database"
-    databaseDesc: "PostgreSQL, MySQL"
-    quality: "Testing and quality"
-    qualityDesc: "PHPUnit, PHPStan, PHP CS Fixer"
-    go: "Go"
-    goDesc: "Still learning, in production since 2026"
-
-  outsideWork: "Outside Work"
-  outsideWorkIntro: "When I'm not writing code for work I run my homelab, and I try to write up what I learn."
-
-  hobbies:
-    homelab: "Homelab"
-    homelabDesc: "Mini PC with ZimaOS, access through Tailscale, Caddy reverse proxy with HTTPS"
-    selfhosting: "Self-hosting"
-    selfhostingDesc: "Docker, personal services"
-    writing: "Technical writing"
-    writingDesc: "The articles on this site"
+  # layouts/partials/home/*.html. Facts in proof.* must already be in content/cv.en.md.
+  title: "Backend software engineer:"
+  titleAccent: "PHP, Symfony and Go."
+  subtitle: "I work at iliad Italia on the business customer management platform and co-design a multi-tenant billing service in Go. 4+ years of PHP, from 5.6 to 8.3."
+  ctaCv: "Read my résumé"
+  now:
+    title: "~/currently"
+    role: "role"
+    stack: "stack"
+    focus: "focus"
+    focusValue: "multi-tenancy, testable systems"
+    languages: "languages"
+  proof:
+    label: "In numbers"
+    orders:
+      value: "2 min → <5 s"
+      text: "order view load time after rewriting the multichannel e-commerce module"
+    installs:
+      value: "~50"
+      text: "single-tenant installations at customer sites, updated remotely by a script"
+    ci:
+      value: "every MR"
+      text: "PHPStan and PHP CS Fixer added to the main project's GitLab CI pipelines"
+  workTitle: "Selected work"
+  workAll: "All projects"
+  workMore: "Read more"
+  stack: "Stack"
+  writingTitle: "Writing"
+  writingAll: "All posts"
+  readingTime: "{{ .Count }} min"
+  homelabLabel: "Homelab"
+  homelab: "**After hours** I run a mini PC with ZimaOS: Immich, Grafana, restic backups whose restore I have actually tested, and Mestolo, my own app for recipes and shopping lists."
+  homelabLink: "What I use"
 
 contact:
   calendlyTitle: "Book a call"

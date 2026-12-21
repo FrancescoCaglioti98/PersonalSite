@@ -471,12 +471,3 @@
 
 /* Contrast remaps for the theme utilities, touch targets and the author box
    label moved to assets/css/site/00-base.css with the Ruggine palette. */
-
-/* Home hero, light theme: the primary-500 -> secondary-600 veil let the
-   subtitle fall to 1.9:1 over the bright part of the photo. A slightly
-   darker veil and white text give 6:1 in the worst case (measured by
-   sampling the image under the text). The dark theme is unchanged. */
-html:not(.dark) .hero-veil {
-  background-image: linear-gradient(to right, rgba(var(--color-primary-700), 1), rgba(var(--color-secondary-700), 1));
-}
-html:not(.dark) .hero-subtitle { color: #fff; }
